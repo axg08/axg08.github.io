@@ -64,12 +64,13 @@ window.PORTFOLIO_DATA = {
         subheading:
           "Pilih kategori di bawah ini untuk membuka seluruh arsip karya—termasuk publikasi PDF penuh, poster, ilustrasi 2D, pixel art, hingga komik orisinal.",
         openGroupBtn: "Buka Koleksi",
-        backToGroupsBtn: "Kembali ke Semua Kategori",
+        closeGroupBtn: "Tutup Koleksi",
         itemsCountLabel: "karya",
         viewWork: "Lihat Detail",
         openPdf: "Buka PDF Lengkap",
         readComic: "Baca PDF / Komik",
         pdfBadge: "PDF Lengkap",
+        pagesShort: "hal.",
         allSubfilter: "Semua",
       },
       films: {
@@ -153,12 +154,13 @@ window.PORTFOLIO_DATA = {
         subheading:
           "Select any collection folder below to browse the complete archive—including full PDF publications, film posters, 2D illustrations, pixel art, and original comics.",
         openGroupBtn: "Open Collection",
-        backToGroupsBtn: "Back to All Collections",
+        closeGroupBtn: "Close Collection",
         itemsCountLabel: "works",
         viewWork: "Inspect Work",
         openPdf: "Open Full PDF",
         readComic: "Read PDF / Comic",
         pdfBadge: "Full PDF",
+        pagesShort: "p",
         allSubfilter: "All",
       },
       films: {

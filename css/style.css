@@ -147,6 +147,10 @@ button {
   cursor: pointer;
 }
 
+[hidden] {
+  display: none !important;
+}
+
 :focus-visible {
   outline: 2px solid var(--accent-teal);
   outline-offset: 3px;
@@ -748,43 +752,55 @@ button {
 }
 
 /* --------------------------------------------------------------------------
-   GROUPED COLLECTIONS (FOLDER CARDS + EXPANDABLE VIEW)
+   INLINE EXPANDABLE COLLECTION GROUPS (WORKS APPEAR RIGHT INSIDE CLICKED GROUP)
    -------------------------------------------------------------------------- */
-.groups-grid {
-  display: grid;
-  grid-template-columns: repeat(2, minmax(0, 1fr));
-  gap: 24px;
+.groups-stack {
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
 }
 
-.group-card {
-  position: relative;
+.group-accordion {
   border-radius: var(--radius-lg);
   border: 1px solid var(--border);
   background: var(--bg-card);
   overflow: hidden;
-  padding: 0;
-  text-align: left;
-  display: flex;
-  flex-direction: column;
-  transition: transform 0.3s var(--ease-out), border-color 0.25s ease, box-shadow 0.3s ease;
+  transition: border-color 0.25s ease, box-shadow 0.28s ease;
 }
-.group-card:hover {
-  transform: translateY(-5px);
+.group-accordion:hover {
+  border-color: var(--border-strong);
+}
+.group-accordion.is-open {
   border-color: var(--accent-teal);
   box-shadow: var(--shadow-card);
 }
-.group-card.accent-purple:hover {
+.group-accordion.accent-purple.is-open {
   border-color: var(--accent-purple);
+}
+
+.group-trigger {
+  width: 100%;
+  padding: 16px 22px 16px 16px;
+  display: grid;
+  grid-template-columns: 320px minmax(0, 1fr) auto;
+  gap: 24px;
+  align-items: center;
+  text-align: left;
+  transition: background-color 0.22s ease;
+}
+.group-trigger:hover {
+  background: var(--bg-card-hover);
 }
 
 .group-preview-deck {
   position: relative;
-  height: 250px;
+  height: 152px;
   background: var(--bg-elevated);
   display: grid;
-  grid-template-columns: 1.35fr 0.9fr 0.75fr;
+  grid-template-columns: 1.3fr 0.9fr 0.8fr;
   gap: 4px;
   padding: 4px;
+  border-radius: var(--radius-md);
   overflow: hidden;
 }
 .group-preview-deck img {
@@ -792,171 +808,115 @@ button {
   height: 100%;
   object-fit: cover;
   object-position: center top;
-  border-radius: 8px;
-  transition: transform 0.55s var(--ease-out);
+  border-radius: 7px;
+  transition: transform 0.5s var(--ease-out);
 }
-.group-card:hover .group-preview-deck img {
-  transform: scale(1.04);
+.group-trigger:hover .group-preview-deck img {
+  transform: scale(1.045);
 }
 
 .group-count-badge {
   position: absolute;
-  top: 14px;
-  right: 14px;
-  padding: 6px 13px;
+  top: 10px;
+  right: 10px;
+  padding: 4px 10px;
   border-radius: var(--radius-pill);
-  background: rgba(11, 17, 20, 0.84);
+  background: rgba(11, 17, 20, 0.85);
   color: #eff6f6;
   border: 1px solid rgba(56, 214, 206, 0.35);
   font-family: var(--font-mono);
-  font-size: 0.74rem;
+  font-size: 0.7rem;
   font-weight: 600;
   backdrop-filter: blur(8px);
 }
-.group-card.accent-purple .group-count-badge {
+.group-accordion.accent-purple .group-count-badge {
   border-color: rgba(155, 123, 255, 0.45);
 }
 
-.group-card-body {
-  padding: 22px 24px 24px;
+.group-header-info {
   display: flex;
   flex-direction: column;
   gap: 8px;
-  flex: 1;
 }
 .group-card-title {
   margin: 0;
   font-family: var(--font-display);
-  font-size: 1.42rem;
+  font-size: clamp(1.28rem, 2.2vw, 1.62rem);
   font-weight: 700;
   color: var(--ink);
+  line-height: 1.18;
 }
 .group-card-desc {
   margin: 0;
-  font-size: 0.9rem;
+  font-size: 0.92rem;
   color: var(--ink-secondary);
   line-height: 1.55;
-}
-.group-card-cta {
-  margin-top: auto;
-  padding-top: 14px;
-  border-top: 1px solid var(--border);
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  font-family: var(--font-mono);
-  font-size: 0.78rem;
-  font-weight: 600;
-  color: var(--accent-teal);
-}
-.group-card.accent-purple .group-card-cta {
-  color: var(--accent-purple);
-}
-.group-card-cta svg {
-  width: 17px;
-  height: 17px;
-  transition: transform 0.22s ease;
-}
-.group-card:hover .group-card-cta svg {
-  transform: translateX(4px);
+  max-width: 60ch;
 }
 
-/* Level 2: Expanded Group Detail View */
-.group-detail-view[hidden] {
-  display: none;
-}
-
-.group-toolbar {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  gap: 14px;
-  flex-wrap: wrap;
-  margin-bottom: 24px;
-  padding-bottom: 18px;
-  border-bottom: 1px solid var(--border);
-}
-
-.group-switcher {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 8px;
-}
-
-.filter-btn {
+.group-toggle-pill {
   display: inline-flex;
   align-items: center;
-  gap: 7px;
-  padding: 8px 16px;
+  gap: 8px;
+  padding: 10px 18px;
   border-radius: var(--radius-pill);
-  border: 1px solid var(--border);
-  background: var(--bg-card);
-  font-size: 0.84rem;
+  border: 1px solid var(--border-strong);
+  background: var(--bg-elevated);
+  font-family: var(--font-mono);
+  font-size: 0.76rem;
   font-weight: 600;
-  color: var(--ink-secondary);
-  transition: all 0.2s var(--ease-out);
+  color: var(--accent-teal);
+  white-space: nowrap;
+  transition: all 0.22s var(--ease-out);
 }
-.filter-btn:hover {
-  border-color: var(--accent-teal);
-  color: var(--ink);
+.group-accordion.accent-purple .group-toggle-pill {
+  color: var(--accent-purple);
 }
-.filter-btn.active {
+.group-accordion.is-open .group-toggle-pill {
   background: var(--accent-teal);
   color: #071314;
   border-color: var(--accent-teal);
 }
-[data-theme="light"] .filter-btn.active {
+[data-theme="light"] .group-accordion.is-open .group-toggle-pill {
   color: #ffffff;
 }
-.filter-count {
-  font-family: var(--font-mono);
-  font-size: 0.72rem;
-  opacity: 0.78;
+.group-accordion.accent-purple.is-open .group-toggle-pill {
+  background: var(--accent-purple);
+  color: #ffffff;
+  border-color: var(--accent-purple);
+}
+.group-toggle-pill svg {
+  width: 16px;
+  height: 16px;
+  transition: transform 0.26s var(--ease-out);
+}
+.group-accordion.is-open .group-toggle-pill svg {
+  transform: rotate(180deg);
 }
 
-.active-group-header {
-  display: flex;
-  align-items: flex-end;
-  justify-content: space-between;
-  gap: 16px;
-  flex-wrap: wrap;
-  margin-bottom: 20px;
+.group-panel {
+  border-top: 1px solid var(--border);
+  padding: 24px 22px 26px;
+  background: var(--bg-elevated);
+  animation: panelReveal 0.28s var(--ease-out);
 }
-.active-group-title {
-  margin: 0 0 6px;
-  font-family: var(--font-display);
-  font-size: 1.65rem;
-}
-.active-group-desc {
-  margin: 0;
-  color: var(--ink-secondary);
-  font-size: 0.94rem;
-  max-width: 66ch;
-}
-.active-group-count {
-  font-family: var(--font-mono);
-  font-size: 0.78rem;
-  padding: 6px 14px;
-  border-radius: var(--radius-pill);
-  background: var(--accent-teal-soft);
-  color: var(--accent-teal);
-  font-weight: 600;
+
+@keyframes panelReveal {
+  from { opacity: 0; transform: translateY(-6px); }
+  to { opacity: 1; transform: translateY(0); }
 }
 
 .subfilter-bar {
   display: flex;
   flex-wrap: wrap;
   gap: 8px;
-  margin-bottom: 24px;
-}
-.subfilter-bar[hidden] {
-  display: none;
+  margin-bottom: 22px;
 }
 .subfilter-btn {
   padding: 6px 14px;
   border-radius: var(--radius-pill);
   border: 1px solid var(--border);
-  background: var(--bg-elevated);
+  background: var(--bg-card);
   font-family: var(--font-mono);
   font-size: 0.75rem;
   font-weight: 600;
@@ -2054,14 +2014,31 @@ button {
 @media (max-width: 1060px) {
   .hero-grid {
     grid-template-columns: 1fr;
-    gap: 34px;
+    gap: 26px;
+  }
+  /* Mobile/tablet only: Name & Role first -> Photo directly underneath -> Summary & CTAs */
+  .hero-copy {
+    display: contents;
+  }
+  .hero-intro-top {
+    order: 1;
+  }
+  .hero-intro-top .hero-role {
+    margin-bottom: 0;
   }
   .hero-visual {
-    order: -1;
-    justify-content: flex-start;
+    order: 2;
+    justify-content: center;
+  }
+  .hero-intro-rest {
+    order: 3;
   }
   .portrait-frame {
-    max-width: 340px;
+    max-width: 360px;
+  }
+  .group-trigger {
+    grid-template-columns: 240px minmax(0, 1fr) auto;
+    gap: 18px;
   }
   .films-grid {
     grid-template-columns: repeat(2, minmax(0, 1fr));
@@ -2078,8 +2055,19 @@ button {
   .menu-toggle {
     display: inline-flex;
   }
-  .groups-grid {
+  .group-trigger {
     grid-template-columns: 1fr;
+    gap: 14px;
+    padding: 14px;
+  }
+  .group-preview-deck {
+    height: 175px;
+  }
+  .group-toggle-pill {
+    justify-self: start;
+  }
+  .group-panel {
+    padding: 18px 14px 20px;
   }
   .works-grid {
     grid-template-columns: repeat(2, minmax(0, 1fr));

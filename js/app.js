@@ -1,6 +1,6 @@
 /**
  * Interactive Portfolio Application — Muhamad Alfaannurrofiq Rahmawan
- * Supports: Bilingual (ID / EN), Dark / Light Theme, Grouped Collections,
+ * Supports: Bilingual (ID / EN), Dark / Light Theme, Inline Expandable Collection Groups,
  * Full Native PDF Viewer + Flip-Page Reader, Full-Screen Cinema Focus Modal,
  * Personal Photos Lightbox, and Direct Contact/Social Quick Bar.
  */
@@ -17,10 +17,10 @@
   const state = {
     lang: getInitialLang(),
     theme: getInitialTheme(),
-    activeGroupId: null, // null = showing Category Group Folder Cards
-    activeSubfilter: "all",
-    visibleWorks: [],
+    openGroups: new Set(), // Tracks which collection groups are expanded inline
+    groupSubfilters: {}, // Per-group active subfilter (e.g., { illustration: "all" })
     modalMode: "work", // "work" | "personal"
+    modalWorksList: [], // Active list of works inside the clicked group for Prev/Next
     modalIndex: -1,
     modalPageIndex: 0,
     pdfViewMode: "pdf", // "pdf" | "flip"
@@ -48,7 +48,7 @@
   // SVG ICONS
   // --------------------------------------------------------------------------
   const ICONS = {
-    arrowRight: `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 5l7 7-7 7"/></svg>`,
+    chevronDown: `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 9l6 6 6-6"/></svg>`,
     arrowUpRight: `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M7 17L17 7M7 7h10v10"/></svg>`,
     play: `<svg viewBox="0 0 24 24" fill="currentColor"><polygon points="6 4 20 12 6 20 6 4"/></svg>`,
     copy: `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="9" y="9" width="13" height="13" rx="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></svg>`,
@@ -141,6 +141,7 @@
     });
 
     renderAll();
+
     if (!document.getElementById("work-modal").hidden) {
       renderWorkModalContent();
     }
@@ -221,148 +222,66 @@
     }
   }
 
-  // --- GROUPED COLLECTIONS RENDERING ---
-  function renderWorksSection() {
-    const groupsGrid = document.getElementById("groups-grid");
-    const detailView = document.getElementById("group-detail-view");
-    const uiWorks = DATA.ui[state.lang].works;
-
-    if (!state.activeGroupId) {
-      groupsGrid.hidden = false;
-      detailView.hidden = true;
-
-      groupsGrid.innerHTML = DATA.groups
-        .map((grp) => {
-          const count = DATA.works.filter((w) => w.group === grp.id).length;
-          return `
-            <button type="button" class="group-card accent-${grp.accent}" data-open-group="${grp.id}">
-              <div class="group-preview-deck">
-                ${grp.previews
-                  .map((src) => `<img src="${src}" alt="${escapeHtml(t(grp.title))}" loading="lazy" />`)
-                  .join("")}
-                <span class="group-count-badge">${count} ${escapeHtml(uiWorks.itemsCountLabel)}</span>
-              </div>
-              <div class="group-card-body">
-                <h3 class="group-card-title">${escapeHtml(t(grp.title))}</h3>
-                <p class="group-card-desc">${escapeHtml(t(grp.desc))}</p>
-                <div class="group-card-cta">
-                  <span>${escapeHtml(uiWorks.openGroupBtn)}</span>
-                  ${ICONS.arrowRight}
-                </div>
-              </div>
-            </button>`;
-        })
-        .join("");
-
-      groupsGrid.querySelectorAll("[data-open-group]").forEach((btn) => {
-        btn.addEventListener("click", () => {
-          state.activeGroupId = btn.getAttribute("data-open-group");
-          state.activeSubfilter = "all";
-          renderWorksSection();
-          const sec = document.getElementById("works");
-          if (sec) sec.scrollIntoView({ behavior: "smooth", block: "start" });
-        });
-      });
-    } else {
-      groupsGrid.hidden = true;
-      detailView.hidden = false;
-      renderActiveGroupView();
-    }
+  // --- INLINE EXPANDABLE COLLECTION GROUPS (ALWAYS SYNCED WITH LANGUAGE) ---
+  function getFilteredGroupWorks(groupId) {
+    const allInGroup = DATA.works.filter((w) => w.group === groupId);
+    const activeSf = state.groupSubfilters[groupId] || "all";
+    return activeSf === "all" ? allInGroup : allInGroup.filter((w) => w.subcat === activeSf);
   }
 
-  function renderActiveGroupView() {
+  function renderGroupWorksHtml(grp) {
     const uiWorks = DATA.ui[state.lang].works;
-    const grp = DATA.groups.find((g) => g.id === state.activeGroupId);
-    if (!grp) return;
+    const allInGroup = DATA.works.filter((w) => w.group === grp.id);
+    const activeSf = state.groupSubfilters[grp.id] || "all";
+    const visible = getFilteredGroupWorks(grp.id);
 
-    // Group switcher pills
-    const switcher = document.getElementById("group-switcher");
-    switcher.innerHTML = DATA.groups
-      .map((g) => {
-        const count = DATA.works.filter((w) => w.group === g.id).length;
-        return `
-          <button
-            type="button"
-            class="filter-btn ${g.id === state.activeGroupId ? "active" : ""}"
-            role="tab"
-            aria-selected="${g.id === state.activeGroupId}"
-            data-switch-group="${g.id}"
-          >
-            <span>${escapeHtml(t(g.title))}</span>
-            <span class="filter-count">${count}</span>
-          </button>`;
-      })
-      .join("");
-
-    switcher.querySelectorAll("[data-switch-group]").forEach((btn) => {
-      btn.addEventListener("click", () => {
-        state.activeGroupId = btn.getAttribute("data-switch-group");
-        state.activeSubfilter = "all";
-        renderActiveGroupView();
-      });
-    });
-
-    const groupWorks = DATA.works.filter((w) => w.group === grp.id);
-
-    // Subfilter bar (only if group has subfilters, e.g., Illustration)
-    const subBar = document.getElementById("subfilter-bar");
+    let subfiltersHtml = "";
     if (Array.isArray(grp.subfilters) && grp.subfilters.length > 0) {
-      subBar.hidden = false;
-      subBar.innerHTML = grp.subfilters
-        .map((sf) => {
-          const cnt =
-            sf.id === "all"
-              ? groupWorks.length
-              : groupWorks.filter((w) => w.subcat === sf.id).length;
-          return `
-            <button
-              type="button"
-              class="subfilter-btn ${state.activeSubfilter === sf.id ? "active" : ""}"
-              data-subfilter="${sf.id}"
-            >
-              ${escapeHtml(t(sf.label))} (${cnt})
-            </button>`;
-        })
-        .join("");
-
-      subBar.querySelectorAll("[data-subfilter]").forEach((btn) => {
-        btn.addEventListener("click", () => {
-          state.activeSubfilter = btn.getAttribute("data-subfilter");
-          renderActiveGroupView();
-        });
-      });
-    } else {
-      subBar.hidden = true;
-      subBar.innerHTML = "";
+      subfiltersHtml = `
+        <div class="subfilter-bar" role="tablist" aria-label="${escapeHtml(t(grp.title))}">
+          ${grp.subfilters
+            .map((sf) => {
+              const cnt =
+                sf.id === "all"
+                  ? allInGroup.length
+                  : allInGroup.filter((w) => w.subcat === sf.id).length;
+              return `
+                <button
+                  type="button"
+                  class="subfilter-btn ${activeSf === sf.id ? "active" : ""}"
+                  role="tab"
+                  aria-selected="${activeSf === sf.id}"
+                  data-sf-group="${grp.id}"
+                  data-sf-val="${sf.id}"
+                >
+                  ${escapeHtml(t(sf.label))} (${cnt})
+                </button>`;
+            })
+            .join("")}
+        </div>`;
     }
 
-    // Filtered items inside active group
-    state.visibleWorks =
-      state.activeSubfilter === "all"
-        ? groupWorks.slice()
-        : groupWorks.filter((w) => w.subcat === state.activeSubfilter);
-
-    document.getElementById("active-group-title").textContent = t(grp.title);
-    document.getElementById("active-group-desc").textContent = t(grp.desc);
-    document.getElementById("active-group-count").textContent = `${state.visibleWorks.length} ${uiWorks.itemsCountLabel}`;
-
-    const grid = document.getElementById("works-grid");
-    grid.innerHTML = state.visibleWorks
+    const cardsHtml = visible
       .map((work, idx) => {
         const hasPdf = Boolean(work.pdfUrl);
         let rightBadge = "";
         let ctaLabel = uiWorks.viewWork;
 
         if (work.isComic) {
-          rightBadge = `<span class="work-chip comic-chip">${work.totalPagesNote}p PDF</span>`;
+          rightBadge = `<span class="work-chip comic-chip">${work.totalPagesNote} ${escapeHtml(uiWorks.pagesShort)} PDF</span>`;
           ctaLabel = uiWorks.readComic;
         } else if (hasPdf) {
-          rightBadge = `<span class="work-chip pdf-chip">${uiWorks.pdfBadge} (${work.totalPagesNote}p)</span>`;
+          rightBadge = `<span class="work-chip pdf-chip">${escapeHtml(uiWorks.pdfBadge)} (${work.totalPagesNote} ${escapeHtml(uiWorks.pagesShort)})</span>`;
           ctaLabel = uiWorks.openPdf;
         }
 
         return `
-          <button type="button" class="work-card ${work.isPixel ? "is-pixel" : ""}" data-work-idx="${idx}">
+          <button
+            type="button"
+            class="work-card ${work.isPixel ? "is-pixel" : ""}"
+            data-open-work-group="${grp.id}"
+            data-open-work-idx="${idx}"
+          >
             <div class="work-thumb">
               <img src="${work.cover}" alt="${escapeHtml(t(work.title))}" loading="lazy" />
               <div class="work-pill-overlay">
@@ -385,10 +304,82 @@
       })
       .join("");
 
-    grid.querySelectorAll(".work-card").forEach((card) => {
+    return `${subfiltersHtml}<div class="works-grid">${cardsHtml}</div>`;
+  }
+
+  function renderWorksSection() {
+    const stack = document.getElementById("groups-stack");
+    if (!stack) return;
+    const uiWorks = DATA.ui[state.lang].works;
+
+    stack.innerHTML = DATA.groups
+      .map((grp) => {
+        const isOpen = state.openGroups.has(grp.id);
+        const count = DATA.works.filter((w) => w.group === grp.id).length;
+        const countLabel =
+          state.lang === "en" && count === 1 ? "work" : uiWorks.itemsCountLabel;
+        const toggleText = isOpen ? uiWorks.closeGroupBtn : uiWorks.openGroupBtn;
+
+        return `
+          <section class="group-accordion accent-${grp.accent} ${isOpen ? "is-open" : ""}" data-group-section="${grp.id}">
+            <button
+              type="button"
+              class="group-trigger"
+              data-toggle-group="${grp.id}"
+              aria-expanded="${isOpen}"
+              aria-controls="panel-${grp.id}"
+            >
+              <div class="group-preview-deck">
+                ${grp.previews
+                  .map((src) => `<img src="${src}" alt="${escapeHtml(t(grp.title))}" loading="lazy" />`)
+                  .join("")}
+                <span class="group-count-badge">${count} ${escapeHtml(countLabel)}</span>
+              </div>
+              <div class="group-header-info">
+                <h3 class="group-card-title">${escapeHtml(t(grp.title))}</h3>
+                <p class="group-card-desc">${escapeHtml(t(grp.desc))}</p>
+              </div>
+              <span class="group-toggle-pill">
+                <span>${escapeHtml(toggleText)}</span>
+                ${ICONS.chevronDown}
+              </span>
+            </button>
+            <div class="group-panel" id="panel-${grp.id}" ${isOpen ? "" : "hidden"}>
+              ${isOpen ? renderGroupWorksHtml(grp) : ""}
+            </div>
+          </section>`;
+      })
+      .join("");
+
+    // Bind group open/close toggles (expands inline right inside that group!)
+    stack.querySelectorAll("[data-toggle-group]").forEach((btn) => {
+      btn.addEventListener("click", () => {
+        const grpId = btn.getAttribute("data-toggle-group");
+        if (state.openGroups.has(grpId)) {
+          state.openGroups.delete(grpId);
+        } else {
+          state.openGroups.add(grpId);
+        }
+        renderWorksSection();
+      });
+    });
+
+    // Bind subfilter pills inside open groups
+    stack.querySelectorAll("[data-sf-group]").forEach((btn) => {
+      btn.addEventListener("click", () => {
+        const grpId = btn.getAttribute("data-sf-group");
+        const val = btn.getAttribute("data-sf-val");
+        state.groupSubfilters[grpId] = val;
+        renderWorksSection();
+      });
+    });
+
+    // Bind work card clicks inside open groups
+    stack.querySelectorAll("[data-open-work-group]").forEach((card) => {
       card.addEventListener("click", () => {
-        const idx = Number(card.getAttribute("data-work-idx"));
-        openWorkModal(idx, card);
+        const grpId = card.getAttribute("data-open-work-group");
+        const idx = Number(card.getAttribute("data-open-work-idx"));
+        openWorkModal(grpId, idx, card);
       });
     });
   }
@@ -528,12 +519,12 @@
   const btnNextWork = document.getElementById("modal-next-work");
   const btnCloseModal = document.getElementById("modal-close-btn");
 
-  function openWorkModal(workIndex, triggerEl) {
+  function openWorkModal(groupId, workIndex, triggerEl) {
     state.modalMode = "work";
+    state.modalWorksList = getFilteredGroupWorks(groupId);
     state.modalIndex = workIndex;
     state.modalPageIndex = 0;
-    const work = state.visibleWorks[workIndex];
-    // On desktop, default directly to Full Original PDF when PDF exists; on small touch screens, Flip mode is super smooth with 1-click PDF open
+    const work = state.modalWorksList[workIndex];
     state.pdfViewMode = work && work.pdfUrl ? (window.innerWidth <= 720 ? "flip" : "pdf") : "flip";
     state.lastFocusedEl = triggerEl || document.activeElement;
     renderWorkModalContent();
@@ -595,7 +586,7 @@
       return;
     }
 
-    const work = state.visibleWorks[state.modalIndex];
+    const work = state.modalWorksList[state.modalIndex];
     if (!work) return;
     const grp = DATA.groups.find((g) => g.id === work.group);
     const hasPdf = Boolean(work.pdfUrl);
@@ -621,7 +612,6 @@
       )
       .join("");
 
-    // PDF Controls
     if (hasPdf) {
       pdfModeSwitch.hidden = false;
       modalPdfDownload.hidden = false;
@@ -634,7 +624,6 @@
     }
 
     if (hasPdf && state.pdfViewMode === "pdf") {
-      // Show Full Native Embedded PDF
       modalPdfStage.hidden = false;
       const targetSrc = `${work.pdfUrl}#view=FitH`;
       if (!modalPdfIframe.src.endsWith(targetSrc)) {
@@ -645,7 +634,6 @@
       modalPageCaption.hidden = true;
       modalThumbsStrip.hidden = true;
     } else if (hasPages) {
-      // Show Flip-Page Reader
       modalPdfStage.hidden = true;
       modalPdfIframe.src = "about:blank";
       modalImageStage.hidden = false;
@@ -688,7 +676,6 @@
         activeThumb.scrollIntoView({ behavior: "smooth", inline: "center", block: "nearest" });
       }
     } else {
-      // Single Artwork Lightbox
       modalPdfStage.hidden = true;
       modalPdfIframe.src = "about:blank";
       modalImageStage.hidden = false;
@@ -705,12 +692,12 @@
   }
 
   function stepModalItem(delta) {
-    const list = state.modalMode === "personal" ? DATA.personalPhotos : state.visibleWorks;
+    const list = state.modalMode === "personal" ? DATA.personalPhotos : state.modalWorksList;
     if (!list.length) return;
     state.modalIndex = (state.modalIndex + delta + list.length) % list.length;
     state.modalPageIndex = 0;
     if (state.modalMode === "work") {
-      const work = state.visibleWorks[state.modalIndex];
+      const work = state.modalWorksList[state.modalIndex];
       state.pdfViewMode = work && work.pdfUrl ? (window.innerWidth <= 720 ? "flip" : "pdf") : "flip";
     }
     renderWorkModalContent();
@@ -718,7 +705,7 @@
 
   function stepModalPage(delta) {
     if (state.modalMode !== "work") return;
-    const work = state.visibleWorks[state.modalIndex];
+    const work = state.modalWorksList[state.modalIndex];
     if (!work || !Array.isArray(work.pages)) return;
     const next = state.modalPageIndex + delta;
     if (next >= 0 && next < work.pages.length) {
@@ -770,7 +757,7 @@
 
   function closeCinemaModal() {
     filmModal.hidden = true;
-    cinemaVideoFrame.innerHTML = ""; // Stop video & audio immediately
+    cinemaVideoFrame.innerHTML = "";
     state.activeFilmIndex = -1;
     document.body.classList.remove("modal-open");
     if (state.lastFocusedEl && typeof state.lastFocusedEl.focus === "function") {
@@ -815,7 +802,7 @@
     if (e.target === filmModal) closeCinemaModal();
   });
 
-  // Global keyboard controls for both modals
+  // Keyboard shortcuts for modals
   document.addEventListener("keydown", (e) => {
     if (!filmModal.hidden) {
       if (e.key === "Escape") closeCinemaModal();
@@ -825,7 +812,7 @@
     }
     if (!workModal.hidden) {
       const isFlip = state.modalMode === "work" && state.pdfViewMode === "flip";
-      const work = state.visibleWorks[state.modalIndex];
+      const work = state.modalWorksList[state.modalIndex];
       const hasPages = isFlip && work && Array.isArray(work.pages) && work.pages.length > 1;
       if (e.key === "Escape") closeWorkModal();
       else if (e.key === "ArrowRight") {
@@ -838,7 +825,7 @@
     }
   });
 
-  // Touch swipe inside image stage
+  // Touch swipe inside modal image stage
   let touchStartX = 0;
   modalImageStage.addEventListener(
     "touchstart",
@@ -853,7 +840,7 @@
       const dx = e.changedTouches[0].clientX - touchStartX;
       if (Math.abs(dx) < 42) return;
       const isFlip = state.modalMode === "work" && state.pdfViewMode === "flip";
-      const work = state.visibleWorks[state.modalIndex];
+      const work = state.modalWorksList[state.modalIndex];
       const hasPages = isFlip && work && Array.isArray(work.pages) && work.pages.length > 1;
       if (dx < 0) {
         if (hasPages) stepModalPage(1);
@@ -867,14 +854,8 @@
   );
 
   // --------------------------------------------------------------------------
-  // CONTROLS: BACK TO GROUPS, LANGUAGE, THEME, MOBILE MENU, COPY EMAIL
+  // CONTROLS: LANGUAGE, THEME, MOBILE MENU, COPY EMAIL
   // --------------------------------------------------------------------------
-  document.getElementById("back-to-groups-btn").addEventListener("click", () => {
-    state.activeGroupId = null;
-    state.activeSubfilter = "all";
-    renderWorksSection();
-  });
-
   document.getElementById("lang-toggle").addEventListener("click", () => {
     applyLang(state.lang === "id" ? "en" : "id");
   });

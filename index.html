@@ -97,7 +97,7 @@
   }
   </script>
 
-  <link rel="stylesheet" href="css/style.css" />
+  <link rel="stylesheet" href="css/style.css?v=20261216d" />
 </head>
 <body>
   <a class="skip-link" href="#main-content">Skip to content</a>
@@ -173,48 +173,52 @@
       <div class="container">
         <div class="hero-grid">
           <div class="hero-copy">
-            <div class="hero-badges">
-              <span class="status-pill">
-                <span class="status-dot" aria-hidden="true"></span>
-                <span id="hero-location-text">Surakarta, Jawa Tengah</span>
-              </span>
-              <span class="eyebrow-pill" data-i18n="hero.eyebrow">S1 Desain Komunikasi Visual · FSRD UNS '25</span>
-            </div>
-
-            <h1 class="hero-title">
-              <span class="hero-name-first">Muhamad</span>
-              <span class="hero-name-middle">Alfaannurrofiq</span>
-              <span class="hero-name-last">Rahmawan<span class="accent-dot">.</span></span>
-            </h1>
-
-            <p class="hero-role" data-i18n="hero.roleLine">
-              Ilustrator, Desainer Grafis, Penulis &amp; Video Editor
-            </p>
-
-            <p class="hero-summary" data-i18n="hero.summary">
-              Aku mahasiswa DKV UNS yang suka banget ngolah cerita jadi visual yang ekspresif. Mulai dari tata letak editorial, poster, ilustrasi 2D, pixel art, komik, sampai film pendek, semuanya jadi mediumku buat bikin ide terasa hidup.
-            </p>
-
-            <div class="hero-actions">
-              <a href="#works" class="btn btn-primary">
-                <span data-i18n="hero.ctaWorks">Jelajahi Koleksi Karya</span>
-                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M5 12h14M13 5l7 7-7 7"/></svg>
-              </a>
-              <a href="#contact" class="btn btn-secondary">
-                <span data-i18n="hero.ctaContact">Hubungi Saya</span>
-              </a>
-            </div>
-
-            <blockquote class="hero-quote">
-              <div class="quote-meta">
-                <span class="quote-bars" aria-hidden="true">
-                  <i class="b-teal"></i><i class="b-cyan"></i><i class="b-purple"></i>
+            <div class="hero-intro-top">
+              <div class="hero-badges">
+                <span class="status-pill">
+                  <span class="status-dot" aria-hidden="true"></span>
+                  <span id="hero-location-text">Surakarta, Jawa Tengah</span>
                 </span>
-                <span data-i18n="hero.quoteLabel">Persona &amp; Filosofi</span>
+                <span class="eyebrow-pill" data-i18n="hero.eyebrow">S1 Desain Komunikasi Visual · FSRD UNS '25</span>
               </div>
-              <p class="quote-text" data-i18n="hero.quote">“Orang random yang numpang lewat.”</p>
-              <p class="quote-sub" data-i18n="hero.quoteSub">Kreativitas DKV lahir dari keberanian berekspresi secara autentik lewat cerita dan visual.</p>
-            </blockquote>
+
+              <h1 class="hero-title">
+                <span class="hero-name-first">Muhamad</span>
+                <span class="hero-name-middle">Alfaannurrofiq</span>
+                <span class="hero-name-last">Rahmawan<span class="accent-dot">.</span></span>
+              </h1>
+
+              <p class="hero-role" data-i18n="hero.roleLine">
+                Ilustrator, Desainer Grafis, Penulis &amp; Video Editor
+              </p>
+            </div>
+
+            <div class="hero-intro-rest">
+              <p class="hero-summary" data-i18n="hero.summary">
+                Aku mahasiswa DKV UNS yang suka banget ngolah cerita jadi visual yang ekspresif. Mulai dari tata letak editorial, poster, ilustrasi 2D, pixel art, komik, sampai film pendek, semuanya jadi mediumku buat bikin ide terasa hidup.
+              </p>
+
+              <div class="hero-actions">
+                <a href="#works" class="btn btn-primary">
+                  <span data-i18n="hero.ctaWorks">Jelajahi Koleksi Karya</span>
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M5 12h14M13 5l7 7-7 7"/></svg>
+                </a>
+                <a href="#contact" class="btn btn-secondary">
+                  <span data-i18n="hero.ctaContact">Hubungi Saya</span>
+                </a>
+              </div>
+
+              <blockquote class="hero-quote">
+                <div class="quote-meta">
+                  <span class="quote-bars" aria-hidden="true">
+                    <i class="b-teal"></i><i class="b-cyan"></i><i class="b-purple"></i>
+                  </span>
+                  <span data-i18n="hero.quoteLabel">Persona &amp; Filosofi</span>
+                </div>
+                <p class="quote-text" data-i18n="hero.quote">“Orang random yang numpang lewat.”</p>
+                <p class="quote-sub" data-i18n="hero.quoteSub">Kreativitas DKV lahir dari keberanian berekspresi secara autentik lewat cerita dan visual.</p>
+              </blockquote>
+            </div>
           </div>
 
           <div class="hero-visual">
@@ -256,34 +260,8 @@
           </div>
         </div>
 
-        <!-- Level 1: Category Group Folder Cards (Shown by default) -->
-        <div class="groups-grid" id="groups-grid"></div>
-
-        <!-- Level 2: Active Group Detail View (Shown only when user clicks a group) -->
-        <div class="group-detail-view" id="group-detail-view" hidden>
-          <div class="group-toolbar">
-            <button type="button" class="btn btn-secondary btn-sm back-groups-btn" id="back-to-groups-btn">
-              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M19 12H5M12 19l-7-7 7-7"/></svg>
-              <span data-i18n="works.backToGroupsBtn">Kembali ke Semua Kategori</span>
-            </button>
-
-            <div class="group-switcher" id="group-switcher" role="tablist"></div>
-          </div>
-
-          <div class="active-group-header">
-            <div>
-              <h3 class="active-group-title" id="active-group-title"></h3>
-              <p class="active-group-desc" id="active-group-desc"></p>
-            </div>
-            <span class="active-group-count" id="active-group-count"></span>
-          </div>
-
-          <!-- Optional Sub-filters (e.g. inside Ilustrasi 2D & Pixel Art) -->
-          <div class="subfilter-bar" id="subfilter-bar" hidden></div>
-
-          <!-- Works inside active group -->
-          <div class="works-grid" id="works-grid"></div>
-        </div>
+        <!-- Inline Expandable Collection Groups (Click any group -> works expand directly inside it) -->
+        <div class="groups-stack" id="groups-stack"></div>
       </div>
     </section>
 
@@ -507,7 +485,7 @@
   <!-- Toast Notification -->
   <div class="toast" id="toast" role="status" aria-live="polite"></div>
 
-  <script src="data/portfolio-data.js"></script>
-  <script src="js/app.js"></script>
+  <script src="data/portfolio-data.js?v=20261216d"></script>
+  <script src="js/app.js?v=20261216d"></script>
 </body>
 </html>
