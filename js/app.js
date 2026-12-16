@@ -1,7 +1,8 @@
 /**
  * Interactive Portfolio Application — Muhamad Alfaannurrofiq Rahmawan
- * Supports: Bilingual (ID / EN), Dark / Light Theme, Filterable Gallery,
- * Multi-Page Publication & Comic Reader, Inline YouTube Film Player, Copy Email.
+ * Supports: Bilingual (ID / EN), Dark / Light Theme, Grouped Collections,
+ * Full Native PDF Viewer + Flip-Page Reader, Full-Screen Cinema Focus Modal,
+ * Personal Photos Lightbox, and Direct Contact/Social Quick Bar.
  */
 
 (function () {
@@ -16,10 +17,14 @@
   const state = {
     lang: getInitialLang(),
     theme: getInitialTheme(),
-    activeFilter: "all",
-    filteredWorks: [],
-    modalWorkIndex: -1,
+    activeGroupId: null, // null = showing Category Group Folder Cards
+    activeSubfilter: "all",
+    visibleWorks: [],
+    modalMode: "work", // "work" | "personal"
+    modalIndex: -1,
     modalPageIndex: 0,
+    pdfViewMode: "pdf", // "pdf" | "flip"
+    activeFilmIndex: -1,
     lastFocusedEl: null,
   };
 
@@ -40,15 +45,13 @@
   }
 
   // --------------------------------------------------------------------------
-  // SVG ICON LIBRARY
+  // SVG ICONS
   // --------------------------------------------------------------------------
   const ICONS = {
-    brush: `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M18.37 2.63L14 7l-1.59-1.59a2 2 0 0 0-2.82 0L8 7l9 9 1.59-1.59a2 2 0 0 0 0-2.82L17 10l4.37-4.37a2.12 2.12 0 1 0-3-3Z"/><path d="M9 8c-2 3-4 3.5-7 4l8 10c2-1 6-5 6-7"/></svg>`,
-    grid: `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="7" height="9" rx="1.5"/><rect x="14" y="3" width="7" height="5" rx="1.5"/><rect x="14" y="12" width="7" height="9" rx="1.5"/><rect x="3" y="16" width="7" height="5" rx="1.5"/></svg>`,
-    pen: `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M12 20h9"/><path d="M16.5 3.5a2.12 2.12 0 0 1 3 3L7 19l-4 1 1-4Z"/></svg>`,
-    film: `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="4" width="20" height="16" rx="2"/><path d="M7 4v16M17 4v16M2 8h5M2 12h20M2 16h5M17 8h5M17 16h5"/></svg>`,
+    arrowRight: `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 5l7 7-7 7"/></svg>`,
     arrowUpRight: `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M7 17L17 7M7 7h10v10"/></svg>`,
     play: `<svg viewBox="0 0 24 24" fill="currentColor"><polygon points="6 4 20 12 6 20 6 4"/></svg>`,
+    copy: `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="9" y="9" width="13" height="13" rx="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></svg>`,
     linkedin: `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M16 8a6 6 0 0 1 6 6v7h-4v-7a2 2 0 0 0-2-2 2 2 0 0 0-2 2v7h-4v-7a6 6 0 0 1 6-6z"/><rect x="2" y="9" width="4" height="12"/><circle cx="4" cy="4" r="2"/></svg>`,
     instagram: `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="2" width="20" height="20" rx="5"/><path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z"/><line x1="17.5" y1="6.5" x2="17.51" y2="6.5"/></svg>`,
     palette: `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><circle cx="13.5" cy="6.5" r=".5" fill="currentColor"/><circle cx="17.5" cy="10.5" r=".5" fill="currentColor"/><circle cx="8.5" cy="7.5" r=".5" fill="currentColor"/><circle cx="6.5" cy="12.5" r=".5" fill="currentColor"/><path d="M12 2C6.5 2 2 6.5 2 12s4.5 10 10 10c.926 0 1.648-.746 1.648-1.688 0-.437-.18-.835-.437-1.125-.29-.289-.438-.652-.438-1.125a1.64 1.64 0 0 1 1.668-1.668h1.996c3.051 0 5.555-2.503 5.555-5.554C21.965 6.012 17.461 2 12 2z"/></svg>`,
@@ -88,6 +91,29 @@
     showToast._timer = setTimeout(() => el.classList.remove("show"), 2400);
   }
 
+  async function copyPrimaryEmail(labelEl) {
+    const email = DATA.config.emailPrimary;
+    const copiedLabel = DATA.ui[state.lang].contact.copiedBtn;
+    const copyLabel = DATA.ui[state.lang].contact.copyBtn;
+
+    try {
+      await navigator.clipboard.writeText(email);
+    } catch (_) {
+      const ta = document.createElement("textarea");
+      ta.value = email;
+      document.body.appendChild(ta);
+      ta.select();
+      document.execCommand("copy");
+      document.body.removeChild(ta);
+    }
+
+    if (labelEl) labelEl.textContent = copiedLabel;
+    showToast(`${copiedLabel} — ${email}`);
+    setTimeout(() => {
+      if (labelEl) labelEl.textContent = copyLabel;
+    }, 2000);
+  }
+
   // --------------------------------------------------------------------------
   // THEME & LANGUAGE
   // --------------------------------------------------------------------------
@@ -96,7 +122,7 @@
     document.documentElement.setAttribute("data-theme", theme);
     const metaTheme = document.querySelector('meta[name="theme-color"]');
     if (metaTheme) {
-      metaTheme.setAttribute("content", theme === "dark" ? "#0E0E11" : "#F7F4EE");
+      metaTheme.setAttribute("content", theme === "dark" ? "#0B1114" : "#F1F6F6");
     }
     try {
       localStorage.setItem("alfa_portfolio_theme", theme);
@@ -115,9 +141,11 @@
     });
 
     renderAll();
-    // If modal is currently open, refresh its localized strings too
-    if (state.modalWorkIndex >= 0 && !document.getElementById("work-modal").hidden) {
-      renderModalContent();
+    if (!document.getElementById("work-modal").hidden) {
+      renderWorkModalContent();
+    }
+    if (!document.getElementById("film-modal").hidden && state.activeFilmIndex >= 0) {
+      renderCinemaContent(false);
     }
   }
 
@@ -129,29 +157,26 @@
     document.querySelectorAll("[data-i18n]").forEach((el) => {
       const key = el.getAttribute("data-i18n");
       const val = getNested(dict, key);
-      if (typeof val === "string") {
-        el.textContent = val;
-      }
+      if (typeof val === "string") el.textContent = val;
     });
 
-    // Dynamic config fields (1-line updatable location, emails, badges)
     const cfg = DATA.config;
     const locStr = t(cfg.currentLocation);
     const origStr = t(cfg.originLocation);
-    const heroLoc = document.getElementById("hero-location-text");
-    const contactLoc = document.getElementById("contact-current-loc");
-    const contactOrigin = document.getElementById("contact-origin-loc");
-    const roleBadge = document.getElementById("hero-role-badge");
-    const availEl = document.getElementById("hero-availability");
+
+    const setEl = (id, val) => {
+      const el = document.getElementById(id);
+      if (el) el.textContent = val;
+    };
+    setEl("hero-location-text", locStr);
+    setEl("contact-current-loc", locStr);
+    setEl("contact-origin-loc", origStr);
+    setEl("hero-role-badge", t(cfg.currentRoleBadge));
+    setEl("hero-availability", t(cfg.availabilityStatus));
+    setEl("footer-year", cfg.lastUpdated || "2026");
+
     const primaryEmail = document.getElementById("primary-email-link");
     const academicEmail = document.getElementById("academic-email-link");
-    const footerYear = document.getElementById("footer-year");
-
-    if (heroLoc) heroLoc.textContent = locStr;
-    if (contactLoc) contactLoc.textContent = locStr;
-    if (contactOrigin) contactOrigin.textContent = origStr;
-    if (roleBadge) roleBadge.textContent = t(cfg.currentRoleBadge);
-    if (availEl) availEl.textContent = t(cfg.availabilityStatus);
     if (primaryEmail) {
       primaryEmail.textContent = cfg.emailPrimary;
       primaryEmail.href = `mailto:${cfg.emailPrimary}`;
@@ -160,121 +185,196 @@
       academicEmail.textContent = cfg.emailAcademic;
       academicEmail.href = `mailto:${cfg.emailAcademic}`;
     }
-    if (footerYear) footerYear.textContent = cfg.lastUpdated || "2026";
+  }
 
-    // Localized aria labels
-    const filterBar = document.getElementById("works-filters");
-    if (filterBar) {
-      filterBar.setAttribute(
-        "aria-label",
-        state.lang === "en" ? "Filter works by category" : "Filter Kategori Karya"
-      );
-    }
-    const statsStrip = document.getElementById("stats-strip");
-    if (statsStrip) {
-      statsStrip.setAttribute(
-        "aria-label",
-        state.lang === "en" ? "Creative Profile Highlights" : "Ringkasan Profil Kreatif"
-      );
+  function renderQuickConnectBar() {
+    const bar = document.getElementById("quick-connect-bar");
+    if (!bar) return;
+    const uiHero = DATA.ui[state.lang].hero;
+    const uiContact = DATA.ui[state.lang].contact;
+
+    bar.innerHTML = `
+      <div class="qc-email-group">
+        <span class="qc-label">${escapeHtml(uiHero.quickConnectLabel)}</span>
+        <a href="mailto:${escapeHtml(DATA.config.emailPrimary)}" class="qc-email-link">${escapeHtml(DATA.config.emailPrimary)}</a>
+        <button type="button" class="qc-copy-mini" id="qc-copy-btn">
+          ${ICONS.copy}
+          <span id="qc-copy-label">${escapeHtml(uiContact.copyBtn)}</span>
+        </button>
+      </div>
+      <div class="qc-socials">
+        ${DATA.socials
+          .map(
+            (soc, i) => `
+            <a href="${soc.url}" target="_blank" rel="noopener noreferrer" class="qc-pill ${i % 3 === 2 ? "is-purple" : ""}" title="${escapeHtml(soc.name)} — ${escapeHtml(soc.handle)}">
+              ${ICONS[soc.icon] || ICONS.arrowUpRight}
+              <span>${escapeHtml(soc.name === "Instagram (Art)" ? "@presiden.wibu_" : soc.name === "Instagram" ? "@alpaaw_08" : soc.name)}</span>
+            </a>`
+          )
+          .join("")}
+      </div>`;
+
+    const qcBtn = document.getElementById("qc-copy-btn");
+    const qcLbl = document.getElementById("qc-copy-label");
+    if (qcBtn) {
+      qcBtn.addEventListener("click", () => copyPrimaryEmail(qcLbl));
     }
   }
 
-  function renderStats() {
-    const container = document.getElementById("stats-strip");
-    if (!container) return;
-    const stats = DATA.ui[state.lang].stats;
-    container.innerHTML = stats
-      .map(
-        (s) => `
-        <div class="stat-card">
-          <span class="stat-value">${escapeHtml(s.value)}</span>
-          <span class="stat-label">${escapeHtml(s.label)}</span>
-        </div>`
-      )
-      .join("");
+  // --- GROUPED COLLECTIONS RENDERING ---
+  function renderWorksSection() {
+    const groupsGrid = document.getElementById("groups-grid");
+    const detailView = document.getElementById("group-detail-view");
+    const uiWorks = DATA.ui[state.lang].works;
+
+    if (!state.activeGroupId) {
+      groupsGrid.hidden = false;
+      detailView.hidden = true;
+
+      groupsGrid.innerHTML = DATA.groups
+        .map((grp) => {
+          const count = DATA.works.filter((w) => w.group === grp.id).length;
+          return `
+            <button type="button" class="group-card accent-${grp.accent}" data-open-group="${grp.id}">
+              <div class="group-preview-deck">
+                ${grp.previews
+                  .map((src) => `<img src="${src}" alt="${escapeHtml(t(grp.title))}" loading="lazy" />`)
+                  .join("")}
+                <span class="group-count-badge">${count} ${escapeHtml(uiWorks.itemsCountLabel)}</span>
+              </div>
+              <div class="group-card-body">
+                <h3 class="group-card-title">${escapeHtml(t(grp.title))}</h3>
+                <p class="group-card-desc">${escapeHtml(t(grp.desc))}</p>
+                <div class="group-card-cta">
+                  <span>${escapeHtml(uiWorks.openGroupBtn)}</span>
+                  ${ICONS.arrowRight}
+                </div>
+              </div>
+            </button>`;
+        })
+        .join("");
+
+      groupsGrid.querySelectorAll("[data-open-group]").forEach((btn) => {
+        btn.addEventListener("click", () => {
+          state.activeGroupId = btn.getAttribute("data-open-group");
+          state.activeSubfilter = "all";
+          renderWorksSection();
+          const sec = document.getElementById("works");
+          if (sec) sec.scrollIntoView({ behavior: "smooth", block: "start" });
+        });
+      });
+    } else {
+      groupsGrid.hidden = true;
+      detailView.hidden = false;
+      renderActiveGroupView();
+    }
   }
 
-  function renderFilters() {
-    const container = document.getElementById("works-filters");
-    if (!container) return;
-    const filters = DATA.ui[state.lang].works.filters;
+  function renderActiveGroupView() {
+    const uiWorks = DATA.ui[state.lang].works;
+    const grp = DATA.groups.find((g) => g.id === state.activeGroupId);
+    if (!grp) return;
 
-    container.innerHTML = filters
-      .map((f) => {
-        const count =
-          f.id === "all"
-            ? DATA.works.length
-            : DATA.works.filter((w) => w.category === f.id).length;
-        const active = state.activeFilter === f.id ? "active" : "";
+    // Group switcher pills
+    const switcher = document.getElementById("group-switcher");
+    switcher.innerHTML = DATA.groups
+      .map((g) => {
+        const count = DATA.works.filter((w) => w.group === g.id).length;
         return `
           <button
             type="button"
-            class="filter-btn ${active}"
+            class="filter-btn ${g.id === state.activeGroupId ? "active" : ""}"
             role="tab"
-            aria-selected="${state.activeFilter === f.id}"
-            data-filter="${f.id}"
+            aria-selected="${g.id === state.activeGroupId}"
+            data-switch-group="${g.id}"
           >
-            <span>${escapeHtml(f.label)}</span>
+            <span>${escapeHtml(t(g.title))}</span>
             <span class="filter-count">${count}</span>
           </button>`;
       })
       .join("");
 
-    container.querySelectorAll(".filter-btn").forEach((btn) => {
+    switcher.querySelectorAll("[data-switch-group]").forEach((btn) => {
       btn.addEventListener("click", () => {
-        state.activeFilter = btn.getAttribute("data-filter");
-        renderFilters();
-        renderWorks();
+        state.activeGroupId = btn.getAttribute("data-switch-group");
+        state.activeSubfilter = "all";
+        renderActiveGroupView();
       });
     });
-  }
 
-  function getCategoryLabel(catId) {
-    const f = DATA.ui[state.lang].works.filters.find((item) => item.id === catId);
-    return f ? f.label : catId;
-  }
+    const groupWorks = DATA.works.filter((w) => w.group === grp.id);
 
-  function renderWorks() {
+    // Subfilter bar (only if group has subfilters, e.g., Illustration)
+    const subBar = document.getElementById("subfilter-bar");
+    if (Array.isArray(grp.subfilters) && grp.subfilters.length > 0) {
+      subBar.hidden = false;
+      subBar.innerHTML = grp.subfilters
+        .map((sf) => {
+          const cnt =
+            sf.id === "all"
+              ? groupWorks.length
+              : groupWorks.filter((w) => w.subcat === sf.id).length;
+          return `
+            <button
+              type="button"
+              class="subfilter-btn ${state.activeSubfilter === sf.id ? "active" : ""}"
+              data-subfilter="${sf.id}"
+            >
+              ${escapeHtml(t(sf.label))} (${cnt})
+            </button>`;
+        })
+        .join("");
+
+      subBar.querySelectorAll("[data-subfilter]").forEach((btn) => {
+        btn.addEventListener("click", () => {
+          state.activeSubfilter = btn.getAttribute("data-subfilter");
+          renderActiveGroupView();
+        });
+      });
+    } else {
+      subBar.hidden = true;
+      subBar.innerHTML = "";
+    }
+
+    // Filtered items inside active group
+    state.visibleWorks =
+      state.activeSubfilter === "all"
+        ? groupWorks.slice()
+        : groupWorks.filter((w) => w.subcat === state.activeSubfilter);
+
+    document.getElementById("active-group-title").textContent = t(grp.title);
+    document.getElementById("active-group-desc").textContent = t(grp.desc);
+    document.getElementById("active-group-count").textContent = `${state.visibleWorks.length} ${uiWorks.itemsCountLabel}`;
+
     const grid = document.getElementById("works-grid");
-    if (!grid) return;
-    const uiWorks = DATA.ui[state.lang].works;
-
-    state.filteredWorks =
-      state.activeFilter === "all"
-        ? DATA.works.slice()
-        : DATA.works.filter((w) => w.category === state.activeFilter);
-
-    grid.innerHTML = state.filteredWorks
+    grid.innerHTML = state.visibleWorks
       .map((work, idx) => {
-        const hasPages = Array.isArray(work.pages) && work.pages.length > 0;
-        const isPixel = work.id.includes("pixel");
-        const aspectClass = work.aspect ? `is-${work.aspect}` : "";
-        let badgeRight = "";
+        const hasPdf = Boolean(work.pdfUrl);
+        let rightBadge = "";
         let ctaLabel = uiWorks.viewWork;
 
         if (work.isComic) {
-          badgeRight = `<span class="work-chip comic-chip">${work.totalPagesNote} ${uiWorks.pagesLabel}</span>`;
+          rightBadge = `<span class="work-chip comic-chip">${work.totalPagesNote}p PDF</span>`;
           ctaLabel = uiWorks.readComic;
-        } else if (hasPages) {
-          badgeRight = `<span class="work-chip pages-chip">${work.totalPagesNote} ${uiWorks.pagesLabel}</span>`;
-          ctaLabel = uiWorks.readPublication;
+        } else if (hasPdf) {
+          rightBadge = `<span class="work-chip pdf-chip">${uiWorks.pdfBadge} (${work.totalPagesNote}p)</span>`;
+          ctaLabel = uiWorks.openPdf;
         }
 
         return `
-          <button type="button" class="work-card ${aspectClass} ${isPixel ? "is-pixel" : ""}" data-work-idx="${idx}">
+          <button type="button" class="work-card ${work.isPixel ? "is-pixel" : ""}" data-work-idx="${idx}">
             <div class="work-thumb">
               <img src="${work.cover}" alt="${escapeHtml(t(work.title))}" loading="lazy" />
               <div class="work-pill-overlay">
-                <span class="work-chip">${escapeHtml(getCategoryLabel(work.category))}</span>
-                ${badgeRight}
+                <span class="work-chip">${escapeHtml(work.year)}</span>
+                ${rightBadge}
               </div>
             </div>
             <div class="work-body">
               <div class="work-meta-row">
-                <span>${escapeHtml(work.year)}</span>
                 <span>${escapeHtml(t(work.medium).split("·")[0].trim())}</span>
               </div>
-              <h3 class="work-title">${escapeHtml(t(work.title))}</h3>
+              <h4 class="work-title">${escapeHtml(t(work.title))}</h4>
               <p class="work-role">${escapeHtml(t(work.role))}</p>
               <div class="work-cta-row">
                 <span>${escapeHtml(ctaLabel)}</span>
@@ -293,28 +393,22 @@
     });
   }
 
+  // --- SHORT FILMS SECTION (CLICK ANYWHERE -> FULL-SCREEN CINEMA FOCUS) ---
   function renderFilms() {
     const grid = document.getElementById("films-grid");
     if (!grid) return;
     const uiFilms = DATA.ui[state.lang].films;
 
     grid.innerHTML = DATA.films
-      .map((film) => {
+      .map((film, idx) => {
         const thumbUrl = `https://i.ytimg.com/vi/${film.youtubeId}/hqdefault.jpg`;
         return `
-          <article class="film-card">
-            <div class="film-player-box" data-film-box="${film.id}">
-              <button
-                type="button"
-                class="film-poster-btn"
-                data-play-yt="${film.youtubeId}"
-                data-film-title="${escapeHtml(t(film.title))}"
-                aria-label="${escapeHtml(uiFilms.playBtn)}: ${escapeHtml(t(film.title))}"
-              >
-                <img src="${thumbUrl}" alt="${escapeHtml(t(film.title))} — Thumbnail" loading="lazy" />
-                <span class="film-play-circle">${ICONS.play}</span>
-                <span class="film-duration-badge">${escapeHtml(film.duration)}</span>
-              </button>
+          <article class="film-card" data-film-idx="${idx}" tabindex="0" role="button" aria-label="${escapeHtml(uiFilms.playBtn)}: ${escapeHtml(t(film.title))}">
+            <div class="film-poster-wrap">
+              <img src="${thumbUrl}" alt="${escapeHtml(t(film.title))} — Thumbnail" loading="lazy" />
+              <span class="film-focus-pill">${escapeHtml(uiFilms.focusHint)}</span>
+              <span class="film-play-circle">${ICONS.play}</span>
+              <span class="film-duration-badge">${escapeHtml(film.duration)}</span>
             </div>
             <div class="film-info">
               <div class="film-meta">
@@ -325,10 +419,10 @@
               <p class="film-subtitle">${escapeHtml(t(film.subtitle))}</p>
               <p class="film-desc">${escapeHtml(t(film.description))}</p>
               <div class="film-actions">
-                <button type="button" class="btn btn-secondary btn-sm" data-play-trigger="${film.id}" data-yt-id="${film.youtubeId}">
+                <span class="btn btn-primary btn-sm">
                   ${escapeHtml(uiFilms.playBtn)}
-                </button>
-                <a href="${film.url}" target="_blank" rel="noopener noreferrer" class="film-link">
+                </span>
+                <a href="${film.url}" target="_blank" rel="noopener noreferrer" class="film-link" data-external-yt="true">
                   <span>${escapeHtml(uiFilms.watchYoutube)}</span>
                   ${ICONS.arrowUpRight}
                 </a>
@@ -338,126 +432,49 @@
       })
       .join("");
 
-    function activateFilmEmbed(box, ytId, title) {
-      if (!box) return;
-      box.innerHTML = `<iframe
-        src="https://www.youtube-nocookie.com/embed/${ytId}?autoplay=1&rel=0"
-        title="${escapeHtml(title)}"
-        allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
-        allowfullscreen
-      ></iframe>`;
-    }
-
-    grid.querySelectorAll("[data-play-yt]").forEach((btn) => {
-      btn.addEventListener("click", () => {
-        const box = btn.closest(".film-player-box");
-        activateFilmEmbed(box, btn.getAttribute("data-play-yt"), btn.getAttribute("data-film-title"));
+    grid.querySelectorAll(".film-card").forEach((card) => {
+      const idx = Number(card.getAttribute("data-film-idx"));
+      card.addEventListener("click", (e) => {
+        if (e.target.closest("[data-external-yt]")) return;
+        openCinemaModal(idx, card);
       });
-    });
-
-    grid.querySelectorAll("[data-play-trigger]").forEach((btn) => {
-      btn.addEventListener("click", () => {
-        const filmId = btn.getAttribute("data-play-trigger");
-        const ytId = btn.getAttribute("data-yt-id");
-        const box = grid.querySelector(`[data-film-box="${filmId}"]`);
-        activateFilmEmbed(box, ytId, filmId);
+      card.addEventListener("keydown", (e) => {
+        if (e.key === "Enter" || e.key === " ") {
+          if (e.target.closest("[data-external-yt]")) return;
+          e.preventDefault();
+          openCinemaModal(idx, card);
+        }
       });
     });
   }
 
-  function renderHobbiesAndSkills() {
-    const hobbiesGrid = document.getElementById("hobbies-grid");
-    if (hobbiesGrid) {
-      hobbiesGrid.innerHTML = DATA.ui[state.lang].about.hobbies
-        .map(
-          (h) => `
-          <div class="hobby-card">
-            <h4>${escapeHtml(h.title)}</h4>
-            <p>${escapeHtml(h.desc)}</p>
-          </div>`
-        )
-        .join("");
-    }
+  // --- PERSONAL PHOTOS GALLERY (FOTO PRIBADI) ---
+  function renderPersonalPhotos() {
+    const grid = document.getElementById("personal-photos-grid");
+    if (!grid) return;
 
-    const skillsGrid = document.getElementById("skills-grid");
-    if (skillsGrid) {
-      skillsGrid.innerHTML = DATA.skills
-        .map(
-          (sk) => `
-          <article class="skill-card accent-${sk.accent}">
-            <div class="skill-icon">${ICONS[sk.icon] || ""}</div>
-            <div>
-              <h4 class="skill-title">${escapeHtml(t(sk.title))}</h4>
-              <p class="skill-sub">${escapeHtml(t(sk.subtitle))}</p>
-            </div>
-            <div class="skill-tags">
-              ${(sk.tags[state.lang] || sk.tags.id)
-                .map((tag) => `<span class="skill-tag">${escapeHtml(tag)}</span>`)
-                .join("")}
-            </div>
-          </article>`
-        )
-        .join("");
-    }
+    grid.innerHTML = DATA.personalPhotos
+      .map(
+        (photo, idx) => `
+        <button type="button" class="personal-photo-card" data-personal-idx="${idx}">
+          <img src="${photo.src}" alt="${escapeHtml(t(photo.caption))}" loading="lazy" />
+          <span class="personal-photo-cap">
+            <span class="personal-photo-year">${escapeHtml(photo.year)}</span>
+            <span class="personal-photo-text">${escapeHtml(t(photo.caption))}</span>
+          </span>
+        </button>`
+      )
+      .join("");
+
+    grid.querySelectorAll(".personal-photo-card").forEach((card) => {
+      card.addEventListener("click", () => {
+        const idx = Number(card.getAttribute("data-personal-idx"));
+        openPersonalPhotoModal(idx, card);
+      });
+    });
   }
 
-  function renderTimelines() {
-    const eduList = document.getElementById("education-list");
-    if (eduList) {
-      eduList.innerHTML = DATA.education
-        .map(
-          (ed) => `
-          <li class="timeline-item ${ed.current ? "accent-red" : ""}">
-            <div class="tl-top">
-              <span class="tl-period">${escapeHtml(t(ed.period))}</span>
-              <span class="tl-badge">${escapeHtml(ed.location)}</span>
-            </div>
-            <h4 class="tl-title">${escapeHtml(ed.institution)}</h4>
-            <p class="tl-desc">${escapeHtml(t(ed.detail))}</p>
-          </li>`
-        )
-        .join("");
-    }
-
-    const eduSnap = document.getElementById("edu-snapshot");
-    if (eduSnap) {
-      const expUi = DATA.ui[state.lang].experience;
-      eduSnap.innerHTML = `
-        <div class="edu-snapshot-box">
-          <h4 class="edu-snapshot-title">${escapeHtml(expUi.eduNoteTitle)}</h4>
-          <dl class="edu-snapshot-list">
-            ${expUi.eduNotes
-              .map(
-                (item) => `
-                <div>
-                  <dt>${escapeHtml(item.k)}</dt>
-                  <dd>${escapeHtml(item.v)}</dd>
-                </div>`
-              )
-              .join("")}
-          </dl>
-        </div>`;
-    }
-
-    const expList = document.getElementById("experience-list");
-    if (expList) {
-      expList.innerHTML = DATA.experience
-        .map(
-          (ex) => `
-          <li class="timeline-item accent-${ex.accent}">
-            <div class="tl-top">
-              <span class="tl-period">${escapeHtml(ex.period)}</span>
-              <span class="tl-badge">${escapeHtml(t(ex.badge))}</span>
-            </div>
-            <h4 class="tl-title">${escapeHtml(t(ex.role))}</h4>
-            <p class="tl-org">${escapeHtml(t(ex.org))}</p>
-            <p class="tl-desc">${escapeHtml(t(ex.desc))}</p>
-          </li>`
-        )
-        .join("");
-    }
-  }
-
+  // --- SOCIALS SECTION ---
   function renderSocials() {
     const grid = document.getElementById("socials-grid");
     if (!grid) return;
@@ -479,20 +496,25 @@
 
   function renderAll() {
     renderStaticI18n();
-    renderStats();
-    renderFilters();
-    renderWorks();
+    renderQuickConnectBar();
+    renderWorksSection();
     renderFilms();
-    renderHobbiesAndSkills();
-    renderTimelines();
+    renderPersonalPhotos();
     renderSocials();
   }
 
   // --------------------------------------------------------------------------
-  // MODAL LIGHTBOX + MULTI-PAGE PUBLICATION / COMIC READER
+  // MODAL 1: WORK LIGHTBOX / FULL PDF VIEWER / FLIP READER / PERSONAL PHOTO
   // --------------------------------------------------------------------------
-  const modal = document.getElementById("work-modal");
+  const workModal = document.getElementById("work-modal");
   const modalMainImg = document.getElementById("modal-main-img");
+  const modalImageStage = document.getElementById("modal-image-stage");
+  const modalPdfStage = document.getElementById("modal-pdf-stage");
+  const modalPdfIframe = document.getElementById("modal-pdf-iframe");
+  const pdfModeSwitch = document.getElementById("pdf-mode-switch");
+  const btnModePdf = document.getElementById("btn-mode-pdf");
+  const btnModeFlip = document.getElementById("btn-mode-flip");
+  const modalPdfDownload = document.getElementById("modal-pdf-download");
   const modalTitle = document.getElementById("modal-title");
   const modalDesc = document.getElementById("modal-desc");
   const modalSpecs = document.getElementById("modal-specs");
@@ -507,42 +529,88 @@
   const btnCloseModal = document.getElementById("modal-close-btn");
 
   function openWorkModal(workIndex, triggerEl) {
-    state.modalWorkIndex = workIndex;
+    state.modalMode = "work";
+    state.modalIndex = workIndex;
+    state.modalPageIndex = 0;
+    const work = state.visibleWorks[workIndex];
+    // On desktop, default directly to Full Original PDF when PDF exists; on small touch screens, Flip mode is super smooth with 1-click PDF open
+    state.pdfViewMode = work && work.pdfUrl ? (window.innerWidth <= 720 ? "flip" : "pdf") : "flip";
+    state.lastFocusedEl = triggerEl || document.activeElement;
+    renderWorkModalContent();
+    workModal.hidden = false;
+    document.body.classList.add("modal-open");
+    btnCloseModal.focus();
+  }
+
+  function openPersonalPhotoModal(photoIndex, triggerEl) {
+    state.modalMode = "personal";
+    state.modalIndex = photoIndex;
     state.modalPageIndex = 0;
     state.lastFocusedEl = triggerEl || document.activeElement;
-    renderModalContent();
-    modal.hidden = false;
+    renderWorkModalContent();
+    workModal.hidden = false;
     document.body.classList.add("modal-open");
     btnCloseModal.focus();
   }
 
   function closeWorkModal() {
-    modal.hidden = true;
+    workModal.hidden = true;
+    modalPdfIframe.src = "about:blank";
     document.body.classList.remove("modal-open");
     if (state.lastFocusedEl && typeof state.lastFocusedEl.focus === "function") {
       state.lastFocusedEl.focus();
     }
   }
 
-  function renderModalContent() {
-    const work = state.filteredWorks[state.modalWorkIndex];
-    if (!work) return;
+  function renderWorkModalContent() {
     const labels = DATA.ui[state.lang].modal;
+
+    if (state.modalMode === "personal") {
+      const photo = DATA.personalPhotos[state.modalIndex];
+      if (!photo) return;
+      modalCategory.textContent = labels.personalPhotoTag;
+      modalTitle.textContent = t(photo.caption);
+      modalDesc.textContent = DATA.ui[state.lang].about.personalGallerySub;
+      modalSpecs.innerHTML = `
+        <div class="spec-item">
+          <dt>${escapeHtml(labels.year)}</dt>
+          <dd>${escapeHtml(photo.year)}</dd>
+        </div>`;
+
+      pdfModeSwitch.hidden = true;
+      modalPdfDownload.hidden = true;
+      modalPdfStage.hidden = true;
+      modalPdfIframe.src = "about:blank";
+
+      modalImageStage.hidden = false;
+      modalMainImg.src = photo.src;
+      modalMainImg.alt = t(photo.caption);
+      modalMainImg.style.imageRendering = "auto";
+      modalPageIndicator.hidden = true;
+      modalPageCaption.hidden = true;
+      btnPrevPage.hidden = true;
+      btnNextPage.hidden = true;
+      modalThumbsStrip.hidden = true;
+      modalThumbsStrip.innerHTML = "";
+      return;
+    }
+
+    const work = state.visibleWorks[state.modalIndex];
+    if (!work) return;
+    const grp = DATA.groups.find((g) => g.id === work.group);
+    const hasPdf = Boolean(work.pdfUrl);
     const hasPages = Array.isArray(work.pages) && work.pages.length > 1;
 
-    modalCategory.textContent = getCategoryLabel(work.category);
+    modalCategory.textContent = grp ? t(grp.title) : work.group;
     modalTitle.textContent = t(work.title);
     modalDesc.textContent = t(work.description);
 
-    // Specs
     const specs = [
       { k: labels.role, v: t(work.role) },
       { k: labels.year, v: work.year },
       { k: labels.medium, v: t(work.medium) },
     ];
-    if (work.credit) {
-      specs.push({ k: labels.credit, v: t(work.credit) });
-    }
+    if (work.credit) specs.push({ k: labels.credit, v: t(work.credit) });
     modalSpecs.innerHTML = specs
       .map(
         (s) => `
@@ -553,8 +621,35 @@
       )
       .join("");
 
-    // Image / Multi-page reader state
-    if (hasPages) {
+    // PDF Controls
+    if (hasPdf) {
+      pdfModeSwitch.hidden = false;
+      modalPdfDownload.hidden = false;
+      modalPdfDownload.href = work.pdfUrl;
+      btnModePdf.classList.toggle("active", state.pdfViewMode === "pdf");
+      btnModeFlip.classList.toggle("active", state.pdfViewMode === "flip");
+    } else {
+      pdfModeSwitch.hidden = true;
+      modalPdfDownload.hidden = true;
+    }
+
+    if (hasPdf && state.pdfViewMode === "pdf") {
+      // Show Full Native Embedded PDF
+      modalPdfStage.hidden = false;
+      const targetSrc = `${work.pdfUrl}#view=FitH`;
+      if (!modalPdfIframe.src.endsWith(targetSrc)) {
+        modalPdfIframe.src = targetSrc;
+      }
+      modalImageStage.hidden = true;
+      modalPageIndicator.hidden = true;
+      modalPageCaption.hidden = true;
+      modalThumbsStrip.hidden = true;
+    } else if (hasPages) {
+      // Show Flip-Page Reader
+      modalPdfStage.hidden = true;
+      modalPdfIframe.src = "about:blank";
+      modalImageStage.hidden = false;
+
       const page = work.pages[state.modalPageIndex] || work.pages[0];
       modalMainImg.src = page.src;
       modalMainImg.alt = `${t(work.title)} — ${t(page.caption)}`;
@@ -584,7 +679,7 @@
       modalThumbsStrip.querySelectorAll(".thumb-btn").forEach((tb) => {
         tb.addEventListener("click", () => {
           state.modalPageIndex = Number(tb.getAttribute("data-thumb-idx"));
-          renderModalContent();
+          renderWorkModalContent();
         });
       });
 
@@ -593,9 +688,13 @@
         activeThumb.scrollIntoView({ behavior: "smooth", inline: "center", block: "nearest" });
       }
     } else {
+      // Single Artwork Lightbox
+      modalPdfStage.hidden = true;
+      modalPdfIframe.src = "about:blank";
+      modalImageStage.hidden = false;
       modalMainImg.src = work.cover;
       modalMainImg.alt = t(work.title);
-      modalMainImg.style.imageRendering = work.id.includes("pixel") ? "pixelated" : "auto";
+      modalMainImg.style.imageRendering = work.isPixel ? "pixelated" : "auto";
       modalPageIndicator.hidden = true;
       modalPageCaption.hidden = true;
       btnPrevPage.hidden = true;
@@ -603,86 +702,179 @@
       modalThumbsStrip.hidden = true;
       modalThumbsStrip.innerHTML = "";
     }
-
-    btnPrevWork.title = labels.prevItem;
-    btnNextWork.title = labels.nextItem;
   }
 
-  function stepWork(delta) {
-    if (!state.filteredWorks.length) return;
-    state.modalWorkIndex =
-      (state.modalWorkIndex + delta + state.filteredWorks.length) % state.filteredWorks.length;
+  function stepModalItem(delta) {
+    const list = state.modalMode === "personal" ? DATA.personalPhotos : state.visibleWorks;
+    if (!list.length) return;
+    state.modalIndex = (state.modalIndex + delta + list.length) % list.length;
     state.modalPageIndex = 0;
-    renderModalContent();
+    if (state.modalMode === "work") {
+      const work = state.visibleWorks[state.modalIndex];
+      state.pdfViewMode = work && work.pdfUrl ? (window.innerWidth <= 720 ? "flip" : "pdf") : "flip";
+    }
+    renderWorkModalContent();
   }
 
-  function stepPage(delta) {
-    const work = state.filteredWorks[state.modalWorkIndex];
+  function stepModalPage(delta) {
+    if (state.modalMode !== "work") return;
+    const work = state.visibleWorks[state.modalIndex];
     if (!work || !Array.isArray(work.pages)) return;
     const next = state.modalPageIndex + delta;
     if (next >= 0 && next < work.pages.length) {
       state.modalPageIndex = next;
-      renderModalContent();
+      renderWorkModalContent();
     }
   }
 
-  // Modal listeners
+  btnModePdf.addEventListener("click", () => {
+    state.pdfViewMode = "pdf";
+    renderWorkModalContent();
+  });
+  btnModeFlip.addEventListener("click", () => {
+    state.pdfViewMode = "flip";
+    renderWorkModalContent();
+  });
   btnCloseModal.addEventListener("click", closeWorkModal);
-  btnPrevWork.addEventListener("click", () => stepWork(-1));
-  btnNextWork.addEventListener("click", () => stepWork(1));
-  btnPrevPage.addEventListener("click", () => stepPage(-1));
-  btnNextPage.addEventListener("click", () => stepPage(1));
-
-  modal.addEventListener("click", (e) => {
-    if (e.target === modal) closeWorkModal();
+  btnPrevWork.addEventListener("click", () => stepModalItem(-1));
+  btnNextWork.addEventListener("click", () => stepModalItem(1));
+  btnPrevPage.addEventListener("click", () => stepModalPage(-1));
+  btnNextPage.addEventListener("click", () => stepModalPage(1));
+  workModal.addEventListener("click", (e) => {
+    if (e.target === workModal) closeWorkModal();
   });
 
+  // --------------------------------------------------------------------------
+  // MODAL 2: FULL-SCREEN CINEMA FOCUS MODAL (1 FILM AT A TIME)
+  // --------------------------------------------------------------------------
+  const filmModal = document.getElementById("film-modal");
+  const cinemaVideoFrame = document.getElementById("cinema-video-frame");
+  const cinemaCategory = document.getElementById("cinema-category");
+  const cinemaMeta = document.getElementById("cinema-meta");
+  const cinemaTitle = document.getElementById("cinema-title");
+  const cinemaSubtitle = document.getElementById("cinema-subtitle");
+  const cinemaDesc = document.getElementById("cinema-desc");
+  const cinemaYtLink = document.getElementById("cinema-yt-link");
+  const cinemaPrevBtn = document.getElementById("cinema-prev-btn");
+  const cinemaNextBtn = document.getElementById("cinema-next-btn");
+  const cinemaCloseBtn = document.getElementById("cinema-close-btn");
+
+  function openCinemaModal(filmIndex, triggerEl) {
+    state.activeFilmIndex = filmIndex;
+    state.lastFocusedEl = triggerEl || document.activeElement;
+    renderCinemaContent(true);
+    filmModal.hidden = false;
+    document.body.classList.add("modal-open");
+    cinemaCloseBtn.focus();
+  }
+
+  function closeCinemaModal() {
+    filmModal.hidden = true;
+    cinemaVideoFrame.innerHTML = ""; // Stop video & audio immediately
+    state.activeFilmIndex = -1;
+    document.body.classList.remove("modal-open");
+    if (state.lastFocusedEl && typeof state.lastFocusedEl.focus === "function") {
+      state.lastFocusedEl.focus();
+    }
+  }
+
+  function renderCinemaContent(reloadVideo) {
+    const film = DATA.films[state.activeFilmIndex];
+    if (!film) return;
+    const uiFilms = DATA.ui[state.lang].films;
+
+    cinemaCategory.textContent = t(film.category);
+    cinemaMeta.textContent = `${film.year} · ${film.duration}`;
+    cinemaTitle.textContent = t(film.title);
+    cinemaSubtitle.textContent = t(film.subtitle);
+    cinemaDesc.textContent = t(film.description);
+    cinemaYtLink.href = film.url;
+    cinemaPrevBtn.title = uiFilms.prevFilm;
+    cinemaNextBtn.title = uiFilms.nextFilm;
+
+    if (reloadVideo) {
+      cinemaVideoFrame.innerHTML = `<iframe
+        src="https://www.youtube-nocookie.com/embed/${film.youtubeId}?autoplay=1&rel=0&modestbranding=1"
+        title="${escapeHtml(t(film.title))}"
+        allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
+        allowfullscreen
+      ></iframe>`;
+    }
+  }
+
+  function stepCinemaFilm(delta) {
+    if (!DATA.films.length) return;
+    state.activeFilmIndex = (state.activeFilmIndex + delta + DATA.films.length) % DATA.films.length;
+    renderCinemaContent(true);
+  }
+
+  cinemaCloseBtn.addEventListener("click", closeCinemaModal);
+  cinemaPrevBtn.addEventListener("click", () => stepCinemaFilm(-1));
+  cinemaNextBtn.addEventListener("click", () => stepCinemaFilm(1));
+  filmModal.addEventListener("click", (e) => {
+    if (e.target === filmModal) closeCinemaModal();
+  });
+
+  // Global keyboard controls for both modals
   document.addEventListener("keydown", (e) => {
-    if (modal.hidden) return;
-    const work = state.filteredWorks[state.modalWorkIndex];
-    const hasPages = work && Array.isArray(work.pages) && work.pages.length > 1;
-    if (e.key === "Escape") {
-      closeWorkModal();
-    } else if (e.key === "ArrowRight") {
-      if (hasPages) stepPage(1);
-      else stepWork(1);
-    } else if (e.key === "ArrowLeft") {
-      if (hasPages) stepPage(-1);
-      else stepWork(-1);
+    if (!filmModal.hidden) {
+      if (e.key === "Escape") closeCinemaModal();
+      else if (e.key === "ArrowRight") stepCinemaFilm(1);
+      else if (e.key === "ArrowLeft") stepCinemaFilm(-1);
+      return;
+    }
+    if (!workModal.hidden) {
+      const isFlip = state.modalMode === "work" && state.pdfViewMode === "flip";
+      const work = state.visibleWorks[state.modalIndex];
+      const hasPages = isFlip && work && Array.isArray(work.pages) && work.pages.length > 1;
+      if (e.key === "Escape") closeWorkModal();
+      else if (e.key === "ArrowRight") {
+        if (hasPages) stepModalPage(1);
+        else stepModalItem(1);
+      } else if (e.key === "ArrowLeft") {
+        if (hasPages) stepModalPage(-1);
+        else stepModalItem(-1);
+      }
     }
   });
 
-  // Mobile swipe support inside modal stage
+  // Touch swipe inside image stage
   let touchStartX = 0;
-  const stageEl = document.getElementById("modal-image-stage");
-  stageEl.addEventListener(
+  modalImageStage.addEventListener(
     "touchstart",
     (e) => {
       touchStartX = e.changedTouches[0].clientX;
     },
     { passive: true }
   );
-  stageEl.addEventListener(
+  modalImageStage.addEventListener(
     "touchend",
     (e) => {
       const dx = e.changedTouches[0].clientX - touchStartX;
       if (Math.abs(dx) < 42) return;
-      const work = state.filteredWorks[state.modalWorkIndex];
-      const hasPages = work && Array.isArray(work.pages) && work.pages.length > 1;
+      const isFlip = state.modalMode === "work" && state.pdfViewMode === "flip";
+      const work = state.visibleWorks[state.modalIndex];
+      const hasPages = isFlip && work && Array.isArray(work.pages) && work.pages.length > 1;
       if (dx < 0) {
-        if (hasPages) stepPage(1);
-        else stepWork(1);
+        if (hasPages) stepModalPage(1);
+        else stepModalItem(1);
       } else {
-        if (hasPages) stepPage(-1);
-        else stepWork(-1);
+        if (hasPages) stepModalPage(-1);
+        else stepModalItem(-1);
       }
     },
     { passive: true }
   );
 
   // --------------------------------------------------------------------------
-  // CONTROLS: LANGUAGE, THEME, MOBILE MENU, COPY EMAIL
+  // CONTROLS: BACK TO GROUPS, LANGUAGE, THEME, MOBILE MENU, COPY EMAIL
   // --------------------------------------------------------------------------
+  document.getElementById("back-to-groups-btn").addEventListener("click", () => {
+    state.activeGroupId = null;
+    state.activeSubfilter = "all";
+    renderWorksSection();
+  });
+
   document.getElementById("lang-toggle").addEventListener("click", () => {
     applyLang(state.lang === "id" ? "en" : "id");
   });
@@ -693,13 +885,11 @@
 
   const menuToggle = document.getElementById("menu-toggle");
   const mobileDrawer = document.getElementById("mobile-drawer");
-
   menuToggle.addEventListener("click", () => {
     const isOpen = !mobileDrawer.hidden;
     mobileDrawer.hidden = isOpen;
     menuToggle.setAttribute("aria-expanded", String(!isOpen));
   });
-
   mobileDrawer.querySelectorAll("a").forEach((a) => {
     a.addEventListener("click", () => {
       mobileDrawer.hidden = true;
@@ -707,28 +897,8 @@
     });
   });
 
-  document.getElementById("copy-email-btn").addEventListener("click", async () => {
-    const email = DATA.config.emailPrimary;
-    const copiedLabel = DATA.ui[state.lang].contact.copiedBtn;
-    const copyLabel = DATA.ui[state.lang].contact.copyBtn;
-    const labelEl = document.getElementById("copy-email-label");
-
-    try {
-      await navigator.clipboard.writeText(email);
-    } catch (_) {
-      const ta = document.createElement("textarea");
-      ta.value = email;
-      document.body.appendChild(ta);
-      ta.select();
-      document.execCommand("copy");
-      document.body.removeChild(ta);
-    }
-
-    if (labelEl) labelEl.textContent = copiedLabel;
-    showToast(`${copiedLabel} — ${email}`);
-    setTimeout(() => {
-      if (labelEl) labelEl.textContent = copyLabel;
-    }, 2000);
+  document.getElementById("copy-email-btn").addEventListener("click", () => {
+    copyPrimaryEmail(document.getElementById("copy-email-label"));
   });
 
   // --------------------------------------------------------------------------

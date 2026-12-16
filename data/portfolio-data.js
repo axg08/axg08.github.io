@@ -35,111 +35,70 @@ window.PORTFOLIO_DATA = {
   },
 
   // --------------------------------------------------------------------------
-  // 2. IDENTITAS & COPYWRITING BILINGUAL (ID / EN)
+  // 2. COPYWRITING BILINGUAL (ID / EN) — TANPA NOMOR 01–05
   // --------------------------------------------------------------------------
   ui: {
     id: {
       nav: {
         works: "Karya",
         films: "Film",
-        about: "Tentang",
-        experience: "Rekam Jejak",
+        about: "Tentang & Foto",
         contact: "Kontak",
       },
       hero: {
         eyebrow: "S1 Desain Komunikasi Visual · FSRD UNS '25",
         roleLine: "Ilustrator, Desainer Grafis, Penulis & Video Editor",
         summary:
-          "Mahasiswa Desain Komunikasi Visual Universitas Sebelas Maret (UNS) yang memadukan kekuatan bercerita dengan eksekusi visual ekspresif—mulai dari tata letak editorial, poster, ilustrasi 2D, pixel art, komik, hingga film pendek.",
+          "Aku mahasiswa DKV UNS yang suka banget ngolah cerita jadi visual yang ekspresif. Mulai dari tata letak editorial, poster, ilustrasi 2D, pixel art, komik, sampai film pendek, semuanya jadi mediumku buat bikin ide terasa hidup.",
         quoteLabel: "Persona & Filosofi",
         quote: "“Orang random yang numpang lewat.”",
         quoteSub:
-          "Di balik keseriusan memimpin organisasi dan menyusun editorial, kreativitas DKV lahir dari keberanian berekspresi secara autentik.",
-        ctaWorks: "Jelajahi Karya Pilihan",
+          "Kreativitas DKV lahir dari keberanian berekspresi secara autentik lewat cerita dan visual.",
+        ctaWorks: "Jelajahi Koleksi Karya",
         ctaContact: "Hubungi Saya",
-        locationPrefix: "Berdomisili saat ini di",
-        scrollHint: "Gulir untuk melihat karya",
+        quickConnectLabel: "Kontak & Kanal Utama",
       },
-      stats: [
-        { value: "04", label: "Bidang Keahlian Utama" },
-        { value: "13", label: "Sub-Kompetensi Kreatif" },
-        { value: "6+", label: "Pengalaman Organisasi" },
-        { value: "DKV '25", label: "FSRD Universitas Sebelas Maret" },
-      ],
       works: {
-        sectionTag: "01 / Karya Pilihan",
+        sectionTag: "Koleksi Portofolio",
         heading: "Eksplorasi Visual & Editorial",
         subheading:
-          "Kurasi publikasi cetak, poster, ilustrasi 2D, pixel art, komik orisinal, dan fotografi yang dikerjakan secara mandiri maupun kolaboratif.",
-        filters: [
-          { id: "all", label: "Semua" },
-          { id: "editorial", label: "Editorial & Desain" },
-          { id: "poster", label: "Poster" },
-          { id: "illustration", label: "Ilustrasi & Pixel Art" },
-          { id: "comic", label: "Komik" },
-          { id: "photography", label: "Fotografi" },
-        ],
+          "Pilih kategori di bawah ini untuk membuka seluruh arsip karya—termasuk publikasi PDF penuh, poster, ilustrasi 2D, pixel art, hingga komik orisinal.",
+        openGroupBtn: "Buka Koleksi",
+        backToGroupsBtn: "Kembali ke Semua Kategori",
+        itemsCountLabel: "karya",
         viewWork: "Lihat Detail",
-        readPublication: "Buka Halaman",
-        readComic: "Baca Komik (20 Hal.)",
-        pagesLabel: "Halaman",
+        openPdf: "Buka PDF Lengkap",
+        readComic: "Baca PDF / Komik",
+        pdfBadge: "PDF Lengkap",
+        allSubfilter: "Semua",
       },
       films: {
-        sectionTag: "02 / Audio-Visual & Film Pendek",
+        sectionTag: "Audio-Visual & Film Pendek",
         heading: "Cerita dalam Gerak",
         subheading:
-          "Karya film pendek dan dokumenter pendek mulai dari masa SMA hingga proyek kuliah DKV UNS.",
-        playBtn: "Putar Video",
+          "Klik salah satu film untuk membuka tampilan layar bioskop yang fokus pada satu video penuh.",
+        playBtn: "Tonton Fokus",
         watchYoutube: "Buka di YouTube",
-        durationLabel: "Durasi",
+        focusHint: "Klik untuk layar fokus penuh",
+        prevFilm: "Film Sebelumnya",
+        nextFilm: "Film Berikutnya",
       },
       about: {
-        sectionTag: "03 / Tentang & DNA Kreatif",
-        heading: "Bercerita Lewat Gambar, Tata Letak, & Gerak",
+        sectionTag: "Tentang & Foto Pribadi",
+        heading: "Sekilas Tentang Saya",
         bioParagraph1:
-          "Lahir di Bogor pada 6 Juli 2007 dan kini menempuh pendidikan S1 Desain Komunikasi Visual di Fakultas Seni Rupa dan Desain (FSRD) Universitas Sebelas Maret, Surakarta.",
+          "Lahir di Bogor pada 6 Juli 2007 dan saat ini berkuliah S1 Desain Komunikasi Visual di Fakultas Seni Rupa dan Desain (FSRD) Universitas Sebelas Maret, Surakarta.",
         bioParagraph2:
-          "Saya aktif mengembangkan karya lintas medium—dari ilustrasi karakter, kartun, dan pixel art hingga desain grafis editorial, penulisan naskah, dan penyuntingan video. Berbekal rekam jejak kepemimpinan sejak SMP, Kepala Editor majalah sekolah Vox Veritas di SMA Indocement, hingga kini mengemban amanah sebagai Ketua Umum ICHIRORENJI UNS 2026.",
-        hobbiesTitle: "Tiga Pilar Minat",
-        hobbies: [
-          {
-            title: "Menggambar",
-            desc: "Eksplorasi ilustrasi karakter, kartun, komik, hingga pixel art.",
-          },
-          {
-            title: "Menulis",
-            desc: "Merangkai ide cerita, narasi editorial, dan copywriting komunikatif.",
-          },
-          {
-            title: "Mendesain",
-            desc: "Mengolah pesan visual lewat publikasi editorial, katalog, poster, & grafis.",
-          },
-        ],
-        skillsHeading: "4 Bidang Keahlian Utama",
-        skillsSub: "13 sub-kompetensi visual, naratif, dan produksi audio-visual.",
-        campusCaption1: "Panggung First Meeting · Ketua Umum ICHIRORENJI UNS",
-        campusCaption2: "Universitas Sebelas Maret (UNS), Surakarta",
-      },
-      experience: {
-        sectionTag: "04 / Pendidikan & Kepemimpinan",
-        heading: "Rekam Jejak Akademik & Organisasi",
-        eduTitle: "Riwayat Pendidikan",
-        eduRange: "2013 – Kini",
-        eduNoteTitle: "Profil Akademik Singkat",
-        eduNotes: [
-          { k: "Program Studi", v: "S1 Desain Komunikasi Visual" },
-          { k: "Fakultas", v: "Seni Rupa dan Desain (FSRD UNS)" },
-          { k: "Angkatan", v: "2025 — Aktif" },
-          { k: "Fokus Karya", v: "Editorial, Ilustrasi 2D, Pixel Art & Video" },
-        ],
-        orgTitle: "Kepemimpinan & Editorial",
-        orgRange: "6 Rekam Jejak",
+          "Selain aktif menggarap proyek desain editorial, poster, ilustrasi 2D, pixel art, komik, dan film pendek, saya juga pernah memimpin redaksi majalah sekolah Vox Veritas di SMA Indocement dan kini mengemban amanah sebagai Ketua Umum ICHIRORENJI UNS 2026.",
+        personalGalleryTitle: "Foto Pribadi",
+        personalGallerySub:
+          "Kumpulan dokumentasi dan foto pribadi (bukan karya fotografi portofolio).",
       },
       contact: {
-        sectionTag: "05 / Kontak & Tautan",
+        sectionTag: "Kontak & Tautan",
         heading: "Mari Berkolaborasi",
         subheading:
-          "Terbuka untuk diskusi proyek desain grafis, ilustrasi SFW, editorial, produksi video, kolaborasi kampus, maupun peluang magang kreatif.",
+          "Terbuka untuk diskusi proyek desain grafis, ilustrasi 2D SFW, editorial, penyuntingan video, kolaborasi kreatif, maupun peluang magang.",
         primaryEmailLabel: "Email Utama",
         academicEmailLabel: "Email Akademik UNS",
         academicMeta: "S1 Desain Komunikasi Visual · FSRD UNS",
@@ -148,9 +107,9 @@ window.PORTFOLIO_DATA = {
         copyBtn: "Salin Email",
         copiedBtn: "Tersalin!",
         sendEmailBtn: "Kirim Email",
-        socialsTitle: "Ekosistem & Kanal Publik",
+        socialsTitle: "Semua Sosial Media & Kanal Publik",
         footerNote:
-          "Dirancang dan dikurasi untuk portofolio profesional & kreatif (SFW).",
+          "Portofolio formal-kreatif (SFW) · Muhamad Alfaannurrofiq Rahmawan.",
       },
       modal: {
         role: "Peran",
@@ -158,11 +117,13 @@ window.PORTFOLIO_DATA = {
         medium: "Kategori / Medium",
         credit: "Kredit",
         close: "Tutup",
-        prevPage: "Halaman Sebelumnya",
-        nextPage: "Halaman Berikutnya",
+        modePdf: "PDF Asli",
+        modeFlip: "Mode Flip Halaman",
+        openNewTab: "Buka / Unduh PDF",
         pageOf: "dari",
         prevItem: "Karya Sebelumnya",
         nextItem: "Karya Berikutnya",
+        personalPhotoTag: "Foto Pribadi",
       },
     },
 
@@ -170,104 +131,63 @@ window.PORTFOLIO_DATA = {
       nav: {
         works: "Works",
         films: "Films",
-        about: "About",
-        experience: "Experience",
+        about: "About & Photos",
         contact: "Contact",
       },
       hero: {
         eyebrow: "B.Des. Visual Communication Design · FSRD UNS '25",
         roleLine: "Illustrator, Graphic Designer, Writer & Video Editor",
         summary:
-          "Visual Communication Design undergraduate at Universitas Sebelas Maret (UNS) blending narrative craft with expressive visual execution—spanning editorial publications, posters, 2D illustration, pixel art, comics, and short films.",
+          "I'm a Visual Communication Design student at UNS who loves turning stories into expressive visuals. From editorial layouts, posters, 2D illustration, pixel art, and comics to short films—every medium is my playground to bring ideas to life.",
         quoteLabel: "Creative Ethos",
         quote: "“Just a random passerby leaving a mark.”",
         quoteSub:
-          "Behind leading student organizations and editorial boards, great visual design is born from authentic creative expression.",
-        ctaWorks: "Explore Selected Works",
+          "Authentic visual communication grows from daring to express ideas vividly across mediums.",
+        ctaWorks: "Explore Collections",
         ctaContact: "Get in Touch",
-        locationPrefix: "Currently based in",
-        scrollHint: "Scroll to explore works",
+        quickConnectLabel: "Direct Contact & Channels",
       },
-      stats: [
-        { value: "04", label: "Core Creative Disciplines" },
-        { value: "13", label: "Creative Sub-Competencies" },
-        { value: "6+", label: "Leadership Track Records" },
-        { value: "DKV '25", label: "FSRD Universitas Sebelas Maret" },
-      ],
       works: {
-        sectionTag: "01 / Selected Works",
+        sectionTag: "Portfolio Collections",
         heading: "Visual & Editorial Archive",
         subheading:
-          "A curated collection of print publications, posters, 2D illustrations, pixel art, original comics, and photography crafted solo and collaboratively.",
-        filters: [
-          { id: "all", label: "All Works" },
-          { id: "editorial", label: "Editorial & Design" },
-          { id: "poster", label: "Posters" },
-          { id: "illustration", label: "2D Art & Pixel Art" },
-          { id: "comic", label: "Comic" },
-          { id: "photography", label: "Photography" },
-        ],
+          "Select any collection folder below to browse the complete archive—including full PDF publications, film posters, 2D illustrations, pixel art, and original comics.",
+        openGroupBtn: "Open Collection",
+        backToGroupsBtn: "Back to All Collections",
+        itemsCountLabel: "works",
         viewWork: "Inspect Work",
-        readPublication: "Flip Pages",
-        readComic: "Read Comic (20p)",
-        pagesLabel: "Pages",
+        openPdf: "Open Full PDF",
+        readComic: "Read PDF / Comic",
+        pdfBadge: "Full PDF",
+        allSubfilter: "All",
       },
       films: {
-        sectionTag: "02 / Audio-Visual & Short Films",
+        sectionTag: "Audio-Visual & Short Films",
         heading: "Stories in Motion",
         subheading:
-          "Narrative short films and documentary storytelling produced from high school through Visual Communication Design studies at UNS.",
-        playBtn: "Play Film",
+          "Click any film to open a distraction-free widescreen cinema focus player dedicated to that film.",
+        playBtn: "Watch in Focus",
         watchYoutube: "Watch on YouTube",
-        durationLabel: "Runtime",
+        focusHint: "Click for full cinema view",
+        prevFilm: "Previous Film",
+        nextFilm: "Next Film",
       },
       about: {
-        sectionTag: "03 / About & Creative DNA",
-        heading: "Storytelling Through Art, Layout, & Motion",
+        sectionTag: "About & Personal Photos",
+        heading: "A Little About Me",
         bioParagraph1:
-          "Born in Bogor on July 6, 2007, and currently pursuing a Visual Communication Design degree at the Faculty of Art and Design (FSRD), Universitas Sebelas Maret, Surakarta.",
+          "Born in Bogor on July 6, 2007, and currently studying Visual Communication Design at the Faculty of Art and Design (FSRD), Universitas Sebelas Maret in Surakarta.",
         bioParagraph2:
-          "My practice bridges illustration, cartooning, pixel art, editorial graphic design, copywriting, and video editing. Backed by years of student leadership—from Head Editor of Vox Veritas school magazine at SMA Indocement to currently serving as Chairperson of ICHIRORENJI UNS 2026.",
-        hobbiesTitle: "Three Creative Pillars",
-        hobbies: [
-          {
-            title: "Drawing",
-            desc: "Exploring character illustration, cartoon styles, comics, and pixel art.",
-          },
-          {
-            title: "Writing",
-            desc: "Crafting story concepts, editorial narratives, and clear copywriting.",
-          },
-          {
-            title: "Designing",
-            desc: "Shaping visual communication across magazines, catalogs, posters, and graphics.",
-          },
-        ],
-        skillsHeading: "4 Core Creative Disciplines",
-        skillsSub: "13 specialized competencies spanning visual art, editorial, and video production.",
-        campusCaption1: "First Meeting Stage · Chairperson of ICHIRORENJI UNS",
-        campusCaption2: "Universitas Sebelas Maret (UNS), Surakarta",
-      },
-      experience: {
-        sectionTag: "04 / Education & Leadership",
-        heading: "Academic & Organizational Track Record",
-        eduTitle: "Education",
-        eduRange: "2013 – Present",
-        eduNoteTitle: "Academic Snapshot",
-        eduNotes: [
-          { k: "Major", v: "B.Des. Visual Communication Design" },
-          { k: "Faculty", v: "Faculty of Art and Design (FSRD UNS)" },
-          { k: "Cohort", v: "2025 — Active" },
-          { k: "Focus Areas", v: "Editorial, 2D Illustration, Pixel Art & Video" },
-        ],
-        orgTitle: "Leadership & Editorial",
-        orgRange: "6 Track Records",
+          "Beyond creating editorial layouts, posters, 2D illustrations, pixel art, comics, and short films, I previously served as Head Editor of Vox Veritas school magazine at SMA Indocement and currently serve as Chairperson of ICHIRORENJI UNS 2026.",
+        personalGalleryTitle: "Personal Photos",
+        personalGallerySub:
+          "Personal portraits and campus snapshots (personal gallery, not photography portfolio).",
       },
       contact: {
-        sectionTag: "05 / Contact & Ecosystem",
+        sectionTag: "Contact & Channels",
         heading: "Let's Build Something Visual",
         subheading:
-          "Open for graphic design projects, SFW 2D illustrations, editorial layouts, video editing, creative collaborations, and internship opportunities.",
+          "Open for graphic design projects, SFW 2D illustrations, editorial layouts, video editing, creative collaborations, and internships.",
         primaryEmailLabel: "Primary Email",
         academicEmailLabel: "University Email",
         academicMeta: "B.Des. Visual Communication Design · FSRD UNS",
@@ -276,9 +196,9 @@ window.PORTFOLIO_DATA = {
         copyBtn: "Copy Email",
         copiedBtn: "Copied!",
         sendEmailBtn: "Send Email",
-        socialsTitle: "Public Channels & Profiles",
+        socialsTitle: "All Social Media & Public Channels",
         footerNote:
-          "Designed and curated as a formal-yet-creative SFW portfolio.",
+          "Formal-yet-creative SFW portfolio · Muhamad Alfaannurrofiq Rahmawan.",
       },
       modal: {
         role: "Role",
@@ -286,76 +206,100 @@ window.PORTFOLIO_DATA = {
         medium: "Category / Medium",
         credit: "Credits",
         close: "Close",
-        prevPage: "Previous Page",
-        nextPage: "Next Page",
+        modePdf: "Original PDF",
+        modeFlip: "Page Flip Mode",
+        openNewTab: "Open / Download PDF",
         pageOf: "of",
         prevItem: "Previous Work",
         nextItem: "Next Work",
+        personalPhotoTag: "Personal Photo",
       },
     },
   },
 
   // --------------------------------------------------------------------------
-  // 3. 4 CORE SKILLS MATRIX
+  // 3. COLLECTION GROUPS (KLIK KATEGORI UNTUK MEMBUKA KARYA)
   // --------------------------------------------------------------------------
-  skills: [
+  groups: [
     {
-      id: "art",
-      accent: "red",
-      icon: "brush",
-      title: { id: "Gambar", en: "Visual Art & Character" },
-      subtitle: { id: "Visual Art & Character", en: "Illustration & Sprite Craft" },
-      tags: {
-        id: ["Ilustrasi", "Kartun", "Pixel Art"],
-        en: ["2D Illustration", "Cartoon", "Pixel Art"],
-      },
-    },
-    {
-      id: "design",
-      accent: "blue",
-      icon: "grid",
-      title: { id: "Desain", en: "Visual Communication" },
-      subtitle: { id: "Visual Communication", en: "Editorial, Print & Graphic" },
-      tags: {
-        id: ["Desain Grafis", "Poster", "Video Thumbnail"],
-        en: ["Graphic Design", "Poster Design", "Video Thumbnail"],
-      },
-    },
-    {
-      id: "writing",
-      accent: "amber",
-      icon: "pen",
-      title: { id: "Menulis", en: "Editorial & Narrative" },
-      subtitle: { id: "Editorial & Narrative", en: "Story & Copy Direction" },
-      tags: {
-        id: ["Copywriting", "Services", "Storytelling"],
-        en: ["Copywriting", "Editorial Services", "Storytelling"],
-      },
-    },
-    {
-      id: "video",
+      id: "editorial",
       accent: "teal",
-      icon: "film",
-      title: { id: "Video Editor", en: "Audio-Visual Production" },
-      subtitle: { id: "Audio-Visual Production", en: "Editing & Storytelling" },
-      tags: {
-        id: ["Clip", "Short Film", "Dokumenter", "Content Creation"],
-        en: ["Clip Editing", "Short Film", "Documentary", "Content Creation"],
+      previews: [
+        "assets/img/pdf/majalah/p01.webp",
+        "assets/img/pdf/katalog/p01.webp",
+        "assets/img/works/design-flyer-eren.webp",
+      ],
+      title: { id: "Editorial & Desain", en: "Editorial & Print Design" },
+      desc: {
+        id: "Majalah Vox Veritas 54 hal. (PDF penuh), Katalog Kostum 16 hal. (PDF penuh), dan Flyer tugas DKV.",
+        en: "54-page Vox Veritas Magazine (full PDF), 16-page Costume Catalog (full PDF), and DKV coursework flyer.",
+      },
+    },
+    {
+      id: "poster",
+      accent: "purple",
+      previews: [
+        "assets/img/works/poster-malioboro.webp",
+        "assets/img/works/poster-geats.webp",
+        "assets/img/works/poster-parody-mashup.webp",
+      ],
+      title: { id: "Poster Film", en: "Film & Editorial Posters" },
+      desc: {
+        id: "Eksplorasi poster editorial Malioboro, key visual sinematik Kamen Rider Geats, dan poster mashup eksperimental.",
+        en: "Malioboro editorial poster, Kamen Rider Geats theatrical key visual, and experimental mashup movie poster.",
+      },
+    },
+    {
+      id: "illustration",
+      accent: "teal",
+      previews: [
+        "assets/img/works/art-migu-magic.webp",
+        "assets/img/works/art-pixel-farmer.webp",
+        "assets/img/works/art-sakura-tree.webp",
+      ],
+      title: { id: "Ilustrasi 2D & Pixel Art", en: "2D Illustration & Pixel Art" },
+      desc: {
+        id: "Koleksi lengkap Full Art, Full Body, Half Body, Chibi, Sketch, Pixel Art, hingga ilustrasi maskot Ichika.",
+        en: "Complete archive of Full Art, Full Body, Half Body, Chibi, Sketches, Pixel Art, and Ichika mascot illustrations.",
+      },
+      subfilters: [
+        { id: "all", label: { id: "Semua", en: "All" } },
+        { id: "full-art", label: { id: "Full Art & Pixel", en: "Full Art & Pixel" } },
+        { id: "full-body", label: { id: "Full Body", en: "Full Body" } },
+        { id: "half-body", label: { id: "Half Body", en: "Half Body" } },
+        { id: "chibi", label: { id: "Chibi", en: "Chibi" } },
+        { id: "sketch", label: { id: "Sketch", en: "Sketch" } },
+        { id: "ichika", label: { id: "Maskot Ichika", en: "Ichika Mascot" } },
+      ],
+    },
+    {
+      id: "comic",
+      accent: "purple",
+      previews: [
+        "assets/img/pdf/brokoli/p01.webp",
+        "assets/img/pdf/brokoli/p02.webp",
+        "assets/img/pdf/brokoli/p03.webp",
+      ],
+      title: { id: "Komik Orisinal", en: "Original Comic" },
+      desc: {
+        id: "Komik penuh warna 'Brokoli' (20 halaman lengkap — bisa dibaca via PDF asli maupun mode flip halaman).",
+        en: "Complete 20-page full-color comic 'Brokoli' — readable via original PDF or interactive page-flip reader.",
       },
     },
   ],
 
   // --------------------------------------------------------------------------
-  // 4. SELECTED WORKS (CURATED 100% SFW)
+  // 4. ALL PORTFOLIO WORKS (35 SFW ITEMS ACROSS ALL 4 GROUPS)
   // --------------------------------------------------------------------------
   works: [
+    // --- GROUP: EDITORIAL & DESAIN (3) ---
     {
       id: "majalah-vox-veritas",
-      category: "editorial",
-      featured: true,
-      aspect: "portrait",
+      group: "editorial",
       year: "2024",
       cover: "assets/img/pdf/majalah/p01.webp",
+      pdfUrl: "assets/pdf/majalah-smando-2024.pdf",
+      totalPagesNote: "54",
       pages: [
         { src: "assets/img/pdf/majalah/p01.webp", caption: { id: "Sampul Depan — The Creation (Vox Veritas)", en: "Front Cover — The Creation (Vox Veritas)" } },
         { src: "assets/img/pdf/majalah/p02.webp", caption: { id: "Susunan Redaksi Siswa & Salam Redaksi", en: "Editorial Masthead & Welcome Note" } },
@@ -367,31 +311,21 @@ window.PORTFOLIO_DATA = {
         { src: "assets/img/pdf/majalah/p53.webp", caption: { id: "Profil Tim Redaksi Vox Veritas", en: "Vox Veritas Editorial Team Profile" } },
         { src: "assets/img/pdf/majalah/p54.webp", caption: { id: "Filosofi Logo & Sampul Belakang", en: "Logo Philosophy & Back Cover" } },
       ],
-      totalPagesNote: "54",
-      title: {
-        id: "Majalah SMANDO 2024 — Vox Veritas",
-        en: "SMANDO Magazine 2024 — Vox Veritas",
-      },
-      role: {
-        id: "Kepala Editor, Editor & Desainer Tata Letak",
-        en: "Head Editor, Editor & Layout Designer",
-      },
-      medium: {
-        id: "Publikasi Editorial (54 Halaman · Pilihan 9 Halaman)",
-        en: "Editorial Publication (54 Pages · 9 Highlighted Spreads)",
-      },
+      title: { id: "Majalah SMANDO 2024 — Vox Veritas", en: "SMANDO Magazine 2024 — Vox Veritas" },
+      role: { id: "Kepala Editor, Editor & Desainer Tata Letak", en: "Head Editor, Editor & Layout Designer" },
+      medium: { id: "Publikasi Majalah PDF (54 Halaman Lengkap)", en: "Full Editorial Magazine PDF (54 Pages)" },
       description: {
-        id: "Publikasi majalah resmi SMA Indocement bertajuk 'The Creation'. Memimpin tim redaksi Vox Veritas dalam proses kurasi naskah, penyuntingan editorial, perancangan identitas visual, hingga tata letak 54 halaman penuh.",
-        en: "Official 54-page school magazine of SMA Indocement titled 'The Creation'. Led the Vox Veritas editorial board across manuscript curation, editing, visual direction, and full publication layout.",
+        id: "Publikasi majalah resmi SMA Indocement bertajuk 'The Creation'. Memimpin redaksi Vox Veritas sebagai Kepala Editor sekaligus Editor dan Desainer Tata Letak untuk seluruh 54 halaman.",
+        en: "Official 54-page school magazine of SMA Indocement titled 'The Creation'. Served as Head Editor, Editor, and Layout Designer across the entire 54-page issue.",
       },
     },
     {
       id: "katalog-kostum",
-      category: "editorial",
-      featured: true,
-      aspect: "portrait",
+      group: "editorial",
       year: "2026",
       cover: "assets/img/pdf/katalog/p01.webp",
+      pdfUrl: "assets/pdf/katalog-kostum.pdf",
+      totalPagesNote: "16",
       pages: [
         { src: "assets/img/pdf/katalog/p01.webp", caption: { id: "Sampul Katalog — Summer Sale", en: "Catalog Cover — Summer Sale" } },
         { src: "assets/img/pdf/katalog/p02.webp", caption: { id: "Pengantar & Klasifikasi Tier Kostum", en: "Brand Overview & Tier System" } },
@@ -402,55 +336,78 @@ window.PORTFOLIO_DATA = {
         { src: "assets/img/pdf/katalog/p13.webp", caption: { id: "Tata Letak Grid Multi-Produk", en: "Multi-Product Grid Layout" } },
         { src: "assets/img/pdf/katalog/p16.webp", caption: { id: "Sampul Belakang — New Arrival", en: "Back Cover — New Arrival" } },
       ],
-      totalPagesNote: "16",
-      title: {
-        id: "Katalog Kostum — DokiDoki Summer Sale",
-        en: "Costume Catalog — DokiDoki Summer Sale",
-      },
-      role: {
-        id: "Desainer Tunggal (Konsep, Tata Letak & Visual)",
-        en: "Solo Graphic Designer (Concept, Layout & Visuals)",
-      },
-      medium: {
-        id: "Desain Katalog Editorial (16 Halaman · Pilihan 8 Halaman)",
-        en: "Editorial Product Catalog (16 Pages · 8 Highlighted Pages)",
-      },
+      title: { id: "Katalog Kostum — DokiDoki Summer Sale", en: "Costume Catalog — DokiDoki Summer Sale" },
+      role: { id: "Desainer Tunggal (Full Solo Production)", en: "Solo Graphic Designer (Full Production)" },
+      medium: { id: "Desain Katalog PDF (16 Halaman Lengkap)", en: "Full Product Catalog PDF (16 Pages)" },
       description: {
-        id: "Proyek katalog produk kostum 16 halaman yang dikerjakan penuh secara mandiri—mencakup hirarki tipografi harga, sistem klasifikasi tier (SSR/SR/R/N), konsistensi warna per tema karakter, dan tata letak siap cetak.",
-        en: "A 16-page costume product catalog produced entirely solo—featuring structured price typography, SSR/SR/R/N tier hierarchy, character-matched color systems, and print-ready grid layouts.",
+        id: "Katalog kostum 16 halaman yang dikerjakan penuh secara mandiri—mulai dari konsep grid, klasifikasi tier SSR/SR/R/N, sistem warna per karakter, hingga ekspor siap cetak.",
+        en: "A 16-page costume product catalog produced 100% solo—spanning grid architecture, SSR/SR/R/N tier hierarchy, character-matched palettes, and print-ready layout.",
       },
     },
+    {
+      id: "design-flyer-eren",
+      group: "editorial",
+      year: "2025",
+      cover: "assets/img/works/design-flyer-eren.webp",
+      title: { id: "Flyer Promosi Kostum — Tugas DKV", en: "Costume Promo Flyer — DKV Coursework" },
+      role: { id: "Desainer Grafis (Tugas Kuliah DKV UNS)", en: "Graphic Designer (UNS DKV Coursework)" },
+      medium: { id: "Flyer Promosi · Latihan Hirarki Informasi", en: "Promotional Flyer · Visual Hierarchy" },
+      description: {
+        id: "Tugas perancangan flyer promosi produk pada mata kuliah DKV UNS untuk melatih tipografi display, paket harga, dan penonjolan detail visual.",
+        en: "Coursework promotional flyer exercise at DKV UNS practicing bold display typography, pricing blocks, and inset product callouts.",
+      },
+    },
+
+    // --- GROUP: POSTER FILM (3) ---
     {
       id: "poster-malioboro",
-      category: "poster",
-      featured: true,
-      aspect: "portrait",
+      group: "poster",
       year: "2025",
       cover: "assets/img/works/poster-malioboro.webp",
-      title: {
-        id: "Poster Editorial — Malioboro Yogyakarta",
-        en: "Editorial Poster — Malioboro Yogyakarta",
-      },
-      role: {
-        id: "Desainer Grafis & Fotomanipulasi",
-        en: "Graphic Designer & Photo Compositor",
-      },
-      medium: {
-        id: "Poster Editorial · Fotografi & Tipografi",
-        en: "Editorial Poster · Photography & Typography",
-      },
+      title: { id: "Poster Editorial — Malioboro Yogyakarta", en: "Editorial Poster — Malioboro Yogyakarta" },
+      role: { id: "Desainer Grafis & Fotomanipulasi", en: "Graphic Designer & Photo Compositor" },
+      medium: { id: "Poster Editorial · Fotografi & Tipografi", en: "Editorial Poster · Photography & Typography" },
       description: {
-        id: "Eksplorasi poster editorial yang memadukan potret busana adat Jawa di Jalan Malioboro dengan tekstur manuskrip aksara Jawa, teknik sapuan kuas masking, dan tipografi serif klasik yang tegas.",
-        en: "An editorial poster study combining Javanese traditional attire portraits on Malioboro Street with layered Javanese script textures, expressive brush-stroke masking, and tall editorial serif typography.",
+        id: "Poster editorial yang memadukan potret busana adat Jawa di Jalan Malioboro dengan tekstur manuskrip aksara Jawa, sapuan kuas masking, dan tipografi serif tinggi.",
+        en: "Editorial poster blending Javanese traditional attire portraits on Malioboro Street with layered Javanese script textures, brush-stroke masking, and tall display serifs.",
       },
     },
     {
+      id: "poster-geats",
+      group: "poster",
+      year: "2026",
+      cover: "assets/img/works/poster-geats.webp",
+      title: { id: "Poster Film — Kamen Rider Geats", en: "Key Visual Poster — Kamen Rider Geats" },
+      role: { id: "Digital Imaging & Compositing", en: "Digital Imaging & Key Visual Compositing" },
+      medium: { id: "Poster Sinematik · Photo Compositing", en: "Theatrical Key Visual · Photo Compositing" },
+      description: {
+        id: "Komposisi poster film sinematik dengan hierarki piramida, pencahayaan rim-light kontras, atmosfer kabut, dan integrasi siluet kota malam.",
+        en: "Theatrical key-visual compositing using pyramid focal hierarchy, rim-light color grading, atmospheric fog blending, and urban skyline integration.",
+      },
+    },
+    {
+      id: "poster-parody-mashup",
+      group: "poster",
+      year: "2026",
+      cover: "assets/img/works/poster-parody-mashup.webp",
+      title: { id: "Poster Parodi Mashup — Eksperimental", en: "Experimental Crossover Parody Poster" },
+      role: { id: "Digital Compositor & Typographer", en: "Digital Compositor & Typographer" },
+      medium: { id: "Poster Eksperimental · Multi-Layer Compositing", en: "Experimental Poster · Multi-Layer Compositing" },
+      description: {
+        id: "Eksperimen komposisi poster film parodi berdensitas tinggi yang menggabungkan banyak elemen lintas semesta pop-culture dengan tipografi judul custom dan color grading dramatis.",
+        en: "A high-density satirical crossover movie poster experiment blending multi-universe pop-culture assets with custom display lettering and theatrical lighting.",
+      },
+    },
+
+    // --- GROUP: KOMIK (1 — FULL PDF + 20-PAGE FLIP) ---
+    {
       id: "komik-brokoli",
-      category: "comic",
-      featured: true,
-      aspect: "portrait",
+      group: "comic",
       year: "2025",
       cover: "assets/img/pdf/brokoli/p01.webp",
+      pdfUrl: "assets/pdf/komik-brokoli.pdf",
+      isComic: true,
+      totalPagesNote: "20",
       pages: Array.from({ length: 20 }, (_, i) => {
         const num = String(i + 1).padStart(2, "0");
         return {
@@ -461,360 +418,428 @@ window.PORTFOLIO_DATA = {
           },
         };
       }),
-      isComic: true,
-      totalPagesNote: "20",
-      title: {
-        id: "Komik Orisinal — Brokoli (20 Halaman)",
-        en: "Original Short Comic — Brokoli (20 Pages)",
-      },
-      role: {
-        id: "Ilustrator & Penulis Naskah (Solo Production)",
-        en: "Comic Artist & Story Writer (Solo Production)",
-      },
+      title: { id: "Komik Orisinal — Brokoli (20 Halaman)", en: "Original Short Comic — Brokoli (20 Pages)" },
+      role: { id: "Ilustrator & Penulis Naskah (Solo Production)", en: "Comic Artist & Scriptwriter (Solo Production)" },
       credit: {
         id: "Ide Cerita oleh Theresia · Gambar & Naskah oleh Muhamad Alfaannurrofiq R.",
         en: "Story Concept by Theresia · Art & Script by Muhamad Alfaannurrofiq R.",
       },
-      medium: {
-        id: "Komik Digital Berwarna · 20 Halaman Lengkap",
-        en: "Full-Color Digital Comic · Complete 20 Pages",
-      },
+      medium: { id: "Komik Digital Berwarna · PDF 20 Halaman", en: "Full-Color Digital Comic · 20-Page PDF" },
       description: {
-        id: "Komik pendek slice-of-life penuh warna sepanjang 20 halaman yang dikerjakan penuh secara mandiri berdasarkan konsep cerita dari Theresia—berkisah tentang rasa syukur dan persahabatan anak sekolah lewat semangkuk brokoli.",
-        en: "A complete 20-page full-color slice-of-life comic illustrated and scripted solo from a story concept by Theresia—telling a heartwarming school story about gratitude, empathy, and broccoli soup.",
+        id: "Komik slice-of-life penuh warna sepanjang 20 halaman yang dikerjakan penuh sendiri berdasarkan ide cerita Theresia—berkisah tentang rasa syukur dan persahabatan lewat semangkuk brokoli.",
+        en: "A complete 20-page full-color slice-of-life comic illustrated and scripted solo from a story concept by Theresia—celebrating empathy and gratitude through a bowl of broccoli soup.",
       },
     },
-    {
-      id: "poster-geats",
-      category: "poster",
-      featured: true,
-      aspect: "portrait",
-      year: "2026",
-      cover: "assets/img/works/poster-geats.webp",
-      title: {
-        id: "Poster Film — Kamen Rider Geats",
-        en: "Key Visual Poster — Kamen Rider Geats",
-      },
-      role: {
-        id: "Digital Imaging & Compositing",
-        en: "Digital Imaging & Key Visual Compositing",
-      },
-      medium: {
-        id: "Poster Sinematik · Photo Compositing",
-        en: "Cinematic Key Visual · Photo Compositing",
-      },
-      description: {
-        id: "Latihan komposisi poster sinematik dengan hierarki visual piramida, pencahayaan rim-light kontras, blending atmosfer kabut, dan integrasi lanskap kota malam.",
-        en: "A theatrical key-visual compositing study utilizing pyramid focal hierarchy, rim-light color grading, atmospheric fog blending, and urban skyline integration.",
-      },
-    },
+
+    // --- GROUP: ILUSTRASI 2D & PIXEL ART (28 WORKS ACROSS 6 SUBCATEGORIES) ---
+    // Full Art & Pixel Art (7)
     {
       id: "art-migu-magic",
-      category: "illustration",
-      featured: true,
-      aspect: "square",
+      group: "illustration",
+      subcat: "full-art",
       year: "2026",
       cover: "assets/img/works/art-migu-magic.webp",
-      title: {
-        id: "Astral Spell — Ilustrasi 2D",
-        en: "Astral Spell — 2D Illustration",
-      },
-      role: {
-        id: "Ilustrator 2D",
-        en: "2D Illustrator",
-      },
-      medium: {
-        id: "Digital Painting · Pencahayaan & Efek Partikel",
-        en: "Digital Painting · Lighting & Particle Effects",
-      },
+      title: { id: "Astral Spell — Full Art", en: "Astral Spell — Full Art" },
+      role: { id: "Ilustrator 2D", en: "2D Illustrator" },
+      medium: { id: "Full Art · Pencahayaan & Efek Partikel", en: "Full Art · Lighting & Magic Effects" },
       description: {
-        id: "Eksplorasi ilustrasi karakter dengan efek cahaya magis dinamis, sapuan warna dingin-hangat, dan komposisi melingkar yang mengarahkan fokus mata ke pusat aksi.",
-        en: "Character illustration exploring dynamic glowing magic trails, cool-to-warm bounce lighting, and circular motion lines drawing focus to the centerpiece.",
+        id: "Eksplorasi ilustrasi karakter penuh dengan efek cahaya magis dinamis, pantulan warna dingin-hangat, dan aliran gerak melingkar.",
+        en: "Full character illustration exploring glowing magic trails, cool-warm bounce lighting, and swirling directional motion.",
       },
     },
     {
       id: "art-sakura-tree",
-      category: "illustration",
-      featured: true,
-      aspect: "landscape",
+      group: "illustration",
+      subcat: "full-art",
       year: "2026",
       cover: "assets/img/works/art-sakura-tree.webp",
-      title: {
-        id: "Di Bawah Pohon Sakura — Lanskap Ilustrasi",
-        en: "Beneath the Blossom Tree — Environment Art",
-      },
-      role: {
-        id: "Ilustrator Lingkungan",
-        en: "Environment Illustrator",
-      },
-      medium: {
-        id: "Digital Painting · Studi Atmosfer & Skala",
-        en: "Digital Painting · Atmosphere & Scale Study",
-      },
+      title: { id: "Di Bawah Pohon Sakura — Lanskap", en: "Beneath the Blossom Tree — Environment Art" },
+      role: { id: "Ilustrator Lingkungan", en: "Environment Illustrator" },
+      medium: { id: "Full Art · Painterly Landscape", en: "Full Art · Painterly Landscape" },
       description: {
-        id: "Ilustrasi lingkungan bergaya painterly yang menonjolkan kedalaman kabut, kontras skala antara pohon raksasa dengan dua figur kecil, serta suasana tenang dan kontemplatif.",
-        en: "A painterly landscape piece highlighting atmospheric fog depth, dramatic scale contrast between an ancient blossom tree and two resting figures, and tranquil storytelling.",
+        id: "Ilustrasi lingkungan bergaya painterly yang menonjolkan kedalaman kabut, kontras skala pohon raksasa dengan dua figur kecil, serta suasana tenang.",
+        en: "Painterly landscape illustrating atmospheric depth, grand scale contrast between a giant blossom tree and two resting figures.",
       },
     },
     {
       id: "art-pixel-farmer",
-      category: "illustration",
-      featured: true,
-      aspect: "square",
+      group: "illustration",
+      subcat: "full-art",
       year: "2025",
       cover: "assets/img/works/art-pixel-farmer.webp",
-      title: {
-        id: "Petani Nusantara — Pixel Art",
-        en: "Indonesian Farmer — Original Pixel Art",
-      },
-      role: {
-        id: "Pixel Artist",
-        en: "Pixel Artist",
-      },
-      medium: {
-        id: "Pixel Art · Desain Karakter & Potret",
-        en: "Pixel Art · Character & Portrait Study",
-      },
+      isPixel: true,
+      title: { id: "Petani Nusantara — Pixel Art", en: "Indonesian Farmer — Original Pixel Art" },
+      role: { id: "Pixel Artist", en: "Pixel Artist" },
+      medium: { id: "Pixel Art · Sprite & Potret", en: "Pixel Art · Sprite & Portrait Study" },
       description: {
-        id: "Karya pixel art orisinal bertema petani lokal bercaping dengan palet warna bumi, menggabungkan sprite penuh tubuh dan close-up ekspresi dalam satu komposisi.",
-        en: "Original pixel art celebrating Indonesian rural imagery with a warm earthy palette, pairing a full-body sprite study with an expressive character close-up.",
+        id: "Karya pixel art orisinal bertema petani lokal bercaping dengan palet warna bumi, memadukan sprite penuh tubuh dan potret close-up.",
+        en: "Original pixel art celebrating Indonesian rural imagery with a warm earthy palette, pairing a full-body sprite with an expressive close-up.",
       },
     },
     {
       id: "art-action-duel",
-      category: "illustration",
-      aspect: "landscape",
+      group: "illustration",
+      subcat: "full-art",
       year: "2026",
       cover: "assets/img/works/art-action-duel.webp",
-      title: {
-        id: "Clash of Blades — Adegan Aksi",
-        en: "Clash of Blades — Dynamic Action Scene",
-      },
-      role: {
-        id: "Ilustrator 2D",
-        en: "2D Illustrator",
-      },
-      medium: {
-        id: "Ilustrasi Aksi · Perspektif & Motion Blur",
-        en: "Action Illustration · Perspective & Motion Blur",
-      },
+      title: { id: "Clash of Blades — Adegan Aksi", en: "Clash of Blades — Dynamic Action Scene" },
+      role: { id: "Ilustrator 2D", en: "2D Illustrator" },
+      medium: { id: "Full Art · Perspektif & Motion Blur", en: "Full Art · Perspective & Motion Blur" },
       description: {
-        id: "Studi komposisi pertarungan berperspektif dinamis dari sudut bahu karakter, memanfaatkan garis gerak dan cahaya keemasan untuk membangun ketegangan adegan.",
-        en: "Dynamic over-the-shoulder battle perspective utilizing speed blur, directional lighting, and dramatic depth-of-field cues.",
+        id: "Studi komposisi pertarungan berperspektif dinamis dari sudut bahu karakter dengan cahaya keemasan dan efek blur kecepatan.",
+        en: "Over-the-shoulder action illustration utilizing motion blur, dramatic depth cues, and warm golden rim lighting.",
       },
     },
     {
       id: "art-space-universe",
-      category: "illustration",
-      aspect: "portrait",
+      group: "illustration",
+      subcat: "full-art",
       year: "2026",
       cover: "assets/img/works/art-space-universe.webp",
-      title: {
-        id: "Space Universe — Ilustrasi Editorial Kartun",
-        en: "Space Universe — Editorial Cartoon Illustration",
-      },
-      role: {
-        id: "Ilustrator Kartun",
-        en: "Cartoon & Editorial Illustrator",
-      },
-      medium: {
-        id: "Ilustrasi Buku / Kartun · Palet Cerah",
-        en: "Book & Editorial Cartoon · Vibrant Palette",
-      },
+      title: { id: "Space Universe — Ilustrasi Kartun", en: "Space Universe — Editorial Cartoon" },
+      role: { id: "Ilustrator Kartun", en: "Cartoon & Editorial Illustrator" },
+      medium: { id: "Full Art · Ilustrasi Buku & Literasi", en: "Full Art · Book & Editorial Cartoon" },
       description: {
-        id: "Ilustrasi bergaya kartun ekspresif bertema imajinasi membaca dan penjelajahan antariksa—dirancang ramah untuk media literasi dan sampul buku anak/remaja.",
-        en: "An expressive cartoon illustration capturing reading imagination and space exploration—crafted with playful shapes suited for educational and book cover media.",
-      },
-    },
-    {
-      id: "art-gaim-rider",
-      category: "illustration",
-      aspect: "portrait",
-      year: "2026",
-      cover: "assets/img/works/art-gaim-rider.webp",
-      title: {
-        id: "Studi Karakter — Kamen Rider Gaim",
-        en: "Character Painting Study — Kamen Rider Gaim",
-      },
-      role: {
-        id: "Ilustrator 2D",
-        en: "2D Illustrator",
-      },
-      medium: {
-        id: "Painterly Character Study",
-        en: "Painterly Character Study",
-      },
-      description: {
-        id: "Studi pewarnaan bergaya kuas ekspresif untuk armor logam dan aksen oranye-biru dengan latar gelap minimalis.",
-        en: "Expressive brushwork study exploring metallic armor reflections and bold orange-cobalt contrast against a restrained charcoal backdrop.",
-      },
-    },
-    {
-      id: "photo-brutalist-02",
-      category: "photography",
-      featured: true,
-      aspect: "landscape",
-      year: "2025",
-      cover: "assets/img/photos/brutalist-02.webp",
-      title: {
-        id: "Tetaplah Bernapas — Arsitektur Beton II",
-        en: "Keep Breathing — Brutalist Concrete II",
-      },
-      role: {
-        id: "Fotografi & Color Grading",
-        en: "Photography & Color Grading",
-      },
-      medium: {
-        id: "Fotografi Arsitektur & Moody Grading",
-        en: "Architectural Photography & Moody Grading",
-      },
-      description: {
-        id: "Eksplorasi garis repetitif beton brutalis yang dipadukan dengan siluet manusia dan tonal gelap-kehijauan bernuansa sinematik.",
-        en: "Exploring repetitive brutalist concrete geometry paired with a human silhouette and moody desaturated cinematic grading.",
-      },
-    },
-    {
-      id: "photo-brutalist-01",
-      category: "photography",
-      aspect: "square",
-      year: "2026",
-      cover: "assets/img/photos/brutalist-01.webp",
-      title: {
-        id: "Siluet & Beton — Arsitektur Beton I",
-        en: "Silhouette & Concrete — Brutalist Study I",
-      },
-      role: {
-        id: "Fotografi & Color Grading",
-        en: "Photography & Color Grading",
-      },
-      medium: {
-        id: "Fotografi Potret Siluet · 1:1",
-        en: "Silhouette Portrait Photography · 1:1",
-      },
-      description: {
-        id: "Potret profil siluet di depan fasad beton bertekstur dengan komposisi negatif ruang yang tenang dan kontemplatif.",
-        en: "A quiet profile silhouette framed against weathered concrete architecture, balancing negative space and warm-olive shadow tones.",
-      },
-    },
-    {
-      id: "photo-bromo",
-      category: "photography",
-      aspect: "portrait",
-      year: "2024",
-      cover: "assets/img/photos/bromo.webp",
-      title: {
-        id: "Kaldera Gunung Bromo",
-        en: "Mount Bromo Caldera",
-      },
-      role: {
-        id: "Dokumentasi Perjalanan & Visual",
-        en: "Travel Visual & Color Editing",
-      },
-      medium: {
-        id: "Fotografi Lanskap & Potret",
-        en: "Landscape & Environmental Portrait",
-      },
-      description: {
-        id: "Dokumentasi perjalanan dengan kontras warna langit biru cerah dan tekstur pasir vulkanik di kawasan Gunung Bromo.",
-        en: "Environmental travel portrait contrasting crisp mountain skies with volcanic ridge textures across the Mount Bromo caldera.",
+        id: "Ilustrasi kartun ekspresif bertema imajinasi membaca dan penjelajahan antariksa dengan warna cerah dan bentuk bersahabat.",
+        en: "Expressive cartoon illustration celebrating reading imagination and space exploration with playful colors and forms.",
       },
     },
     {
       id: "art-streamer-room",
-      category: "illustration",
-      aspect: "landscape",
+      group: "illustration",
+      subcat: "full-art",
       year: "2026",
       cover: "assets/img/works/art-streamer-room.webp",
-      title: {
-        id: "Creator Desk Scene — Ilustrasi 16:9",
-        en: "Creator Desk Scene — 16:9 Scene Illustration",
-      },
-      role: {
-        id: "Ilustrator 2D",
-        en: "2D Illustrator",
-      },
-      medium: {
-        id: "Ilustrasi Scene 16:9 · Pencahayaan Interior",
-        en: "16:9 Scene Illustration · Interior Lighting",
-      },
+      title: { id: "Creator Desk Scene — 16:9", en: "Creator Desk Scene — 16:9 Illustration" },
+      role: { id: "Ilustrator 2D", en: "2D Illustrator" },
+      medium: { id: "Full Art · Widescreen Scene 16:9", en: "Full Art · Widescreen 16:9 Scene" },
       description: {
-        id: "Ilustrasi adegan meja kreator digital dalam rasio layar lebar dengan pencahayaan pastel hangat dan detail ruang kerja.",
-        en: "Widescreen digital creator scene illustration balancing warm ambient interior light, character pose, and clean desk composition.",
+        id: "Ilustrasi adegan meja kreator digital dalam rasio layar lebar dengan pencahayaan interior hangat dan detail ruang kerja.",
+        en: "Widescreen digital creator scene balancing warm ambient interior light, relaxed pose, and clean desk composition.",
+      },
+    },
+    {
+      id: "art-ichika-desert",
+      group: "illustration",
+      subcat: "full-art",
+      year: "2026",
+      cover: "assets/img/works/art-ichika-desert.webp",
+      title: { id: "Desert Showdown — Ichika Full Art", en: "Desert Showdown — Ichika Full Art" },
+      role: { id: "Ilustrator 2D", en: "2D Illustrator" },
+      medium: { id: "Full Art · Adegan Komedi Karakter", en: "Full Art · Comedic Character Scene" },
+      description: {
+        id: "Ilustrasi karakter penuh dengan latar gurun terbuka dan interaksi komedi yang ekspresif.",
+        en: "Full-scene character illustration set in an open desert landscape with expressive comedic posing.",
+      },
+    },
+
+    // Full Body (5)
+    {
+      id: "art-fullbody-oc1",
+      group: "illustration",
+      subcat: "full-body",
+      year: "2026",
+      cover: "assets/img/works/art-fullbody-oc1.webp",
+      title: { id: "Original Character — Full Body I", en: "Original Character — Full Body I" },
+      role: { id: "Desainer & Ilustrator Karakter", en: "Character Designer & Illustrator" },
+      medium: { id: "Full Body · Desain Busana Kasual", en: "Full Body · Casual Outfit Design" },
+      description: {
+        id: "Studi desain karakter penuh tubuh bergaya streetwear dengan proporsi tegas, lipatan kain rapi, dan palet warna netral-hijau.",
+        en: "Full-body streetwear character study highlighting crisp fabric folds, balanced proportions, and muted olive-neutral tones.",
+      },
+    },
+    {
+      id: "art-fullbody-oc2",
+      group: "illustration",
+      subcat: "full-body",
+      year: "2026",
+      cover: "assets/img/works/art-fullbody-oc2.webp",
+      title: { id: "Original Character — Full Body II", en: "Original Character — Full Body II" },
+      role: { id: "Desainer & Ilustrator Karakter", en: "Character Designer & Illustrator" },
+      medium: { id: "Full Body · Perspektif High-Angle", en: "Full Body · High-Angle Perspective" },
+      description: {
+        id: "Eksplorasi pose penuh tubuh dari sudut pandang atas (high-angle) dengan gaya pewarnaan lembut dan aksesori baret.",
+        en: "High-angle full-body character pose featuring soft painterly shading and layered streetwear accessories.",
       },
     },
     {
       id: "art-rain-reflection",
-      category: "illustration",
-      aspect: "portrait",
+      group: "illustration",
+      subcat: "full-body",
       year: "2026",
       cover: "assets/img/works/art-rain-reflection.webp",
-      title: {
-        id: "After the Rain — Eksperimen Komposisi",
-        en: "After the Rain — Compositional Study",
-      },
-      role: {
-        id: "Ilustrator 2D",
-        en: "2D Illustrator",
-      },
-      medium: {
-        id: "Ilustrasi Atmosfer · Perspektif Terbalik",
-        en: "Atmospheric Illustration · Inverted Framing",
-      },
+      title: { id: "After the Rain — Framing Terbalik", en: "After the Rain — Inverted Framing" },
+      role: { id: "Ilustrator 2D", en: "2D Illustrator" },
+      medium: { id: "Full Body · Atmosfer & Komposisi", en: "Full Body · Atmospheric Composition" },
       description: {
-        id: "Eksperimen framing terbalik dengan tekstur hujan tipis dan palet biru malam untuk menghadirkan nuansa melankolis.",
-        en: "An inverted-gravity compositional experiment pairing fine rain textures and nocturnal blues for a quiet melancholic mood.",
+        id: "Eksperimen framing terbalik dengan tekstur hujan tipis dan palet biru malam bernuansa melankolis.",
+        en: "Inverted-gravity compositional experiment pairing fine rain textures with moody nocturnal blues.",
       },
     },
+    {
+      id: "art-fullbody-couple",
+      group: "illustration",
+      subcat: "full-body",
+      year: "2026",
+      cover: "assets/img/works/art-fullbody-couple.webp",
+      title: { id: "Couple Pose — Knee-Up Illustration", en: "Couple Pose — Knee-Up Illustration" },
+      role: { id: "Ilustrator Karakter", en: "Character Illustrator" },
+      medium: { id: "Knee-Up · Interaksi Dua Karakter", en: "Knee-Up · Two-Character Interaction" },
+      description: {
+        id: "Ilustrasi interaksi dua karakter dengan pencahayaan lembut dan harmonisasi warna dingin-hangat.",
+        en: "Two-character knee-up illustration focusing on natural interaction anatomy and harmonious soft lighting.",
+      },
+    },
+    {
+      id: "art-fullbody-athlete",
+      group: "illustration",
+      subcat: "full-body",
+      year: "2026",
+      cover: "assets/img/works/art-fullbody-athlete.webp",
+      title: { id: "Sporty Character — Outdoor Study", en: "Sporty Character — Outdoor Study" },
+      role: { id: "Ilustrator Karakter", en: "Character Illustrator" },
+      medium: { id: "Knee-Up · Pencahayaan Matahari Luar", en: "Knee-Up · Outdoor Sunlight Study" },
+      description: {
+        id: "Studi pose dinamis luar ruang dengan pencahayaan langit biru cerah dan bayangan jatuh yang kontras.",
+        en: "Outdoor character pose study exploring bright natural daylight and clear atmospheric skies.",
+      },
+    },
+
+    // Half Body (3)
+    {
+      id: "art-character-bust",
+      group: "illustration",
+      subcat: "half-body",
+      year: "2025",
+      cover: "assets/img/works/art-character-bust.webp",
+      title: { id: "Character Bust-Up — Studi Ekspresi", en: "Character Bust-Up — Expression Study" },
+      role: { id: "Ilustrator Karakter", en: "Character Illustrator" },
+      medium: { id: "Bust-Up · Cel & Soft Shading", en: "Bust-Up · Cel & Soft Shading" },
+      description: {
+        id: "Potret karakter setengah badan dengan render mata detail, variasi ketebalan garis, dan gradasi rambut halus.",
+        en: "Clean bust-up portrait focusing on luminous eye rendering, expressive line weight, and layered hair shading.",
+      },
+    },
+    {
+      id: "art-halfbody-alex",
+      group: "illustration",
+      subcat: "half-body",
+      year: "2026",
+      cover: "assets/img/works/art-halfbody-alex.webp",
+      title: { id: "Half Body Portrait — Alex", en: "Half Body Portrait — Alex" },
+      role: { id: "Ilustrator Karakter", en: "Character Illustrator" },
+      medium: { id: "Half Body · Karakter Pria Kasual", en: "Half Body · Casual Male Character" },
+      description: {
+        id: "Ilustrasi potret karakter setengah badan dengan ekspresi ceria, jaket varsity hijau, dan lineart bersih.",
+        en: "Half-body character illustration with warm expression, varsity jacket layering, and crisp linework.",
+      },
+    },
+    {
+      id: "art-halfbody-nako",
+      group: "illustration",
+      subcat: "half-body",
+      year: "2026",
+      cover: "assets/img/works/art-halfbody-nako.webp",
+      title: { id: "Half Body Portrait — Nako", en: "Half Body Portrait — Nako" },
+      role: { id: "Ilustrator Karakter", en: "Character Illustrator" },
+      medium: { id: "Half Body · Pewarnaan Pastel Bersih", en: "Half Body · Clean Pastel Rendering" },
+      description: {
+        id: "Potret karakter kasual ber-hoodie biru dan headphone dengan latar kuning lembut yang kontras.",
+        en: "Casual character portrait wearing headphones and a blue hoodie framed against a clean soft-yellow backdrop.",
+      },
+    },
+
+    // Chibi (3)
     {
       id: "art-chibi-character",
-      category: "illustration",
-      aspect: "portrait",
+      group: "illustration",
+      subcat: "chibi",
       year: "2025",
       cover: "assets/img/works/art-chibi-character.webp",
-      title: {
-        id: "Desain Karakter Chibi — Full Body",
-        en: "Chibi Character Design — Full Body",
-      },
-      role: {
-        id: "Desainer Karakter",
-        en: "Character Designer",
-      },
-      medium: {
-        id: "Desain Chibi · Maskot & Aset Digital",
-        en: "Chibi Character Sheet · Mascot & Asset",
-      },
+      title: { id: "Chibi Full Body — Desain Karakter", en: "Chibi Full Body — Character Design" },
+      role: { id: "Desainer Karakter", en: "Character Designer" },
+      medium: { id: "Chibi Art · Maskot & Aset Digital", en: "Chibi Art · Mascot & Digital Asset" },
       description: {
-        id: "Desain karakter bergaya chibi proporsional dengan siluet jelas dan palet warna serasi untuk kebutuhan maskot atau konten digital.",
-        en: "Proportional full-body chibi character design featuring clear silhouette readability and cohesive pastel-accented color blocking.",
+        id: "Desain karakter chibi proporsional dengan siluet kuat dan palet warna lembut untuk kebutuhan maskot atau konten digital.",
+        en: "Proportional full-body chibi character design with readable silhouette and cohesive pastel color blocking.",
       },
     },
     {
-      id: "design-flyer-eren",
-      category: "editorial",
-      aspect: "portrait",
-      year: "2025",
-      cover: "assets/img/works/design-flyer-eren.webp",
-      title: {
-        id: "Flyer Promosi Kostum — Tugas DKV",
-        en: "Costume Promo Flyer — DKV Coursework",
-      },
-      role: {
-        id: "Desainer Grafis (Tugas Kuliah DKV UNS)",
-        en: "Graphic Designer (UNS DKV Coursework)",
-      },
-      medium: {
-        id: "Flyer Promosi · Latihan Hirarki Informasi",
-        en: "Promotional Flyer · Visual Hierarchy Exercise",
-      },
+      id: "art-chibi-tactical",
+      group: "illustration",
+      subcat: "chibi",
+      year: "2026",
+      cover: "assets/img/works/art-chibi-tactical.webp",
+      title: { id: "Chibi Tactical Character", en: "Chibi Tactical Character" },
+      role: { id: "Ilustrator Chibi", en: "Chibi Illustrator" },
+      medium: { id: "Chibi Art · Lineart Tegas", en: "Chibi Art · Crisp Linework" },
       description: {
-        id: "Latihan perancangan flyer promosi produk pada mata kuliah DKV UNS—melatih penempatan tipografi display, pemisahan paket harga, dan penonjolan detail produk.",
-        en: "Promotional flyer exercise for UNS Visual Communication Design coursework—practicing display typography layering, pricing blocks, and product detail callouts.",
+        id: "Eksplorasi karakter chibi bergaya aksesoris taktis dengan outline tebal dan warna datar yang bersih.",
+        en: "Stylized chibi character design featuring clean bold outlines and simplified prop rendering.",
+      },
+    },
+    {
+      id: "art-chibi-eman",
+      group: "illustration",
+      subcat: "chibi",
+      year: "2026",
+      cover: "assets/img/works/art-chibi-eman.webp",
+      title: { id: "Chibi Persona Avatar — Eman", en: "Chibi Persona Avatar — Eman" },
+      role: { id: "Ilustrator & Desainer Avatar", en: "Illustrator & Avatar Designer" },
+      medium: { id: "Chibi Avatar · Personal Branding", en: "Chibi Avatar · Personal Branding" },
+      description: {
+        id: "Ilustrasi avatar chibi bergaya jenaka sebagai interpretasi kartun dari persona kreator.",
+        en: "Playful stylized chibi avatar translating personal likeness into a memorable cartoon icon.",
+      },
+    },
+
+    // Sketch (2)
+    {
+      id: "art-gaim-rider",
+      group: "illustration",
+      subcat: "sketch",
+      year: "2026",
+      cover: "assets/img/works/art-gaim-rider.webp",
+      title: { id: "Kamen Rider Gaim — Painterly Study", en: "Kamen Rider Gaim — Painterly Study" },
+      role: { id: "Ilustrator 2D", en: "2D Illustrator" },
+      medium: { id: "Sketch & Color Study · Brushwork", en: "Sketch & Color Study · Brushwork" },
+      description: {
+        id: "Studi kuas ekspresif untuk refleksi armor logam dan kontras warna oranye-biru di atas latar gelap minimalis.",
+        en: "Expressive brushwork study exploring metallic armor highlights and orange-blue contrast on a charcoal ground.",
+      },
+    },
+    {
+      id: "art-sketch-migu",
+      group: "illustration",
+      subcat: "sketch",
+      year: "2026",
+      cover: "assets/img/works/art-sketch-migu.webp",
+      title: { id: "Color Sketch — Character Portrait", en: "Color Sketch — Character Portrait" },
+      role: { id: "Ilustrator 2D", en: "2D Illustrator" },
+      medium: { id: "Colored Sketch · Studi Wajah & Tangan", en: "Colored Sketch · Face & Hand Study" },
+      description: {
+        id: "Sketsa berwarna bergaya goresan longgar yang berfokus pada ekspresi wajah dan kontras warna apel merah.",
+        en: "Loose colored character sketch exploring facial mood, soft cyan hair tones, and focal red accent contrast.",
+      },
+    },
+
+    // Mascot Ichika (ICHIRORENJI) — 8 Clean SFW Mascot Works
+    {
+      id: "ichika-trio",
+      group: "illustration",
+      subcat: "ichika",
+      year: "2026",
+      cover: "assets/img/works/ichika-trio.webp",
+      title: { id: "Maskot Ichika — Trio Pose", en: "Ichika Mascot — Trio Pose" },
+      role: { id: "Ilustrator Maskot ICHIRORENJI", en: "ICHIRORENJI Mascot Illustrator" },
+      medium: { id: "Desain Maskot · Ekspresi Karakter", en: "Mascot Illustration · Character Poses" },
+      description: {
+        id: "Ilustrasi tiga variasi pose maskot Ichika (ICHIRORENJI UNS) dalam balutan kimono oranye khas komunitas.",
+        en: "Trio pose sheet featuring Ichika, the mascot of ICHIRORENJI UNS, dressed in signature orange yukata motifs.",
+      },
+    },
+    {
+      id: "ichika-action",
+      group: "illustration",
+      subcat: "ichika",
+      year: "2026",
+      cover: "assets/img/works/ichika-action.webp",
+      title: { id: "Maskot Ichika — Pose Dinamis", en: "Ichika Mascot — Dynamic Pose" },
+      role: { id: "Ilustrator Maskot ICHIRORENJI", en: "ICHIRORENJI Mascot Illustrator" },
+      medium: { id: "Ilustrasi Maskot · Aksi & Gestur", en: "Mascot Illustration · Action Gesture" },
+      description: {
+        id: "Eksplorasi gestur tubuh dinamis dan pencahayaan dramatis pada karakter maskot Ichika.",
+        en: "Dynamic gesture and lighting study starring the ICHIRORENJI mascot character Ichika.",
+      },
+    },
+    {
+      id: "ichika-expression",
+      group: "illustration",
+      subcat: "ichika",
+      year: "2026",
+      cover: "assets/img/works/ichika-expression.webp",
+      title: { id: "Maskot Ichika — Studi Ekspresi", en: "Ichika Mascot — Expression Study" },
+      role: { id: "Ilustrator Maskot ICHIRORENJI", en: "ICHIRORENJI Mascot Illustrator" },
+      medium: { id: "Ilustrasi Maskot · Ekspresi Komunitas", en: "Mascot Illustration · Community Asset" },
+      description: {
+        id: "Karya aset visual maskot Ichika untuk kebutuhan grafis dan komunikasi media sosial komunitas.",
+        en: "Expressive mascot visual asset crafted for community graphics and social media storytelling.",
+      },
+    },
+    {
+      id: "ichika-cinema",
+      group: "illustration",
+      subcat: "ichika",
+      year: "2026",
+      cover: "assets/img/works/ichika-cinema.webp",
+      title: { id: "Maskot Ichika — Monochrome Cinema", en: "Ichika Mascot — Monochrome Cinema" },
+      role: { id: "Ilustrator Maskot ICHIRORENJI", en: "ICHIRORENJI Mascot Illustrator" },
+      medium: { id: "Ilustrasi Monokrom · Studi Value", en: "Monochrome Illustration · Value Study" },
+      description: {
+        id: "Eksplorasi pencahayaan dramatis hitam-putih pada karakter maskot dengan gaya parodi poster film klasik.",
+        en: "Dramatic monochrome value study depicting the mascot in a classic cinema lighting tribute.",
+      },
+    },
+    {
+      id: "ichika-pose",
+      group: "illustration",
+      subcat: "ichika",
+      year: "2026",
+      cover: "assets/img/works/ichika-pose.webp",
+      title: { id: "Maskot Ichika — Character Showcase", en: "Ichika Mascot — Character Showcase" },
+      role: { id: "Ilustrator Maskot ICHIRORENJI", en: "ICHIRORENJI Mascot Illustrator" },
+      medium: { id: "Ilustrasi Maskot · Aset Digital", en: "Mascot Illustration · Digital Asset" },
+      description: {
+        id: "Ilustrasi karakter maskot Ichika dengan gaya garis tegas dan warna cerah khas identitas ICHIRORENJI.",
+        en: "Vibrant mascot character showcase illustrating bold outlines and ICHIRORENJI's signature orange palette.",
+      },
+    },
+    {
+      id: "ichika-chibi-orange",
+      group: "illustration",
+      subcat: "ichika",
+      year: "2026",
+      cover: "assets/img/works/ichika-chibi-orange.webp",
+      title: { id: "Ichika Chibi — Mini Orange", en: "Ichika Chibi — Mini Orange" },
+      role: { id: "Ilustrator Maskot ICHIRORENJI", en: "ICHIRORENJI Mascot Illustrator" },
+      medium: { id: "Chibi Mascot · Stiker Bersih", en: "Chibi Mascot · Clean Sticker Art" },
+      description: {
+        id: "Versi chibi menggemaskan dari maskot jeruk Ichika untuk aset stiker dan merchandise komunitas.",
+        en: "Adorable mini-chibi mascot art designed for community stickers and playful merchandise.",
+      },
+    },
+    {
+      id: "ichika-reaction",
+      group: "illustration",
+      subcat: "ichika",
+      year: "2026",
+      cover: "assets/img/works/ichika-reaction.webp",
+      title: { id: "Ichika — Ekspresi Kaget", en: "Ichika — Surprised Reaction" },
+      role: { id: "Ilustrator Maskot ICHIRORENJI", en: "ICHIRORENJI Mascot Illustrator" },
+      medium: { id: "Ekspresi Karakter · Stiker Digital", en: "Character Expression · Digital Sticker" },
+      description: {
+        id: "Ilustrasi ekspresi kaget yang komunikatif untuk paket stiker digital maskot komunitas.",
+        en: "Communicative surprised expression created for the mascot's digital sticker collection.",
+      },
+    },
+    {
+      id: "ichika-cute",
+      group: "illustration",
+      subcat: "ichika",
+      year: "2026",
+      cover: "assets/img/works/ichika-cute.webp",
+      title: { id: "Ichika — Chibi Ekspresi Polos", en: "Ichika — Innocent Chibi Expression" },
+      role: { id: "Ilustrator Maskot ICHIRORENJI", en: "ICHIRORENJI Mascot Illustrator" },
+      medium: { id: "Chibi Mascot · Stiker Digital", en: "Chibi Mascot · Digital Sticker" },
+      description: {
+        id: "Desain stiker chibi ekspresif dengan proporsi membulat dan garis bersih.",
+        en: "Rounded chibi expression art featuring clean vector-like ink lines and expressive eyes.",
       },
     },
   ],
 
   // --------------------------------------------------------------------------
-  // 5. SHORT FILMS (YOUTUBE SHOWCASE)
+  // 5. SHORT FILMS (KLIK APA SAJA -> FOKUS 1 FILM LAYAR PENUH)
   // --------------------------------------------------------------------------
   films: [
     {
@@ -843,7 +868,7 @@ window.PORTFOLIO_DATA = {
       category: { id: "Dokumenter / Biografi Pendek", en: "Short Biographical Film" },
       title: { id: "William", en: "William" },
       subtitle: {
-        id: "Kisah Pendiri Tokopedia — Produksi Ekonomi SMA",
+        id: "Kisah Pendiri Tokopedia — Produksi SMA",
         en: "The Story of Tokopedia's Founder — School Production",
       },
       description: {
@@ -871,152 +896,53 @@ window.PORTFOLIO_DATA = {
   ],
 
   // --------------------------------------------------------------------------
-  // 6. EDUCATION TIMELINE (2013 – PRESENT)
+  // 6. FOTO PRIBADI (BUKAN KATEGORI FOTOGRAFI PORTOFOLIO)
   // --------------------------------------------------------------------------
-  education: [
+  personalPhotos: [
     {
-      period: { id: "2025 – Sekarang", en: "2025 – Present" },
-      institution: "Universitas Sebelas Maret (UNS)",
-      detail: {
-        id: "Fakultas Seni Rupa dan Desain (FSRD) — S1 Desain Komunikasi Visual",
-        en: "Faculty of Art and Design (FSRD) — B.Des. Visual Communication Design",
-      },
-      location: "Surakarta",
-      current: true,
-    },
-    {
-      period: { id: "2022 – 2025", en: "2022 – 2025" },
-      institution: "SMA Indocement",
-      detail: {
-        id: "Aktif di OSIS (2 Periode), Kepala Editor Majalah Vox Veritas, dan Forum OSIS Jawa Barat (FOJB)",
-        en: "Active in Student Council (OSIS), Head Editor of Vox Veritas Magazine, and West Java Student Council Forum (FOJB)",
-      },
-      location: "Citeureup, Bogor",
-      current: false,
-    },
-    {
-      period: { id: "2019 – 2022", en: "2019 – 2022" },
-      institution: "SMP Plus Mabdaul Huda",
-      detail: {
-        id: "Aktif sebagai Sekretaris organisasi pelajar Rijalul-Ghad Ummahatul-Ghad",
-        en: "Served as Secretary of student organization Rijalul-Ghad Ummahatul-Ghad",
-      },
-      location: "Bogor",
-      current: false,
-    },
-    {
-      period: { id: "2013 – 2019", en: "2013 – 2019" },
-      institution: "MI Miftahusshibyan",
-      detail: {
-        id: "Pendidikan Dasar",
-        en: "Elementary Education",
-      },
-      location: "Bogor",
-      current: false,
-    },
-  ],
-
-  // --------------------------------------------------------------------------
-  // 7. LEADERSHIP & ORGANIZATIONAL TRACK RECORD (6 ROLES)
-  // --------------------------------------------------------------------------
-  experience: [
-    {
-      period: "2026",
-      badge: { id: "Aktif", en: "Active" },
-      accent: "red",
-      role: {
-        id: "Ketua Umum ICHIRORENJI",
-        en: "Chairperson — ICHIRORENJI UNS",
-      },
-      org: {
-        id: "Organisasi / Japanese Study Club UNS (@ichirorenji.uns)",
-        en: "Japanese Study Club, Universitas Sebelas Maret (@ichirorenji.uns)",
-      },
-      desc: {
-        id: "Memimpin arah visi organisasi, koordinasi seluruh divisi, serta menggerakkan program kreatif dan kolaborasi anggota pada periode 2026.",
-        en: "Leading organizational vision, coordinating cross-divisional teams, and driving creative programs and member collaborations for the 2026 term.",
+      src: "assets/img/photos/ichirorenji-stage.webp",
+      year: "2026",
+      caption: {
+        id: "Panggung First Meeting — Ketua Umum ICHIRORENJI UNS",
+        en: "First Meeting Stage — Chairperson of ICHIRORENJI UNS",
       },
     },
     {
-      period: "2023–2024",
-      badge: { id: "OSIS", en: "OSIS" },
-      accent: "amber",
-      role: {
-        id: "Seksi Bidang 5 (Sekbid 5) OSIS",
-        en: "Division 5 Officer (Student Democracy & Character) — OSIS",
-      },
-      org: { id: "SMA Indocement", en: "SMA Indocement" },
-      desc: {
-        id: "Berperan aktif dalam perencanaan dan pelaksanaan program kerja kesiswaan serta pembinaan karakter dan demokrasi pelajar.",
-        en: "Planned and executed student council programs focused on character building, leadership development, and student democracy.",
+      src: "assets/img/photos/uns-campus.webp",
+      year: "2025",
+      caption: {
+        id: "Universitas Sebelas Maret (UNS), Surakarta",
+        en: "Universitas Sebelas Maret (UNS), Surakarta",
       },
     },
     {
-      period: "2022–2024",
-      badge: { id: "2 Periode", en: "2 Terms" },
-      accent: "blue",
-      role: {
-        id: "Seksi Bidang 2 (Sekbid 2) OSIS",
-        en: "Division 2 Officer (Ethics & Campus Events) — OSIS",
-      },
-      org: { id: "SMA Indocement", en: "SMA Indocement" },
-      desc: {
-        id: "Menjalankan tugas kepengurusan lintas dua periode dalam pengorganisasian kegiatan sekolah, pembinaan budi pekerti, dan kerja tim.",
-        en: "Served across two consecutive terms organizing school-wide initiatives, student ethics programs, and collaborative committee operations.",
+      src: "assets/img/photos/brutalist-02.webp",
+      year: "2025",
+      caption: {
+        id: "Foto Pribadi — “Tetaplah bernapas”",
+        en: "Personal Snapshot — “Keep breathing”",
       },
     },
     {
-      period: "2023",
-      badge: { id: "Editorial", en: "Editorial" },
-      accent: "amber",
-      role: {
-        id: "Kepala Editor Tim Redaksi Majalah (Vox Veritas)",
-        en: "Head Editor — Vox Veritas Editorial Board",
-      },
-      org: { id: "SMA Indocement", en: "SMA Indocement" },
-      desc: {
-        id: "Memimpin proses kurasi naskah, penyuntingan editorial, sekaligus berperan sebagai desainer tata letak publikasi majalah sekolah Vox Veritas.",
-        en: "Led manuscript curation, editorial direction, and hands-on layout design for the official Vox Veritas school magazine.",
+      src: "assets/img/photos/brutalist-01.webp",
+      year: "2026",
+      caption: {
+        id: "Foto Pribadi — Siluet di Gedung Beton",
+        en: "Personal Snapshot — Concrete Silhouette",
       },
     },
     {
-      period: "2023",
-      badge: { id: "Provinsi", en: "Provincial" },
-      accent: "red",
-      role: {
-        id: "Staff Learning Center",
-        en: "Learning Center Staff",
-      },
-      org: {
-        id: "Forum OSIS Jawa Barat (FOJB)",
-        en: "West Java Student Council Forum (FOJB)",
-      },
-      desc: {
-        id: "Berkontribusi dalam pengembangan materi pembelajaran, kolaborasi antar-pelajar tingkat Provinsi Jawa Barat, dan peningkatan kapasitas pengurus OSIS.",
-        en: "Contributed to educational curriculum materials, inter-school collaboration across West Java Province, and leadership capacity building.",
-      },
-    },
-    {
-      period: "2020",
-      badge: { id: "Sekretaris", en: "Secretary" },
-      accent: "blue",
-      role: {
-        id: "Sekretaris Rijalul-Ghad Ummahatul-Ghad",
-        en: "Secretary — Rijalul-Ghad Ummahatul-Ghad",
-      },
-      org: {
-        id: "SMP Plus Mabdaul Huda",
-        en: "SMP Plus Mabdaul Huda",
-      },
-      desc: {
-        id: "Mengelola administrasi, dokumentasi agenda kegiatan, serta persuratan organisasi pelajar sejak jenjang SMP.",
-        en: "Managed organizational records, event documentation, and official student correspondence since junior high school.",
+      src: "assets/img/photos/bromo.webp",
+      year: "2024",
+      caption: {
+        id: "Dokumentasi Perjalanan — Gunung Bromo",
+        en: "Travel Snapshot — Mount Bromo",
       },
     },
   ],
 
   // --------------------------------------------------------------------------
-  // 8. SOCIAL CHANNELS (ALL SFW PUBLIC PROFILES)
+  // 7. SOCIAL CHANNELS (SEMUA SOSMED & KANAL PUBLIK SFW)
   // --------------------------------------------------------------------------
   socials: [
     {
