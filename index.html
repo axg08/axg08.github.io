@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="id" data-theme="dark">
+<html lang="id" data-theme="light">
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
@@ -29,20 +29,22 @@
 
   <!-- Favicon -->
   <link rel="icon" type="image/svg+xml" href="assets/favicon.svg" />
-  <meta name="theme-color" content="#0B1114" />
+  <meta name="theme-color" content="#FFFFFF" />
 
   <!-- Fonts -->
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=JetBrains+Mono:wght@400;500;600&family=Plus+Jakarta+Sans:wght@400;500;600;700&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600&family=Plus+Jakarta+Sans:wght@300;400;500;600;700;800&family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet" />
 
-  <!-- Prevent theme/language flash on load -->
+  <!-- Prevent theme/language flash on load (defaults to clean modern light theme matching design) -->
   <script>
     (function () {
       try {
-        var savedTheme = localStorage.getItem("alfa_portfolio_theme");
+        var savedTheme = localStorage.getItem("alfa_portfolio_theme_v2");
         if (savedTheme === "light" || savedTheme === "dark") {
           document.documentElement.setAttribute("data-theme", savedTheme);
+        } else {
+          document.documentElement.setAttribute("data-theme", "light");
         }
         var savedLang = localStorage.getItem("alfa_portfolio_lang");
         if (savedLang === "id" || savedLang === "en") {
@@ -60,7 +62,7 @@
     "name": "Muhamad Alfaannurrofiq Rahmawan",
     "alternateName": ["Alfa Rahmawan", "Alfa Aunurrafiq", "Alpaaw"],
     "url": "https://axg08.github.io/",
-    "image": "https://axg08.github.io/assets/img/photos/portrait-hero.webp",
+    "image": "https://axg08.github.io/assets/img/profile/portrait-hero.webp",
     "email": "mailto:malfaar22@gmail.com",
     "jobTitle": "Visual Communication Design Student, Illustrator & Graphic Designer",
     "description": "Mahasiswa S1 Desain Komunikasi Visual (DKV) Fakultas Seni Rupa dan Desain Universitas Sebelas Maret (UNS). Eksplorasi editorial, poster, ilustrasi 2D, pixel art, komik, dan film pendek.",
@@ -97,53 +99,51 @@
   }
   </script>
 
-  <link rel="stylesheet" href="css/style.css?v=20261216d" />
+  <link rel="stylesheet" href="css/style.css?v=20261223a" />
 </head>
 <body>
   <a class="skip-link" href="#main-content">Skip to content</a>
 
-  <!-- Top Editorial Navbar -->
+  <!-- Decorative Soft Background Orbs -->
+  <div class="ambient-orb orb-left" aria-hidden="true"></div>
+  <div class="ambient-orb orb-right" aria-hidden="true"></div>
+
+  <!-- Top Navigation -->
   <header class="site-header" id="site-header">
     <div class="container header-inner">
       <a href="#top" class="brand" aria-label="Muhamad Alfaannurrofiq Rahmawan — Home">
-        <span class="brand-marks" aria-hidden="true">
-          <span class="mark mark-teal"></span>
-          <span class="mark mark-cyan"></span>
-          <span class="mark mark-purple"></span>
-        </span>
+        <span class="brand-orb" aria-hidden="true">A</span>
         <span class="brand-text">
-          <strong>M. ALFAANNURROFIQ</strong>
+          <strong>M. Alfaannurrofiq</strong>
           <small>DKV · FSRD UNS</small>
         </span>
       </a>
 
       <nav class="main-nav" aria-label="Primary Navigation">
-        <a href="#works" class="nav-link" data-i18n="nav.works">Karya</a>
+        <a href="#top" class="nav-link active" data-i18n="nav.home">Beranda</a>
+        <a href="#about" class="nav-link" data-i18n="nav.about">Tentang</a>
+        <a href="#works" class="nav-link" data-i18n="nav.works">Portofolio</a>
         <a href="#films" class="nav-link" data-i18n="nav.films">Film</a>
-        <a href="#about" class="nav-link" data-i18n="nav.about">Tentang &amp; Foto</a>
         <a href="#contact" class="nav-link" data-i18n="nav.contact">Kontak</a>
       </nav>
 
       <div class="header-controls">
-        <!-- Bilingual Toggle -->
         <button type="button" class="control-pill lang-toggle" id="lang-toggle" aria-label="Switch Language ID / EN">
           <span class="lang-opt" data-lang-opt="id">ID</span>
           <span class="lang-sep" aria-hidden="true">/</span>
           <span class="lang-opt" data-lang-opt="en">EN</span>
         </button>
 
-        <!-- Dark / Light Toggle -->
         <button type="button" class="control-icon theme-toggle" id="theme-toggle" aria-label="Toggle Dark and Light Mode">
-          <svg class="icon-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <svg class="icon-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
             <circle cx="12" cy="12" r="4"></circle>
             <path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"></path>
           </svg>
-          <svg class="icon-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <svg class="icon-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
             <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"></path>
           </svg>
         </button>
 
-        <!-- Mobile Menu Button -->
         <button type="button" class="control-icon menu-toggle" id="menu-toggle" aria-label="Open Menu" aria-expanded="false" aria-controls="mobile-drawer">
           <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true">
             <line x1="4" y1="7" x2="20" y2="7"></line>
@@ -154,12 +154,12 @@
       </div>
     </div>
 
-    <!-- Mobile Navigation Drawer -->
     <div class="mobile-drawer" id="mobile-drawer" hidden>
       <nav class="mobile-nav" aria-label="Mobile Navigation">
-        <a href="#works" class="mobile-nav-link" data-i18n="nav.works">Karya</a>
+        <a href="#top" class="mobile-nav-link" data-i18n="nav.home">Beranda</a>
+        <a href="#about" class="mobile-nav-link" data-i18n="nav.about">Tentang</a>
+        <a href="#works" class="mobile-nav-link" data-i18n="nav.works">Portofolio</a>
         <a href="#films" class="mobile-nav-link" data-i18n="nav.films">Film</a>
-        <a href="#about" class="mobile-nav-link" data-i18n="nav.about">Tentang &amp; Foto</a>
         <a href="#contact" class="mobile-nav-link" data-i18n="nav.contact">Kontak</a>
       </nav>
     </div>
@@ -167,10 +167,37 @@
 
   <main id="main-content">
     <!-- ================================================================
-         HERO SECTION + DIRECT CONTACT & SOCIALS BAR
+         HERO SECTION (SWEEPING ORGANIC BLOB WAVE + VERTICAL SOCIAL RAIL)
     ================================================================ -->
     <section class="hero-section" id="top">
-      <div class="container">
+      <!-- Top-Right Sweeping Organic Wave SVG -->
+      <div class="hero-wave-wrap" aria-hidden="true">
+        <svg class="hero-wave-svg" viewBox="0 0 880 780" fill="none" preserveAspectRatio="none">
+          <defs>
+            <linearGradient id="heroWaveGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+              <stop offset="0%" stop-color="#4D48EE" />
+              <stop offset="58%" stop-color="#7458F6" />
+              <stop offset="100%" stop-color="#28B5B8" />
+            </linearGradient>
+          </defs>
+          <path
+            d="M24 0H880V715C770 762 630 782 485 748C335 712 214 606 186 462C162 338 258 232 204 126C168 54 68 28 24 0Z"
+            fill="url(#heroWaveGrad)"
+          />
+        </svg>
+      </div>
+
+      <div class="container hero-outer">
+        <!-- Left Vertical Social Rail (Desktop) -->
+        <aside class="hero-social-rail" aria-label="Social Media Quick Links">
+          <a href="https://www.instagram.com/alpaaw_08/" target="_blank" rel="noopener noreferrer">instagram</a>
+          <a href="https://www.instagram.com/presiden.wibu_/" target="_blank" rel="noopener noreferrer">art</a>
+          <a href="https://github.com/axg08" target="_blank" rel="noopener noreferrer">github</a>
+          <a href="https://id.linkedin.com/in/muhamad-alfaannurrofiq-rahmawan-96172a3b4" target="_blank" rel="noopener noreferrer">linkedin</a>
+          <span class="rail-arrow" aria-hidden="true"></span>
+          <span class="rail-label" data-i18n="hero.followMe">ikuti saya</span>
+        </aside>
+
         <div class="hero-grid">
           <div class="hero-copy">
             <div class="hero-intro-top">
@@ -179,13 +206,14 @@
                   <span class="status-dot" aria-hidden="true"></span>
                   <span id="hero-location-text">Surakarta, Jawa Tengah</span>
                 </span>
-                <span class="eyebrow-pill" data-i18n="hero.eyebrow">S1 Desain Komunikasi Visual · FSRD UNS '25</span>
+                <span class="eyebrow-pill" data-i18n="hero.eyebrow">DKV FSRD UNS '25</span>
               </div>
 
+              <p class="hero-greeting" data-i18n="hero.greeting">Halo,</p>
+
               <h1 class="hero-title">
-                <span class="hero-name-first">Muhamad</span>
-                <span class="hero-name-middle">Alfaannurrofiq</span>
-                <span class="hero-name-last">Rahmawan<span class="accent-dot">.</span></span>
+                <span class="hero-prefix" data-i18n="hero.namePrefix">Saya</span>
+                <span class="hero-fullname">Muhamad Alfaannurrofiq Rahmawan</span>
               </h1>
 
               <p class="hero-role" data-i18n="hero.roleLine">
@@ -199,104 +227,83 @@
               </p>
 
               <div class="hero-actions">
-                <a href="#works" class="btn btn-primary">
-                  <span data-i18n="hero.ctaWorks">Jelajahi Koleksi Karya</span>
+                <a href="#contact" class="btn btn-primary">
+                  <span data-i18n="hero.ctaTalk">Mari Ngobrol</span>
                   <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M5 12h14M13 5l7 7-7 7"/></svg>
                 </a>
-                <a href="#contact" class="btn btn-secondary">
-                  <span data-i18n="hero.ctaContact">Hubungi Saya</span>
+                <a href="#works" class="btn btn-outline">
+                  <span data-i18n="hero.ctaWorks">Lihat Portofolio</span>
                 </a>
               </div>
-
-              <blockquote class="hero-quote">
-                <div class="quote-meta">
-                  <span class="quote-bars" aria-hidden="true">
-                    <i class="b-teal"></i><i class="b-cyan"></i><i class="b-purple"></i>
-                  </span>
-                  <span data-i18n="hero.quoteLabel">Persona &amp; Filosofi</span>
-                </div>
-                <p class="quote-text" data-i18n="hero.quote">“Orang random yang numpang lewat.”</p>
-                <p class="quote-sub" data-i18n="hero.quoteSub">Kreativitas DKV lahir dari keberanian berekspresi secara autentik lewat cerita dan visual.</p>
-              </blockquote>
             </div>
           </div>
 
           <div class="hero-visual">
-            <figure class="portrait-frame">
-              <div class="frame-corner tl" aria-hidden="true"></div>
-              <div class="frame-corner tr" aria-hidden="true"></div>
-              <div class="frame-corner bl" aria-hidden="true"></div>
-              <div class="frame-corner br" aria-hidden="true"></div>
-              <img
-                src="assets/img/photos/portrait-hero.webp"
-                alt="Potret Muhamad Alfaannurrofiq Rahmawan — Mahasiswa DKV FSRD UNS"
-                width="800"
-                height="1200"
-                fetchpriority="high"
-              />
-              <figcaption class="portrait-caption">
-                <span class="caption-badge" id="hero-role-badge">Ketua Umum ICHIRORENJI UNS 2026</span>
-                <span class="caption-avail" id="hero-availability">Terbuka untuk Kolaborasi &amp; Proyek Kreatif</span>
+            <figure class="hero-portrait-blob">
+              <div class="dot-pattern hero-dots" aria-hidden="true"></div>
+              <div class="portrait-blob-mask">
+                <img
+                  src="assets/img/profile/portrait-hero.webp"
+                  alt="Potret Muhamad Alfaannurrofiq Rahmawan — Mahasiswa DKV FSRD UNS"
+                  width="800"
+                  height="1200"
+                  fetchpriority="high"
+                />
+              </div>
+              <figcaption class="hero-floating-card">
+                <strong id="hero-role-badge">Ketua Umum ICHIRORENJI UNS 2026</strong>
+                <span id="hero-availability">Terbuka untuk Kolaborasi &amp; Proyek Kreatif</span>
               </figcaption>
             </figure>
           </div>
         </div>
 
-        <!-- Direct Contact & Social Bar (Replaces Stats/Skills/Experience Strip) -->
+        <!-- Direct Contact & Social Bar -->
         <div class="quick-connect-bar" id="quick-connect-bar" aria-label="Kontak dan Sosial Media"></div>
       </div>
     </section>
 
     <!-- ================================================================
-         GROUPED PORTFOLIO COLLECTIONS
-    ================================================================ -->
-    <section class="section works-section" id="works">
-      <div class="container">
-        <div class="section-header reveal">
-          <span class="section-tag" data-i18n="works.sectionTag">Koleksi Portofolio</span>
-          <div class="section-header-row">
-            <h2 class="section-title" data-i18n="works.heading">Eksplorasi Visual &amp; Editorial</h2>
-            <p class="section-desc" data-i18n="works.subheading"></p>
-          </div>
-        </div>
-
-        <!-- Inline Expandable Collection Groups (Click any group -> works expand directly inside it) -->
-        <div class="groups-stack" id="groups-stack"></div>
-      </div>
-    </section>
-
-    <!-- ================================================================
-         SHORT FILMS (CLICK ANY PART -> FULL-SCREEN FOCUS CINEMA)
-    ================================================================ -->
-    <section class="section films-section" id="films">
-      <div class="container">
-        <div class="section-header reveal">
-          <span class="section-tag" data-i18n="films.sectionTag">Audio-Visual &amp; Film Pendek</span>
-          <div class="section-header-row">
-            <h2 class="section-title" data-i18n="films.heading">Cerita dalam Gerak</h2>
-            <p class="section-desc" data-i18n="films.subheading"></p>
-          </div>
-        </div>
-
-        <div class="films-grid" id="films-grid"></div>
-      </div>
-    </section>
-
-    <!-- ================================================================
-         ABOUT & PERSONAL PHOTOS (FOTO PRIBADI — NOT PHOTOGRAPHY PORTFOLIO)
+         ABOUT ME & FOTO PRIBADI (ORGANIC OUTLINED BLOB PHOTO + COPY)
     ================================================================ -->
     <section class="section about-section" id="about">
       <div class="container">
-        <div class="section-header reveal">
-          <span class="section-tag" data-i18n="about.sectionTag">Tentang &amp; Foto Pribadi</span>
-          <h2 class="section-title" data-i18n="about.heading">Sekilas Tentang Saya</h2>
+        <div class="about-split reveal">
+          <div class="about-blob-col">
+            <div class="about-blob-wrapper">
+              <div class="about-blob-ring" aria-hidden="true"></div>
+              <div class="about-blob-photo">
+                <img
+                  src="assets/img/personal/ichirorenji-stage.webp"
+                  alt="Muhamad Alfaannurrofiq Rahmawan — Ketua Umum ICHIRORENJI UNS"
+                  loading="lazy"
+                />
+              </div>
+              <div class="dot-pattern about-dots" aria-hidden="true"></div>
+            </div>
+          </div>
+
+          <div class="about-text-col">
+            <h2 class="section-title" data-i18n="about.heading">Tentang Saya</h2>
+            <p class="about-p" data-i18n="about.bioParagraph1"></p>
+            <p class="about-p" data-i18n="about.bioParagraph2"></p>
+
+            <blockquote class="about-quote-chip">
+              <span data-i18n="about.quote">“Orang random yang numpang lewat.”</span>
+            </blockquote>
+
+            <div class="about-cta-row">
+              <a href="#contact" class="btn btn-primary">
+                <span data-i18n="about.ctaHire">Hubungi Saya</span>
+              </a>
+              <a href="#works" class="btn btn-outline">
+                <span data-i18n="about.ctaPortfolio">Lihat Portofolio</span>
+              </a>
+            </div>
+          </div>
         </div>
 
-        <div class="about-narrative-wide reveal">
-          <p class="lead-p" data-i18n="about.bioParagraph1"></p>
-          <p class="body-p" data-i18n="about.bioParagraph2"></p>
-        </div>
-
+        <!-- Foto Pribadi (Personal Moments Strip) -->
         <div class="personal-gallery-block reveal">
           <div class="personal-gallery-head">
             <h3 class="sub-section-title" data-i18n="about.personalGalleryTitle">Foto Pribadi</h3>
@@ -308,55 +315,80 @@
     </section>
 
     <!-- ================================================================
-         CONTACT & SOCIAL ECOSYSTEM
+         PORTFOLIO SECTION (FLOATING CATEGORY CARDS + INLINE WORKS)
+    ================================================================ -->
+    <section class="section works-section" id="works">
+      <div class="container">
+        <div class="section-header-center reveal">
+          <h2 class="section-title" data-i18n="works.heading">Portofolio</h2>
+          <p class="section-desc-center" data-i18n="works.subheading"></p>
+        </div>
+
+        <!-- 4 Category Specialization Cards + Inline Expandable Works Grid -->
+        <div class="groups-showcase" id="groups-showcase"></div>
+      </div>
+    </section>
+
+    <!-- ================================================================
+         SHORT FILMS (CLICK ANY PART -> FULL-SCREEN FOCUS CINEMA)
+    ================================================================ -->
+    <section class="section films-section" id="films">
+      <div class="container">
+        <div class="section-header-center reveal">
+          <h2 class="section-title" data-i18n="films.heading">Film Pendek</h2>
+          <p class="section-desc-center" data-i18n="films.subheading"></p>
+        </div>
+
+        <div class="films-grid" id="films-grid"></div>
+      </div>
+    </section>
+
+    <!-- ================================================================
+         CONTACT BANNER & SOCIAL CHANNELS
     ================================================================ -->
     <section class="section contact-section" id="contact">
       <div class="container">
-        <div class="contact-card reveal">
-          <div class="contact-top">
-            <div>
-              <span class="section-tag" data-i18n="contact.sectionTag">Kontak &amp; Tautan</span>
-              <h2 class="section-title" data-i18n="contact.heading">Mari Berkolaborasi</h2>
-              <p class="section-desc" data-i18n="contact.subheading"></p>
-            </div>
-            <div class="contact-location-box">
-              <div class="loc-row">
-                <span class="loc-label" data-i18n="contact.locationLabel">Lokasi Saat Ini</span>
-                <strong class="loc-value" id="contact-current-loc">Surakarta, Jawa Tengah</strong>
-              </div>
-              <div class="loc-row">
-                <span class="loc-label" data-i18n="contact.originLabel">Asal Daerah</span>
-                <span class="loc-sub" id="contact-origin-loc">Bogor, Jawa Barat</span>
-              </div>
-            </div>
-          </div>
+        <!-- Floating Gradient CTA Banner (Inspired by reference bottom CTA) -->
+        <div class="cta-banner-wrap reveal">
+          <div class="dot-pattern cta-dots-tl" aria-hidden="true"></div>
+          <div class="dot-pattern cta-dots-br" aria-hidden="true"></div>
 
-          <div class="contact-emails">
-            <div class="email-panel primary-email">
-              <span class="email-label" data-i18n="contact.primaryEmailLabel">Email Utama</span>
-              <a href="mailto:malfaar22@gmail.com" class="email-address" id="primary-email-link">malfaar22@gmail.com</a>
-              <div class="email-actions">
-                <button type="button" class="btn btn-primary btn-sm" id="copy-email-btn">
-                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><rect x="9" y="9" width="13" height="13" rx="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></svg>
-                  <span id="copy-email-label" data-i18n="contact.copyBtn">Salin Email</span>
-                </button>
-                <a href="mailto:malfaar22@gmail.com" class="btn btn-secondary btn-sm">
-                  <span data-i18n="contact.sendEmailBtn">Kirim Email</span>
-                </a>
+          <div class="cta-banner">
+            <div class="cta-banner-copy">
+              <p class="cta-prompt" data-i18n="contact.bannerPrompt">
+                Punya ide proyek, komisi SFW, atau kolaborasi kreatif? Hubungi saya di sini...
+              </p>
+              <a href="mailto:malfaar22@gmail.com" class="cta-email-big" id="primary-email-link">malfaar22@gmail.com</a>
+              <div class="cta-sub-meta">
+                <span>
+                  <strong data-i18n="contact.academicEmailLabel">Email Akademik UNS</strong>:
+                  <a href="mailto:malfaar08@student.uns.ac.id" id="academic-email-link">malfaar08@student.uns.ac.id</a>
+                </span>
+                <span class="meta-sep">•</span>
+                <span>
+                  <strong data-i18n="contact.locationLabel">Lokasi Saat Ini</strong>:
+                  <span id="contact-current-loc">Surakarta, Jawa Tengah</span>
+                  (<span data-i18n="contact.originLabel">Asal Daerah</span>: <span id="contact-origin-loc">Bogor, Jawa Barat</span>)
+                </span>
               </div>
             </div>
 
-            <div class="email-panel academic-email">
-              <span class="email-label" data-i18n="contact.academicEmailLabel">Email Akademik UNS</span>
-              <a href="mailto:malfaar08@student.uns.ac.id" class="email-address-sm" id="academic-email-link">malfaar08@student.uns.ac.id</a>
-              <span class="email-meta" data-i18n="contact.academicMeta">S1 Desain Komunikasi Visual · FSRD UNS</span>
+            <div class="cta-banner-actions">
+              <button type="button" class="btn btn-white" id="copy-email-btn">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><rect x="9" y="9" width="13" height="13" rx="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></svg>
+                <span id="copy-email-label" data-i18n="contact.copyBtn">Salin Email</span>
+              </button>
+              <a href="mailto:malfaar22@gmail.com" class="btn btn-glass-white">
+                <span data-i18n="contact.sendEmailBtn">Kirim Pesan</span>
+              </a>
             </div>
           </div>
+        </div>
 
-          <div class="socials-wrapper">
-            <h3 class="mini-heading" data-i18n="contact.socialsTitle">Semua Sosial Media &amp; Kanal Publik</h3>
-            <div class="socials-grid" id="socials-grid"></div>
-          </div>
+        <!-- Public Social Media Cards -->
+        <div class="socials-block reveal">
+          <h3 class="socials-heading" data-i18n="contact.socialsTitle">Semua Kanal Publik</h3>
+          <div class="socials-grid" id="socials-grid"></div>
         </div>
       </div>
     </section>
@@ -366,11 +398,7 @@
   <footer class="site-footer">
     <div class="container footer-inner">
       <div class="footer-left">
-        <span class="brand-marks" aria-hidden="true">
-          <span class="mark mark-teal"></span>
-          <span class="mark mark-cyan"></span>
-          <span class="mark mark-purple"></span>
-        </span>
+        <span class="brand-orb brand-orb-sm" aria-hidden="true">A</span>
         <p>© <span id="footer-year">2026</span> <strong>Muhamad Alfaannurrofiq Rahmawan</strong>. <span data-i18n="contact.footerNote"></span></p>
       </div>
       <a href="#top" class="back-to-top" aria-label="Back to top">
@@ -389,7 +417,6 @@
         <div class="modal-topbar-meta">
           <span class="modal-category-badge" id="modal-category"></span>
           <span class="modal-page-indicator" id="modal-page-indicator" hidden></span>
-          <!-- PDF / Flip mode toggle when viewing a PDF publication -->
           <div class="pdf-mode-switch" id="pdf-mode-switch" hidden>
             <button type="button" class="mode-pill active" id="btn-mode-pdf" data-i18n="modal.modePdf">PDF Asli</button>
             <button type="button" class="mode-pill" id="btn-mode-flip" data-i18n="modal.modeFlip">Mode Flip Halaman</button>
@@ -415,12 +442,10 @@
 
       <div class="modal-body">
         <div class="modal-stage-col">
-          <!-- Native Embedded Full PDF Stage -->
           <div class="modal-pdf-stage" id="modal-pdf-stage" hidden>
             <iframe id="modal-pdf-iframe" src="about:blank" title="PDF Viewer"></iframe>
           </div>
 
-          <!-- Image / Flip Page Stage -->
           <div class="modal-image-stage" id="modal-image-stage">
             <button type="button" class="stage-arrow prev" id="reader-prev-page" hidden aria-label="Previous page">
               <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M15 18l-6-6 6-6"/></svg>
@@ -474,7 +499,7 @@
           <p class="cinema-subtitle" id="cinema-subtitle"></p>
           <p class="cinema-desc" id="cinema-desc"></p>
         </div>
-        <a href="#" target="_blank" rel="noopener noreferrer" class="btn btn-secondary btn-sm" id="cinema-yt-link">
+        <a href="#" target="_blank" rel="noopener noreferrer" class="btn btn-white btn-sm" id="cinema-yt-link">
           <span data-i18n="films.watchYoutube">Buka di YouTube</span>
           <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M7 17L17 7M7 7h10v10"/></svg>
         </a>
@@ -485,7 +510,7 @@
   <!-- Toast Notification -->
   <div class="toast" id="toast" role="status" aria-live="polite"></div>
 
-  <script src="data/portfolio-data.js?v=20261216d"></script>
-  <script src="js/app.js?v=20261216d"></script>
+  <script src="data/portfolio-data.js?v=20261223a"></script>
+  <script src="js/app.js?v=20261223a"></script>
 </body>
 </html>

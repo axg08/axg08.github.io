@@ -1,8 +1,7 @@
 /**
  * Interactive Portfolio Application — Muhamad Alfaannurrofiq Rahmawan
- * Supports: Bilingual (ID / EN), Dark / Light Theme, Inline Expandable Collection Groups,
- * Full Native PDF Viewer + Flip-Page Reader, Full-Screen Cinema Focus Modal,
- * Personal Photos Lightbox, and Direct Contact/Social Quick Bar.
+ * Modern Organic Wave UI · Bilingual (ID / EN) · Light (default) / Dark Mode
+ * Inline Category Expansion · Full PDF Viewer + Page-Flip · Cinema Focus Modal
  */
 
 (function () {
@@ -17,10 +16,10 @@
   const state = {
     lang: getInitialLang(),
     theme: getInitialTheme(),
-    openGroups: new Set(), // Tracks which collection groups are expanded inline
+    activeGroupId: null, // Active expanded category ID (or null when all collapsed)
     groupSubfilters: {}, // Per-group active subfilter (e.g., { illustration: "all" })
     modalMode: "work", // "work" | "personal"
-    modalWorksList: [], // Active list of works inside the clicked group for Prev/Next
+    modalWorksList: [],
     modalIndex: -1,
     modalPageIndex: 0,
     pdfViewMode: "pdf", // "pdf" | "flip"
@@ -38,10 +37,10 @@
 
   function getInitialTheme() {
     try {
-      const saved = localStorage.getItem("alfa_portfolio_theme");
-      if (saved === "dark" || saved === "light") return saved;
+      const saved = localStorage.getItem("alfa_portfolio_theme_v2");
+      if (saved === "light" || saved === "dark") return saved;
     } catch (_) {}
-    return document.documentElement.getAttribute("data-theme") || "dark";
+    return "light";
   }
 
   // --------------------------------------------------------------------------
@@ -122,10 +121,10 @@
     document.documentElement.setAttribute("data-theme", theme);
     const metaTheme = document.querySelector('meta[name="theme-color"]');
     if (metaTheme) {
-      metaTheme.setAttribute("content", theme === "dark" ? "#0B1114" : "#F1F6F6");
+      metaTheme.setAttribute("content", theme === "dark" ? "#0E101D" : "#FFFFFF");
     }
     try {
-      localStorage.setItem("alfa_portfolio_theme", theme);
+      localStorage.setItem("alfa_portfolio_theme_v2", theme);
     } catch (_) {}
   }
 
@@ -206,8 +205,8 @@
       <div class="qc-socials">
         ${DATA.socials
           .map(
-            (soc, i) => `
-            <a href="${soc.url}" target="_blank" rel="noopener noreferrer" class="qc-pill ${i % 3 === 2 ? "is-purple" : ""}" title="${escapeHtml(soc.name)} — ${escapeHtml(soc.handle)}">
+            (soc) => `
+            <a href="${soc.url}" target="_blank" rel="noopener noreferrer" class="qc-pill" title="${escapeHtml(soc.name)} — ${escapeHtml(soc.handle)}">
               ${ICONS[soc.icon] || ICONS.arrowUpRight}
               <span>${escapeHtml(soc.name === "Instagram (Art)" ? "@presiden.wibu_" : soc.name === "Instagram" ? "@alpaaw_08" : soc.name)}</span>
             </a>`
@@ -222,14 +221,14 @@
     }
   }
 
-  // --- INLINE EXPANDABLE COLLECTION GROUPS (ALWAYS SYNCED WITH LANGUAGE) ---
+  // --- INLINE EXPANDABLE SPECIALIZATION CARDS & PORTFOLIO GRID ---
   function getFilteredGroupWorks(groupId) {
     const allInGroup = DATA.works.filter((w) => w.group === groupId);
     const activeSf = state.groupSubfilters[groupId] || "all";
     return activeSf === "all" ? allInGroup : allInGroup.filter((w) => w.subcat === activeSf);
   }
 
-  function renderGroupWorksHtml(grp) {
+  function renderGroupPanelHtml(grp) {
     const uiWorks = DATA.ui[state.lang].works;
     const allInGroup = DATA.works.filter((w) => w.group === grp.id);
     const activeSf = state.groupSubfilters[grp.id] || "all";
@@ -304,68 +303,78 @@
       })
       .join("");
 
-    return `${subfiltersHtml}<div class="works-grid">${cardsHtml}</div>`;
+    return `
+      <div class="panel-head-bar">
+        <h3 class="panel-head-title">${escapeHtml(t(grp.title))}</h3>
+        <button type="button" class="btn btn-outline btn-sm" data-close-group="${grp.id}">
+          ${escapeHtml(uiWorks.closeGroupBtn)}
+        </button>
+      </div>
+      ${subfiltersHtml}
+      <div class="works-grid">${cardsHtml}</div>`;
   }
 
   function renderWorksSection() {
-    const stack = document.getElementById("groups-stack");
-    if (!stack) return;
+    const showcase = document.getElementById("groups-showcase");
+    if (!showcase) return;
     const uiWorks = DATA.ui[state.lang].works;
 
-    stack.innerHTML = DATA.groups
+    showcase.innerHTML = DATA.groups
       .map((grp) => {
-        const isOpen = state.openGroups.has(grp.id);
+        const isOpen = state.activeGroupId === grp.id;
         const count = DATA.works.filter((w) => w.group === grp.id).length;
         const countLabel =
           state.lang === "en" && count === 1 ? "work" : uiWorks.itemsCountLabel;
-        const toggleText = isOpen ? uiWorks.closeGroupBtn : uiWorks.openGroupBtn;
+        const linkText = isOpen ? uiWorks.closeGroupBtn : uiWorks.openGroupBtn;
 
         return `
-          <section class="group-accordion accent-${grp.accent} ${isOpen ? "is-open" : ""}" data-group-section="${grp.id}">
+          <div class="group-item" data-group-wrap="${grp.id}">
             <button
               type="button"
-              class="group-trigger"
+              class="group-card-btn ${isOpen ? "is-open" : ""}"
               data-toggle-group="${grp.id}"
               aria-expanded="${isOpen}"
               aria-controls="panel-${grp.id}"
             >
-              <div class="group-preview-deck">
-                ${grp.previews
-                  .map((src) => `<img src="${src}" alt="${escapeHtml(t(grp.title))}" loading="lazy" />`)
-                  .join("")}
-                <span class="group-count-badge">${count} ${escapeHtml(countLabel)}</span>
+              <div class="group-card-top">
+                <span class="group-mini-thumbs">
+                  ${grp.previews
+                    .map((src) => `<img src="${src}" alt="" loading="lazy" />`)
+                    .join("")}
+                </span>
+                <span class="group-count-pill">${count} ${escapeHtml(countLabel)}</span>
               </div>
-              <div class="group-header-info">
-                <h3 class="group-card-title">${escapeHtml(t(grp.title))}</h3>
-                <p class="group-card-desc">${escapeHtml(t(grp.desc))}</p>
-              </div>
-              <span class="group-toggle-pill">
-                <span>${escapeHtml(toggleText)}</span>
+              <h3 class="group-card-title">${escapeHtml(t(grp.title))}</h3>
+              <p class="group-card-desc">${escapeHtml(t(grp.desc))}</p>
+              <span class="group-card-link">
+                <span>${escapeHtml(linkText)}</span>
                 ${ICONS.chevronDown}
               </span>
             </button>
-            <div class="group-panel" id="panel-${grp.id}" ${isOpen ? "" : "hidden"}>
-              ${isOpen ? renderGroupWorksHtml(grp) : ""}
+
+            <div class="group-inline-panel" id="panel-${grp.id}" ${isOpen ? "" : "hidden"}>
+              ${isOpen ? renderGroupPanelHtml(grp) : ""}
             </div>
-          </section>`;
+          </div>`;
       })
       .join("");
 
-    // Bind group open/close toggles (expands inline right inside that group!)
-    stack.querySelectorAll("[data-toggle-group]").forEach((btn) => {
+    showcase.querySelectorAll("[data-toggle-group]").forEach((btn) => {
       btn.addEventListener("click", () => {
         const grpId = btn.getAttribute("data-toggle-group");
-        if (state.openGroups.has(grpId)) {
-          state.openGroups.delete(grpId);
-        } else {
-          state.openGroups.add(grpId);
-        }
+        state.activeGroupId = state.activeGroupId === grpId ? null : grpId;
         renderWorksSection();
       });
     });
 
-    // Bind subfilter pills inside open groups
-    stack.querySelectorAll("[data-sf-group]").forEach((btn) => {
+    showcase.querySelectorAll("[data-close-group]").forEach((btn) => {
+      btn.addEventListener("click", () => {
+        state.activeGroupId = null;
+        renderWorksSection();
+      });
+    });
+
+    showcase.querySelectorAll("[data-sf-group]").forEach((btn) => {
       btn.addEventListener("click", () => {
         const grpId = btn.getAttribute("data-sf-group");
         const val = btn.getAttribute("data-sf-val");
@@ -374,8 +383,7 @@
       });
     });
 
-    // Bind work card clicks inside open groups
-    stack.querySelectorAll("[data-open-work-group]").forEach((card) => {
+    showcase.querySelectorAll("[data-open-work-group]").forEach((card) => {
       card.addEventListener("click", () => {
         const grpId = card.getAttribute("data-open-work-group");
         const idx = Number(card.getAttribute("data-open-work-idx"));
@@ -439,7 +447,7 @@
     });
   }
 
-  // --- PERSONAL PHOTOS GALLERY (FOTO PRIBADI) ---
+  // --- PERSONAL PHOTOS GALLERY ---
   function renderPersonalPhotos() {
     const grid = document.getElementById("personal-photos-grid");
     if (!grid) return;
@@ -802,7 +810,6 @@
     if (e.target === filmModal) closeCinemaModal();
   });
 
-  // Keyboard shortcuts for modals
   document.addEventListener("keydown", (e) => {
     if (!filmModal.hidden) {
       if (e.key === "Escape") closeCinemaModal();
@@ -825,7 +832,6 @@
     }
   });
 
-  // Touch swipe inside modal image stage
   let touchStartX = 0;
   modalImageStage.addEventListener(
     "touchstart",
@@ -854,8 +860,16 @@
   );
 
   // --------------------------------------------------------------------------
-  // CONTROLS: LANGUAGE, THEME, MOBILE MENU, COPY EMAIL
+  // CONTROLS: HEADER SCROLL STATE, LANGUAGE, THEME, MOBILE MENU, COPY EMAIL
   // --------------------------------------------------------------------------
+  const siteHeader = document.getElementById("site-header");
+  function updateHeaderScroll() {
+    if (!siteHeader) return;
+    siteHeader.classList.toggle("is-scrolled", window.scrollY > 30);
+  }
+  window.addEventListener("scroll", updateHeaderScroll, { passive: true });
+  updateHeaderScroll();
+
   document.getElementById("lang-toggle").addEventListener("click", () => {
     applyLang(state.lang === "id" ? "en" : "id");
   });

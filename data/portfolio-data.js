@@ -35,36 +35,35 @@ window.PORTFOLIO_DATA = {
   },
 
   // --------------------------------------------------------------------------
-  // 2. COPYWRITING BILINGUAL (ID / EN) — TANPA NOMOR 01–05
+  // 2. COPYWRITING BILINGUAL (ID / EN)
   // --------------------------------------------------------------------------
   ui: {
     id: {
       nav: {
-        works: "Karya",
+        home: "Beranda",
+        about: "Tentang",
+        works: "Portofolio",
         films: "Film",
-        about: "Tentang & Foto",
         contact: "Kontak",
       },
       hero: {
-        eyebrow: "S1 Desain Komunikasi Visual · FSRD UNS '25",
+        greeting: "Halo,",
+        namePrefix: "Saya",
+        eyebrow: "DKV FSRD UNS '25",
         roleLine: "Ilustrator, Desainer Grafis, Penulis & Video Editor",
         summary:
           "Aku mahasiswa DKV UNS yang suka banget ngolah cerita jadi visual yang ekspresif. Mulai dari tata letak editorial, poster, ilustrasi 2D, pixel art, komik, sampai film pendek, semuanya jadi mediumku buat bikin ide terasa hidup.",
-        quoteLabel: "Persona & Filosofi",
-        quote: "“Orang random yang numpang lewat.”",
-        quoteSub:
-          "Kreativitas DKV lahir dari keberanian berekspresi secara autentik lewat cerita dan visual.",
-        ctaWorks: "Jelajahi Koleksi Karya",
-        ctaContact: "Hubungi Saya",
+        ctaTalk: "Mari Ngobrol",
+        ctaWorks: "Lihat Portofolio",
+        followMe: "ikuti saya",
         quickConnectLabel: "Kontak & Kanal Utama",
       },
       works: {
-        sectionTag: "Koleksi Portofolio",
-        heading: "Eksplorasi Visual & Editorial",
+        heading: "Portofolio",
         subheading:
-          "Pilih kategori di bawah ini untuk membuka seluruh arsip karya—termasuk publikasi PDF penuh, poster, ilustrasi 2D, pixel art, hingga komik orisinal.",
-        openGroupBtn: "Buka Koleksi",
-        closeGroupBtn: "Tutup Koleksi",
+          "Pilih salah satu kategori karya di bawah ini untuk langsung membuka seluruh isi koleksinya—mulai dari publikasi PDF utuh, poster, ilustrasi 2D, pixel art, hingga komik.",
+        openGroupBtn: "Lihat Karya",
+        closeGroupBtn: "Tutup Kategori",
         itemsCountLabel: "karya",
         viewWork: "Lihat Detail",
         openPdf: "Buka PDF Lengkap",
@@ -74,32 +73,33 @@ window.PORTFOLIO_DATA = {
         allSubfilter: "Semua",
       },
       films: {
-        sectionTag: "Audio-Visual & Film Pendek",
-        heading: "Cerita dalam Gerak",
+        heading: "Film Pendek",
         subheading:
-          "Klik salah satu film untuk membuka tampilan layar bioskop yang fokus pada satu video penuh.",
+          "Klik salah satu film untuk membuka pemutar layar bioskop yang fokus penuh pada satu karya video.",
         playBtn: "Tonton Fokus",
         watchYoutube: "Buka di YouTube",
-        focusHint: "Klik untuk layar fokus penuh",
+        focusHint: "Layar Fokus",
         prevFilm: "Film Sebelumnya",
         nextFilm: "Film Berikutnya",
       },
       about: {
-        sectionTag: "Tentang & Foto Pribadi",
-        heading: "Sekilas Tentang Saya",
+        heading: "Tentang Saya",
         bioParagraph1:
-          "Lahir di Bogor pada 6 Juli 2007 dan saat ini berkuliah S1 Desain Komunikasi Visual di Fakultas Seni Rupa dan Desain (FSRD) Universitas Sebelas Maret, Surakarta.",
+          "Lahir di Bogor pada 6 Juli 2007 dan saat ini menempuh studi S1 Desain Komunikasi Visual di Fakultas Seni Rupa dan Desain (FSRD) Universitas Sebelas Maret, Surakarta.",
         bioParagraph2:
-          "Selain aktif menggarap proyek desain editorial, poster, ilustrasi 2D, pixel art, komik, dan film pendek, saya juga pernah memimpin redaksi majalah sekolah Vox Veritas di SMA Indocement dan kini mengemban amanah sebagai Ketua Umum ICHIRORENJI UNS 2026.",
+          "Selain aktif menggarap desain editorial, poster, ilustrasi 2D, pixel art, komik, dan film pendek, saya pernah memimpin redaksi majalah sekolah Vox Veritas di SMA Indocement dan kini mengemban amanah sebagai Ketua Umum ICHIRORENJI UNS 2026.",
+        quote: "“Orang random yang numpang lewat.”",
+        ctaHire: "Hubungi Saya",
+        ctaPortfolio: "Lihat Portofolio",
         personalGalleryTitle: "Foto Pribadi",
         personalGallerySub:
-          "Kumpulan dokumentasi dan foto pribadi (bukan karya fotografi portofolio).",
+          "Dokumentasi dan momen pribadi (bukan kategori fotografi portofolio).",
       },
       contact: {
-        sectionTag: "Kontak & Tautan",
-        heading: "Mari Berkolaborasi",
+        bannerPrompt: "Punya ide proyek, komisi SFW, atau kolaborasi kreatif? Hubungi saya di sini...",
+        heading: "Kontak & Sosial Media",
         subheading:
-          "Terbuka untuk diskusi proyek desain grafis, ilustrasi 2D SFW, editorial, penyuntingan video, kolaborasi kreatif, maupun peluang magang.",
+          "Terhubung langsung lewat email atau kanal sosial media publik di bawah ini.",
         primaryEmailLabel: "Email Utama",
         academicEmailLabel: "Email Akademik UNS",
         academicMeta: "S1 Desain Komunikasi Visual · FSRD UNS",
@@ -107,8 +107,8 @@ window.PORTFOLIO_DATA = {
         originLabel: "Asal Daerah",
         copyBtn: "Salin Email",
         copiedBtn: "Tersalin!",
-        sendEmailBtn: "Kirim Email",
-        socialsTitle: "Semua Sosial Media & Kanal Publik",
+        sendEmailBtn: "Kirim Pesan",
+        socialsTitle: "Semua Kanal Publik",
         footerNote:
           "Portofolio formal-kreatif (SFW) · Muhamad Alfaannurrofiq Rahmawan.",
       },
@@ -130,31 +130,30 @@ window.PORTFOLIO_DATA = {
 
     en: {
       nav: {
-        works: "Works",
+        home: "Home",
+        about: "About",
+        works: "Portfolio",
         films: "Films",
-        about: "About & Photos",
         contact: "Contact",
       },
       hero: {
-        eyebrow: "B.Des. Visual Communication Design · FSRD UNS '25",
+        greeting: "Hello,",
+        namePrefix: "I Am",
+        eyebrow: "VCD FSRD UNS '25",
         roleLine: "Illustrator, Graphic Designer, Writer & Video Editor",
         summary:
           "I'm a Visual Communication Design student at UNS who loves turning stories into expressive visuals. From editorial layouts, posters, 2D illustration, pixel art, and comics to short films—every medium is my playground to bring ideas to life.",
-        quoteLabel: "Creative Ethos",
-        quote: "“Just a random passerby leaving a mark.”",
-        quoteSub:
-          "Authentic visual communication grows from daring to express ideas vividly across mediums.",
-        ctaWorks: "Explore Collections",
-        ctaContact: "Get in Touch",
+        ctaTalk: "Let's talk",
+        ctaWorks: "View Portfolio",
+        followMe: "follow me",
         quickConnectLabel: "Direct Contact & Channels",
       },
       works: {
-        sectionTag: "Portfolio Collections",
-        heading: "Visual & Editorial Archive",
+        heading: "Portfolio",
         subheading:
-          "Select any collection folder below to browse the complete archive—including full PDF publications, film posters, 2D illustrations, pixel art, and original comics.",
-        openGroupBtn: "Open Collection",
-        closeGroupBtn: "Close Collection",
+          "Click any specialization card below to expand its works right in place—including full PDF publications, posters, 2D illustrations, pixel art, and original comics.",
+        openGroupBtn: "More Details",
+        closeGroupBtn: "Close Category",
         itemsCountLabel: "works",
         viewWork: "Inspect Work",
         openPdf: "Open Full PDF",
@@ -164,32 +163,33 @@ window.PORTFOLIO_DATA = {
         allSubfilter: "All",
       },
       films: {
-        sectionTag: "Audio-Visual & Short Films",
-        heading: "Stories in Motion",
+        heading: "Short Films",
         subheading:
-          "Click any film to open a distraction-free widescreen cinema focus player dedicated to that film.",
+          "Click any film card to launch a dedicated widescreen cinema player focused entirely on that film.",
         playBtn: "Watch in Focus",
         watchYoutube: "Watch on YouTube",
-        focusHint: "Click for full cinema view",
+        focusHint: "Focus View",
         prevFilm: "Previous Film",
         nextFilm: "Next Film",
       },
       about: {
-        sectionTag: "About & Personal Photos",
-        heading: "A Little About Me",
+        heading: "About me",
         bioParagraph1:
-          "Born in Bogor on July 6, 2007, and currently studying Visual Communication Design at the Faculty of Art and Design (FSRD), Universitas Sebelas Maret in Surakarta.",
+          "Born in Bogor on July 6, 2007, and currently pursuing a Visual Communication Design degree at the Faculty of Art and Design (FSRD), Universitas Sebelas Maret in Surakarta.",
         bioParagraph2:
-          "Beyond creating editorial layouts, posters, 2D illustrations, pixel art, comics, and short films, I previously served as Head Editor of Vox Veritas school magazine at SMA Indocement and currently serve as Chairperson of ICHIRORENJI UNS 2026.",
+          "Beyond crafting editorial layouts, posters, 2D illustrations, pixel art, comics, and short films, I previously served as Head Editor of Vox Veritas school magazine at SMA Indocement and currently serve as Chairperson of ICHIRORENJI UNS 2026.",
+        quote: "“Just a random passerby leaving a mark.”",
+        ctaHire: "Hire Me",
+        ctaPortfolio: "View Portfolio",
         personalGalleryTitle: "Personal Photos",
         personalGallerySub:
-          "Personal portraits and campus snapshots (personal gallery, not photography portfolio).",
+          "Personal moments and campus snapshots (personal gallery, not photography portfolio).",
       },
       contact: {
-        sectionTag: "Contact & Channels",
-        heading: "Let's Build Something Visual",
+        bannerPrompt: "Have any idea or creative project in mind? Drop me a line here...",
+        heading: "Contact & Social Channels",
         subheading:
-          "Open for graphic design projects, SFW 2D illustrations, editorial layouts, video editing, creative collaborations, and internships.",
+          "Reach out directly via email or connect across my public channels below.",
         primaryEmailLabel: "Primary Email",
         academicEmailLabel: "University Email",
         academicMeta: "B.Des. Visual Communication Design · FSRD UNS",
@@ -197,8 +197,8 @@ window.PORTFOLIO_DATA = {
         originLabel: "Hometown",
         copyBtn: "Copy Email",
         copiedBtn: "Copied!",
-        sendEmailBtn: "Send Email",
-        socialsTitle: "All Social Media & Public Channels",
+        sendEmailBtn: "Say Hello",
+        socialsTitle: "All Public Channels",
         footerNote:
           "Formal-yet-creative SFW portfolio · Muhamad Alfaannurrofiq Rahmawan.",
       },
@@ -220,49 +220,49 @@ window.PORTFOLIO_DATA = {
   },
 
   // --------------------------------------------------------------------------
-  // 3. COLLECTION GROUPS (KLIK KATEGORI UNTUK MEMBUKA KARYA)
+  // 3. COLLECTION GROUPS (CLEAN ORGANIZED PATHS PER CATEGORY)
   // --------------------------------------------------------------------------
   groups: [
     {
       id: "editorial",
-      accent: "teal",
+      icon: "layout",
       previews: [
-        "assets/img/pdf/majalah/p01.webp",
-        "assets/img/pdf/katalog/p01.webp",
-        "assets/img/works/design-flyer-eren.webp",
+        "assets/img/portfolio/editorial/majalah/p01.webp",
+        "assets/img/portfolio/editorial/katalog/p01.webp",
+        "assets/img/portfolio/editorial/flyer-eren.webp",
       ],
-      title: { id: "Editorial & Desain", en: "Editorial & Print Design" },
+      title: { id: "Editorial & Desain", en: "Editorial & Design" },
       desc: {
-        id: "Majalah Vox Veritas 54 hal. (PDF penuh), Katalog Kostum 16 hal. (PDF penuh), dan Flyer tugas DKV.",
-        en: "54-page Vox Veritas Magazine (full PDF), 16-page Costume Catalog (full PDF), and DKV coursework flyer.",
+        id: "Majalah Vox Veritas 54 hal. (PDF), Katalog Kostum 16 hal. (PDF), & Flyer DKV.",
+        en: "54-page Vox Veritas Magazine (PDF), 16-page Costume Catalog (PDF), & DKV flyer.",
       },
     },
     {
       id: "poster",
-      accent: "purple",
+      icon: "poster",
       previews: [
-        "assets/img/works/poster-malioboro.webp",
-        "assets/img/works/poster-geats.webp",
-        "assets/img/works/poster-parody-mashup.webp",
+        "assets/img/portfolio/poster/poster-malioboro.webp",
+        "assets/img/portfolio/poster/poster-geats.webp",
+        "assets/img/portfolio/poster/poster-parody-mashup.webp",
       ],
-      title: { id: "Poster Film", en: "Film & Editorial Posters" },
+      title: { id: "Poster Film", en: "Film & Print Posters" },
       desc: {
-        id: "Eksplorasi poster editorial Malioboro, key visual sinematik Kamen Rider Geats, dan poster mashup eksperimental.",
-        en: "Malioboro editorial poster, Kamen Rider Geats theatrical key visual, and experimental mashup movie poster.",
+        id: "Poster editorial Malioboro, key visual Kamen Rider Geats, & poster mashup.",
+        en: "Malioboro editorial poster, Kamen Rider Geats key visual, & crossover poster.",
       },
     },
     {
       id: "illustration",
-      accent: "teal",
+      icon: "brush",
       previews: [
-        "assets/img/works/art-migu-magic.webp",
-        "assets/img/works/art-pixel-farmer.webp",
-        "assets/img/works/art-sakura-tree.webp",
+        "assets/img/portfolio/ilustrasi/full-art/art-migu-magic.webp",
+        "assets/img/portfolio/ilustrasi/full-art/art-pixel-farmer.webp",
+        "assets/img/portfolio/ilustrasi/full-art/art-sakura-tree.webp",
       ],
-      title: { id: "Ilustrasi 2D & Pixel Art", en: "2D Illustration & Pixel Art" },
+      title: { id: "Ilustrasi 2D & Pixel", en: "2D Art & Pixel Art" },
       desc: {
-        id: "Koleksi lengkap Full Art, Full Body, Half Body, Chibi, Sketch, Pixel Art, hingga ilustrasi maskot Ichika.",
-        en: "Complete archive of Full Art, Full Body, Half Body, Chibi, Sketches, Pixel Art, and Ichika mascot illustrations.",
+        id: "Full Art, Full Body, Half Body, Chibi, Sketch, Pixel Art, & Maskot Ichika.",
+        en: "Full Art, Full Body, Half Body, Chibi, Sketches, Pixel Art, & Ichika Mascot.",
       },
       subfilters: [
         { id: "all", label: { id: "Semua", en: "All" } },
@@ -276,42 +276,42 @@ window.PORTFOLIO_DATA = {
     },
     {
       id: "comic",
-      accent: "purple",
+      icon: "book",
       previews: [
-        "assets/img/pdf/brokoli/p01.webp",
-        "assets/img/pdf/brokoli/p02.webp",
-        "assets/img/pdf/brokoli/p03.webp",
+        "assets/img/portfolio/komik/brokoli/p01.webp",
+        "assets/img/portfolio/komik/brokoli/p02.webp",
+        "assets/img/portfolio/komik/brokoli/p03.webp",
       ],
       title: { id: "Komik Orisinal", en: "Original Comic" },
       desc: {
-        id: "Komik penuh warna 'Brokoli' (20 halaman lengkap — bisa dibaca via PDF asli maupun mode flip halaman).",
-        en: "Complete 20-page full-color comic 'Brokoli' — readable via original PDF or interactive page-flip reader.",
+        id: "Komik penuh warna 'Brokoli' (20 halaman lengkap via PDF & mode flip).",
+        en: "Complete 20-page full-color comic 'Brokoli' (original PDF & page-flip).",
       },
     },
   ],
 
   // --------------------------------------------------------------------------
-  // 4. ALL PORTFOLIO WORKS (35 SFW ITEMS ACROSS ALL 4 GROUPS)
+  // 4. ALL PORTFOLIO WORKS (35 SFW ITEMS — CATEGORIZED FOLDER PATHS)
   // --------------------------------------------------------------------------
   works: [
-    // --- GROUP: EDITORIAL & DESAIN (3) ---
+    // --- EDITORIAL & DESAIN (assets/img/portfolio/editorial/ & assets/pdf/editorial/) ---
     {
       id: "majalah-vox-veritas",
       group: "editorial",
       year: "2024",
-      cover: "assets/img/pdf/majalah/p01.webp",
-      pdfUrl: "assets/pdf/majalah-smando-2024.pdf",
+      cover: "assets/img/portfolio/editorial/majalah/p01.webp",
+      pdfUrl: "assets/pdf/editorial/majalah-smando-2024.pdf",
       totalPagesNote: "54",
       pages: [
-        { src: "assets/img/pdf/majalah/p01.webp", caption: { id: "Sampul Depan — The Creation (Vox Veritas)", en: "Front Cover — The Creation (Vox Veritas)" } },
-        { src: "assets/img/pdf/majalah/p02.webp", caption: { id: "Susunan Redaksi Siswa & Salam Redaksi", en: "Editorial Masthead & Welcome Note" } },
-        { src: "assets/img/pdf/majalah/p04.webp", caption: { id: "Daftar Isi — Tata Letak Editorial", en: "Table of Contents — Editorial Layout" } },
-        { src: "assets/img/pdf/majalah/p14.webp", caption: { id: "Dokumentasi Kegiatan Sekolah", en: "School Activities Photo Spread" } },
-        { src: "assets/img/pdf/majalah/p28.webp", caption: { id: "Kolase Peringatan Hari Besar Islam", en: "Editorial Event Collage" } },
-        { src: "assets/img/pdf/majalah/p41.webp", caption: { id: "Rubrik Cerpen — Penyihir Cilik", en: "Fiction Feature — Penyihir Cilik" } },
-        { src: "assets/img/pdf/majalah/p52.webp", caption: { id: "Fitur Visual — School Days In Style", en: "Visual Feature — School Days In Style" } },
-        { src: "assets/img/pdf/majalah/p53.webp", caption: { id: "Profil Tim Redaksi Vox Veritas", en: "Vox Veritas Editorial Team Profile" } },
-        { src: "assets/img/pdf/majalah/p54.webp", caption: { id: "Filosofi Logo & Sampul Belakang", en: "Logo Philosophy & Back Cover" } },
+        { src: "assets/img/portfolio/editorial/majalah/p01.webp", caption: { id: "Sampul Depan — The Creation (Vox Veritas)", en: "Front Cover — The Creation (Vox Veritas)" } },
+        { src: "assets/img/portfolio/editorial/majalah/p02.webp", caption: { id: "Susunan Redaksi Siswa & Salam Redaksi", en: "Editorial Masthead & Welcome Note" } },
+        { src: "assets/img/portfolio/editorial/majalah/p04.webp", caption: { id: "Daftar Isi — Tata Letak Editorial", en: "Table of Contents — Editorial Layout" } },
+        { src: "assets/img/portfolio/editorial/majalah/p14.webp", caption: { id: "Dokumentasi Kegiatan Sekolah", en: "School Activities Photo Spread" } },
+        { src: "assets/img/portfolio/editorial/majalah/p28.webp", caption: { id: "Kolase Peringatan Hari Besar Islam", en: "Editorial Event Collage" } },
+        { src: "assets/img/portfolio/editorial/majalah/p41.webp", caption: { id: "Rubrik Cerpen — Penyihir Cilik", en: "Fiction Feature — Penyihir Cilik" } },
+        { src: "assets/img/portfolio/editorial/majalah/p52.webp", caption: { id: "Fitur Visual — School Days In Style", en: "Visual Feature — School Days In Style" } },
+        { src: "assets/img/portfolio/editorial/majalah/p53.webp", caption: { id: "Profil Tim Redaksi Vox Veritas", en: "Vox Veritas Editorial Team Profile" } },
+        { src: "assets/img/portfolio/editorial/majalah/p54.webp", caption: { id: "Filosofi Logo & Sampul Belakang", en: "Logo Philosophy & Back Cover" } },
       ],
       title: { id: "Majalah SMANDO 2024 — Vox Veritas", en: "SMANDO Magazine 2024 — Vox Veritas" },
       role: { id: "Kepala Editor, Editor & Desainer Tata Letak", en: "Head Editor, Editor & Layout Designer" },
@@ -325,18 +325,18 @@ window.PORTFOLIO_DATA = {
       id: "katalog-kostum",
       group: "editorial",
       year: "2026",
-      cover: "assets/img/pdf/katalog/p01.webp",
-      pdfUrl: "assets/pdf/katalog-kostum.pdf",
+      cover: "assets/img/portfolio/editorial/katalog/p01.webp",
+      pdfUrl: "assets/pdf/editorial/katalog-kostum.pdf",
       totalPagesNote: "16",
       pages: [
-        { src: "assets/img/pdf/katalog/p01.webp", caption: { id: "Sampul Katalog — Summer Sale", en: "Catalog Cover — Summer Sale" } },
-        { src: "assets/img/pdf/katalog/p02.webp", caption: { id: "Pengantar & Klasifikasi Tier Kostum", en: "Brand Overview & Tier System" } },
-        { src: "assets/img/pdf/katalog/p03.webp", caption: { id: "Halaman Produk — Columbina (SR)", en: "Product Page — Columbina (SR)" } },
-        { src: "assets/img/pdf/katalog/p05.webp", caption: { id: "Halaman Produk — Yor Forger (SR)", en: "Product Page — Yor Forger (SR)" } },
-        { src: "assets/img/pdf/katalog/p09.webp", caption: { id: "Halaman Produk — Lucyna Kushinada", en: "Product Page — Lucyna Kushinada" } },
-        { src: "assets/img/pdf/katalog/p11.webp", caption: { id: "Halaman Produk — Wise & Belle (SSR)", en: "Product Page — Wise & Belle (SSR)" } },
-        { src: "assets/img/pdf/katalog/p13.webp", caption: { id: "Tata Letak Grid Multi-Produk", en: "Multi-Product Grid Layout" } },
-        { src: "assets/img/pdf/katalog/p16.webp", caption: { id: "Sampul Belakang — New Arrival", en: "Back Cover — New Arrival" } },
+        { src: "assets/img/portfolio/editorial/katalog/p01.webp", caption: { id: "Sampul Katalog — Summer Sale", en: "Catalog Cover — Summer Sale" } },
+        { src: "assets/img/portfolio/editorial/katalog/p02.webp", caption: { id: "Pengantar & Klasifikasi Tier Kostum", en: "Brand Overview & Tier System" } },
+        { src: "assets/img/portfolio/editorial/katalog/p03.webp", caption: { id: "Halaman Produk — Columbina (SR)", en: "Product Page — Columbina (SR)" } },
+        { src: "assets/img/portfolio/editorial/katalog/p05.webp", caption: { id: "Halaman Produk — Yor Forger (SR)", en: "Product Page — Yor Forger (SR)" } },
+        { src: "assets/img/portfolio/editorial/katalog/p09.webp", caption: { id: "Halaman Produk — Lucyna Kushinada", en: "Product Page — Lucyna Kushinada" } },
+        { src: "assets/img/portfolio/editorial/katalog/p11.webp", caption: { id: "Halaman Produk — Wise & Belle (SSR)", en: "Product Page — Wise & Belle (SSR)" } },
+        { src: "assets/img/portfolio/editorial/katalog/p13.webp", caption: { id: "Tata Letak Grid Multi-Produk", en: "Multi-Product Grid Layout" } },
+        { src: "assets/img/portfolio/editorial/katalog/p16.webp", caption: { id: "Sampul Belakang — New Arrival", en: "Back Cover — New Arrival" } },
       ],
       title: { id: "Katalog Kostum — DokiDoki Summer Sale", en: "Costume Catalog — DokiDoki Summer Sale" },
       role: { id: "Desainer Tunggal (Full Solo Production)", en: "Solo Graphic Designer (Full Production)" },
@@ -350,7 +350,7 @@ window.PORTFOLIO_DATA = {
       id: "design-flyer-eren",
       group: "editorial",
       year: "2025",
-      cover: "assets/img/works/design-flyer-eren.webp",
+      cover: "assets/img/portfolio/editorial/flyer-eren.webp",
       title: { id: "Flyer Promosi Kostum — Tugas DKV", en: "Costume Promo Flyer — DKV Coursework" },
       role: { id: "Desainer Grafis (Tugas Kuliah DKV UNS)", en: "Graphic Designer (UNS DKV Coursework)" },
       medium: { id: "Flyer Promosi · Latihan Hirarki Informasi", en: "Promotional Flyer · Visual Hierarchy" },
@@ -360,12 +360,12 @@ window.PORTFOLIO_DATA = {
       },
     },
 
-    // --- GROUP: POSTER FILM (3) ---
+    // --- POSTER FILM (assets/img/portfolio/poster/) ---
     {
       id: "poster-malioboro",
       group: "poster",
       year: "2025",
-      cover: "assets/img/works/poster-malioboro.webp",
+      cover: "assets/img/portfolio/poster/poster-malioboro.webp",
       title: { id: "Poster Editorial — Malioboro Yogyakarta", en: "Editorial Poster — Malioboro Yogyakarta" },
       role: { id: "Desainer Grafis & Fotomanipulasi", en: "Graphic Designer & Photo Compositor" },
       medium: { id: "Poster Editorial · Fotografi & Tipografi", en: "Editorial Poster · Photography & Typography" },
@@ -378,7 +378,7 @@ window.PORTFOLIO_DATA = {
       id: "poster-geats",
       group: "poster",
       year: "2026",
-      cover: "assets/img/works/poster-geats.webp",
+      cover: "assets/img/portfolio/poster/poster-geats.webp",
       title: { id: "Poster Film — Kamen Rider Geats", en: "Key Visual Poster — Kamen Rider Geats" },
       role: { id: "Digital Imaging & Compositing", en: "Digital Imaging & Key Visual Compositing" },
       medium: { id: "Poster Sinematik · Photo Compositing", en: "Theatrical Key Visual · Photo Compositing" },
@@ -391,7 +391,7 @@ window.PORTFOLIO_DATA = {
       id: "poster-parody-mashup",
       group: "poster",
       year: "2026",
-      cover: "assets/img/works/poster-parody-mashup.webp",
+      cover: "assets/img/portfolio/poster/poster-parody-mashup.webp",
       title: { id: "Poster Parodi Mashup — Eksperimental", en: "Experimental Crossover Parody Poster" },
       role: { id: "Digital Compositor & Typographer", en: "Digital Compositor & Typographer" },
       medium: { id: "Poster Eksperimental · Multi-Layer Compositing", en: "Experimental Poster · Multi-Layer Compositing" },
@@ -401,19 +401,19 @@ window.PORTFOLIO_DATA = {
       },
     },
 
-    // --- GROUP: KOMIK (1 — FULL PDF + 20-PAGE FLIP) ---
+    // --- KOMIK (assets/img/portfolio/komik/brokoli/ & assets/pdf/komik/) ---
     {
       id: "komik-brokoli",
       group: "comic",
       year: "2025",
-      cover: "assets/img/pdf/brokoli/p01.webp",
-      pdfUrl: "assets/pdf/komik-brokoli.pdf",
+      cover: "assets/img/portfolio/komik/brokoli/p01.webp",
+      pdfUrl: "assets/pdf/komik/komik-brokoli.pdf",
       isComic: true,
       totalPagesNote: "20",
       pages: Array.from({ length: 20 }, (_, i) => {
         const num = String(i + 1).padStart(2, "0");
         return {
-          src: `assets/img/pdf/brokoli/p${num}.webp`,
+          src: `assets/img/portfolio/komik/brokoli/p${num}.webp`,
           caption: {
             id: i === 0 ? "Sampul Komik — Brokoli" : `Halaman ${i + 1} dari 20`,
             en: i === 0 ? "Comic Cover — Brokoli" : `Page ${i + 1} of 20`,
@@ -433,14 +433,13 @@ window.PORTFOLIO_DATA = {
       },
     },
 
-    // --- GROUP: ILUSTRASI 2D & PIXEL ART (28 WORKS ACROSS 6 SUBCATEGORIES) ---
-    // Full Art & Pixel Art (7)
+    // --- ILUSTRASI: FULL ART & PIXEL (assets/img/portfolio/ilustrasi/full-art/) ---
     {
       id: "art-migu-magic",
       group: "illustration",
       subcat: "full-art",
       year: "2026",
-      cover: "assets/img/works/art-migu-magic.webp",
+      cover: "assets/img/portfolio/ilustrasi/full-art/art-migu-magic.webp",
       title: { id: "Astral Spell — Full Art", en: "Astral Spell — Full Art" },
       role: { id: "Ilustrator 2D", en: "2D Illustrator" },
       medium: { id: "Full Art · Pencahayaan & Efek Partikel", en: "Full Art · Lighting & Magic Effects" },
@@ -454,7 +453,7 @@ window.PORTFOLIO_DATA = {
       group: "illustration",
       subcat: "full-art",
       year: "2026",
-      cover: "assets/img/works/art-sakura-tree.webp",
+      cover: "assets/img/portfolio/ilustrasi/full-art/art-sakura-tree.webp",
       title: { id: "Di Bawah Pohon Sakura — Lanskap", en: "Beneath the Blossom Tree — Environment Art" },
       role: { id: "Ilustrator Lingkungan", en: "Environment Illustrator" },
       medium: { id: "Full Art · Painterly Landscape", en: "Full Art · Painterly Landscape" },
@@ -468,7 +467,7 @@ window.PORTFOLIO_DATA = {
       group: "illustration",
       subcat: "full-art",
       year: "2025",
-      cover: "assets/img/works/art-pixel-farmer.webp",
+      cover: "assets/img/portfolio/ilustrasi/full-art/art-pixel-farmer.webp",
       isPixel: true,
       title: { id: "Petani Nusantara — Pixel Art", en: "Indonesian Farmer — Original Pixel Art" },
       role: { id: "Pixel Artist", en: "Pixel Artist" },
@@ -483,7 +482,7 @@ window.PORTFOLIO_DATA = {
       group: "illustration",
       subcat: "full-art",
       year: "2026",
-      cover: "assets/img/works/art-action-duel.webp",
+      cover: "assets/img/portfolio/ilustrasi/full-art/art-action-duel.webp",
       title: { id: "Clash of Blades — Adegan Aksi", en: "Clash of Blades — Dynamic Action Scene" },
       role: { id: "Ilustrator 2D", en: "2D Illustrator" },
       medium: { id: "Full Art · Perspektif & Motion Blur", en: "Full Art · Perspective & Motion Blur" },
@@ -497,7 +496,7 @@ window.PORTFOLIO_DATA = {
       group: "illustration",
       subcat: "full-art",
       year: "2026",
-      cover: "assets/img/works/art-space-universe.webp",
+      cover: "assets/img/portfolio/ilustrasi/full-art/art-space-universe.webp",
       title: { id: "Space Universe — Ilustrasi Kartun", en: "Space Universe — Editorial Cartoon" },
       role: { id: "Ilustrator Kartun", en: "Cartoon & Editorial Illustrator" },
       medium: { id: "Full Art · Ilustrasi Buku & Literasi", en: "Full Art · Book & Editorial Cartoon" },
@@ -511,7 +510,7 @@ window.PORTFOLIO_DATA = {
       group: "illustration",
       subcat: "full-art",
       year: "2026",
-      cover: "assets/img/works/art-streamer-room.webp",
+      cover: "assets/img/portfolio/ilustrasi/full-art/art-streamer-room.webp",
       title: { id: "Creator Desk Scene — 16:9", en: "Creator Desk Scene — 16:9 Illustration" },
       role: { id: "Ilustrator 2D", en: "2D Illustrator" },
       medium: { id: "Full Art · Widescreen Scene 16:9", en: "Full Art · Widescreen 16:9 Scene" },
@@ -525,7 +524,7 @@ window.PORTFOLIO_DATA = {
       group: "illustration",
       subcat: "full-art",
       year: "2026",
-      cover: "assets/img/works/art-ichika-desert.webp",
+      cover: "assets/img/portfolio/ilustrasi/full-art/art-ichika-desert.webp",
       title: { id: "Desert Showdown — Ichika Full Art", en: "Desert Showdown — Ichika Full Art" },
       role: { id: "Ilustrator 2D", en: "2D Illustrator" },
       medium: { id: "Full Art · Adegan Komedi Karakter", en: "Full Art · Comedic Character Scene" },
@@ -535,13 +534,13 @@ window.PORTFOLIO_DATA = {
       },
     },
 
-    // Full Body (5)
+    // --- ILUSTRASI: FULL BODY (assets/img/portfolio/ilustrasi/full-body/) ---
     {
       id: "art-fullbody-oc1",
       group: "illustration",
       subcat: "full-body",
       year: "2026",
-      cover: "assets/img/works/art-fullbody-oc1.webp",
+      cover: "assets/img/portfolio/ilustrasi/full-body/art-fullbody-oc1.webp",
       title: { id: "Original Character — Full Body I", en: "Original Character — Full Body I" },
       role: { id: "Desainer & Ilustrator Karakter", en: "Character Designer & Illustrator" },
       medium: { id: "Full Body · Desain Busana Kasual", en: "Full Body · Casual Outfit Design" },
@@ -555,7 +554,7 @@ window.PORTFOLIO_DATA = {
       group: "illustration",
       subcat: "full-body",
       year: "2026",
-      cover: "assets/img/works/art-fullbody-oc2.webp",
+      cover: "assets/img/portfolio/ilustrasi/full-body/art-fullbody-oc2.webp",
       title: { id: "Original Character — Full Body II", en: "Original Character — Full Body II" },
       role: { id: "Desainer & Ilustrator Karakter", en: "Character Designer & Illustrator" },
       medium: { id: "Full Body · Perspektif High-Angle", en: "Full Body · High-Angle Perspective" },
@@ -569,7 +568,7 @@ window.PORTFOLIO_DATA = {
       group: "illustration",
       subcat: "full-body",
       year: "2026",
-      cover: "assets/img/works/art-rain-reflection.webp",
+      cover: "assets/img/portfolio/ilustrasi/full-body/art-rain-reflection.webp",
       title: { id: "After the Rain — Framing Terbalik", en: "After the Rain — Inverted Framing" },
       role: { id: "Ilustrator 2D", en: "2D Illustrator" },
       medium: { id: "Full Body · Atmosfer & Komposisi", en: "Full Body · Atmospheric Composition" },
@@ -583,7 +582,7 @@ window.PORTFOLIO_DATA = {
       group: "illustration",
       subcat: "full-body",
       year: "2026",
-      cover: "assets/img/works/art-fullbody-couple.webp",
+      cover: "assets/img/portfolio/ilustrasi/full-body/art-fullbody-couple.webp",
       title: { id: "Couple Pose — Knee-Up Illustration", en: "Couple Pose — Knee-Up Illustration" },
       role: { id: "Ilustrator Karakter", en: "Character Illustrator" },
       medium: { id: "Knee-Up · Interaksi Dua Karakter", en: "Knee-Up · Two-Character Interaction" },
@@ -597,7 +596,7 @@ window.PORTFOLIO_DATA = {
       group: "illustration",
       subcat: "full-body",
       year: "2026",
-      cover: "assets/img/works/art-fullbody-athlete.webp",
+      cover: "assets/img/portfolio/ilustrasi/full-body/art-fullbody-athlete.webp",
       title: { id: "Sporty Character — Outdoor Study", en: "Sporty Character — Outdoor Study" },
       role: { id: "Ilustrator Karakter", en: "Character Illustrator" },
       medium: { id: "Knee-Up · Pencahayaan Matahari Luar", en: "Knee-Up · Outdoor Sunlight Study" },
@@ -607,13 +606,13 @@ window.PORTFOLIO_DATA = {
       },
     },
 
-    // Half Body (3)
+    // --- ILUSTRASI: HALF BODY (assets/img/portfolio/ilustrasi/half-body/) ---
     {
       id: "art-character-bust",
       group: "illustration",
       subcat: "half-body",
       year: "2025",
-      cover: "assets/img/works/art-character-bust.webp",
+      cover: "assets/img/portfolio/ilustrasi/half-body/art-character-bust.webp",
       title: { id: "Character Bust-Up — Studi Ekspresi", en: "Character Bust-Up — Expression Study" },
       role: { id: "Ilustrator Karakter", en: "Character Illustrator" },
       medium: { id: "Bust-Up · Cel & Soft Shading", en: "Bust-Up · Cel & Soft Shading" },
@@ -627,7 +626,7 @@ window.PORTFOLIO_DATA = {
       group: "illustration",
       subcat: "half-body",
       year: "2026",
-      cover: "assets/img/works/art-halfbody-alex.webp",
+      cover: "assets/img/portfolio/ilustrasi/half-body/art-halfbody-alex.webp",
       title: { id: "Half Body Portrait — Alex", en: "Half Body Portrait — Alex" },
       role: { id: "Ilustrator Karakter", en: "Character Illustrator" },
       medium: { id: "Half Body · Karakter Pria Kasual", en: "Half Body · Casual Male Character" },
@@ -641,7 +640,7 @@ window.PORTFOLIO_DATA = {
       group: "illustration",
       subcat: "half-body",
       year: "2026",
-      cover: "assets/img/works/art-halfbody-nako.webp",
+      cover: "assets/img/portfolio/ilustrasi/half-body/art-halfbody-nako.webp",
       title: { id: "Half Body Portrait — Nako", en: "Half Body Portrait — Nako" },
       role: { id: "Ilustrator Karakter", en: "Character Illustrator" },
       medium: { id: "Half Body · Pewarnaan Pastel Bersih", en: "Half Body · Clean Pastel Rendering" },
@@ -651,13 +650,13 @@ window.PORTFOLIO_DATA = {
       },
     },
 
-    // Chibi (3)
+    // --- ILUSTRASI: CHIBI (assets/img/portfolio/ilustrasi/chibi/) ---
     {
       id: "art-chibi-character",
       group: "illustration",
       subcat: "chibi",
       year: "2025",
-      cover: "assets/img/works/art-chibi-character.webp",
+      cover: "assets/img/portfolio/ilustrasi/chibi/art-chibi-character.webp",
       title: { id: "Chibi Full Body — Desain Karakter", en: "Chibi Full Body — Character Design" },
       role: { id: "Desainer Karakter", en: "Character Designer" },
       medium: { id: "Chibi Art · Maskot & Aset Digital", en: "Chibi Art · Mascot & Digital Asset" },
@@ -671,7 +670,7 @@ window.PORTFOLIO_DATA = {
       group: "illustration",
       subcat: "chibi",
       year: "2026",
-      cover: "assets/img/works/art-chibi-tactical.webp",
+      cover: "assets/img/portfolio/ilustrasi/chibi/art-chibi-tactical.webp",
       title: { id: "Chibi Tactical Character", en: "Chibi Tactical Character" },
       role: { id: "Ilustrator Chibi", en: "Chibi Illustrator" },
       medium: { id: "Chibi Art · Lineart Tegas", en: "Chibi Art · Crisp Linework" },
@@ -685,7 +684,7 @@ window.PORTFOLIO_DATA = {
       group: "illustration",
       subcat: "chibi",
       year: "2026",
-      cover: "assets/img/works/art-chibi-eman.webp",
+      cover: "assets/img/portfolio/ilustrasi/chibi/art-chibi-eman.webp",
       title: { id: "Chibi Persona Avatar — Eman", en: "Chibi Persona Avatar — Eman" },
       role: { id: "Ilustrator & Desainer Avatar", en: "Illustrator & Avatar Designer" },
       medium: { id: "Chibi Avatar · Personal Branding", en: "Chibi Avatar · Personal Branding" },
@@ -695,13 +694,13 @@ window.PORTFOLIO_DATA = {
       },
     },
 
-    // Sketch (2)
+    // --- ILUSTRASI: SKETCH (assets/img/portfolio/ilustrasi/sketch/) ---
     {
       id: "art-gaim-rider",
       group: "illustration",
       subcat: "sketch",
       year: "2026",
-      cover: "assets/img/works/art-gaim-rider.webp",
+      cover: "assets/img/portfolio/ilustrasi/sketch/art-gaim-rider.webp",
       title: { id: "Kamen Rider Gaim — Painterly Study", en: "Kamen Rider Gaim — Painterly Study" },
       role: { id: "Ilustrator 2D", en: "2D Illustrator" },
       medium: { id: "Sketch & Color Study · Brushwork", en: "Sketch & Color Study · Brushwork" },
@@ -715,7 +714,7 @@ window.PORTFOLIO_DATA = {
       group: "illustration",
       subcat: "sketch",
       year: "2026",
-      cover: "assets/img/works/art-sketch-migu.webp",
+      cover: "assets/img/portfolio/ilustrasi/sketch/art-sketch-migu.webp",
       title: { id: "Color Sketch — Character Portrait", en: "Color Sketch — Character Portrait" },
       role: { id: "Ilustrator 2D", en: "2D Illustrator" },
       medium: { id: "Colored Sketch · Studi Wajah & Tangan", en: "Colored Sketch · Face & Hand Study" },
@@ -725,13 +724,13 @@ window.PORTFOLIO_DATA = {
       },
     },
 
-    // Mascot Ichika (ICHIRORENJI) — 8 Clean SFW Mascot Works
+    // --- ILUSTRASI: MASKOT ICHIKA (assets/img/portfolio/ilustrasi/maskot-ichika/) ---
     {
       id: "ichika-trio",
       group: "illustration",
       subcat: "ichika",
       year: "2026",
-      cover: "assets/img/works/ichika-trio.webp",
+      cover: "assets/img/portfolio/ilustrasi/maskot-ichika/ichika-trio.webp",
       title: { id: "Maskot Ichika — Trio Pose", en: "Ichika Mascot — Trio Pose" },
       role: { id: "Ilustrator Maskot ICHIRORENJI", en: "ICHIRORENJI Mascot Illustrator" },
       medium: { id: "Desain Maskot · Ekspresi Karakter", en: "Mascot Illustration · Character Poses" },
@@ -745,7 +744,7 @@ window.PORTFOLIO_DATA = {
       group: "illustration",
       subcat: "ichika",
       year: "2026",
-      cover: "assets/img/works/ichika-action.webp",
+      cover: "assets/img/portfolio/ilustrasi/maskot-ichika/ichika-action.webp",
       title: { id: "Maskot Ichika — Pose Dinamis", en: "Ichika Mascot — Dynamic Pose" },
       role: { id: "Ilustrator Maskot ICHIRORENJI", en: "ICHIRORENJI Mascot Illustrator" },
       medium: { id: "Ilustrasi Maskot · Aksi & Gestur", en: "Mascot Illustration · Action Gesture" },
@@ -759,7 +758,7 @@ window.PORTFOLIO_DATA = {
       group: "illustration",
       subcat: "ichika",
       year: "2026",
-      cover: "assets/img/works/ichika-expression.webp",
+      cover: "assets/img/portfolio/ilustrasi/maskot-ichika/ichika-expression.webp",
       title: { id: "Maskot Ichika — Studi Ekspresi", en: "Ichika Mascot — Expression Study" },
       role: { id: "Ilustrator Maskot ICHIRORENJI", en: "ICHIRORENJI Mascot Illustrator" },
       medium: { id: "Ilustrasi Maskot · Ekspresi Komunitas", en: "Mascot Illustration · Community Asset" },
@@ -773,7 +772,7 @@ window.PORTFOLIO_DATA = {
       group: "illustration",
       subcat: "ichika",
       year: "2026",
-      cover: "assets/img/works/ichika-cinema.webp",
+      cover: "assets/img/portfolio/ilustrasi/maskot-ichika/ichika-cinema.webp",
       title: { id: "Maskot Ichika — Monochrome Cinema", en: "Ichika Mascot — Monochrome Cinema" },
       role: { id: "Ilustrator Maskot ICHIRORENJI", en: "ICHIRORENJI Mascot Illustrator" },
       medium: { id: "Ilustrasi Monokrom · Studi Value", en: "Monochrome Illustration · Value Study" },
@@ -787,7 +786,7 @@ window.PORTFOLIO_DATA = {
       group: "illustration",
       subcat: "ichika",
       year: "2026",
-      cover: "assets/img/works/ichika-pose.webp",
+      cover: "assets/img/portfolio/ilustrasi/maskot-ichika/ichika-pose.webp",
       title: { id: "Maskot Ichika — Character Showcase", en: "Ichika Mascot — Character Showcase" },
       role: { id: "Ilustrator Maskot ICHIRORENJI", en: "ICHIRORENJI Mascot Illustrator" },
       medium: { id: "Ilustrasi Maskot · Aset Digital", en: "Mascot Illustration · Digital Asset" },
@@ -801,7 +800,7 @@ window.PORTFOLIO_DATA = {
       group: "illustration",
       subcat: "ichika",
       year: "2026",
-      cover: "assets/img/works/ichika-chibi-orange.webp",
+      cover: "assets/img/portfolio/ilustrasi/maskot-ichika/ichika-chibi-orange.webp",
       title: { id: "Ichika Chibi — Mini Orange", en: "Ichika Chibi — Mini Orange" },
       role: { id: "Ilustrator Maskot ICHIRORENJI", en: "ICHIRORENJI Mascot Illustrator" },
       medium: { id: "Chibi Mascot · Stiker Bersih", en: "Chibi Mascot · Clean Sticker Art" },
@@ -815,7 +814,7 @@ window.PORTFOLIO_DATA = {
       group: "illustration",
       subcat: "ichika",
       year: "2026",
-      cover: "assets/img/works/ichika-reaction.webp",
+      cover: "assets/img/portfolio/ilustrasi/maskot-ichika/ichika-reaction.webp",
       title: { id: "Ichika — Ekspresi Kaget", en: "Ichika — Surprised Reaction" },
       role: { id: "Ilustrator Maskot ICHIRORENJI", en: "ICHIRORENJI Mascot Illustrator" },
       medium: { id: "Ekspresi Karakter · Stiker Digital", en: "Character Expression · Digital Sticker" },
@@ -829,7 +828,7 @@ window.PORTFOLIO_DATA = {
       group: "illustration",
       subcat: "ichika",
       year: "2026",
-      cover: "assets/img/works/ichika-cute.webp",
+      cover: "assets/img/portfolio/ilustrasi/maskot-ichika/ichika-cute.webp",
       title: { id: "Ichika — Chibi Ekspresi Polos", en: "Ichika — Innocent Chibi Expression" },
       role: { id: "Ilustrator Maskot ICHIRORENJI", en: "ICHIRORENJI Mascot Illustrator" },
       medium: { id: "Chibi Mascot · Stiker Digital", en: "Chibi Mascot · Digital Sticker" },
@@ -841,7 +840,7 @@ window.PORTFOLIO_DATA = {
   ],
 
   // --------------------------------------------------------------------------
-  // 5. SHORT FILMS (KLIK APA SAJA -> FOKUS 1 FILM LAYAR PENUH)
+  // 5. SHORT FILMS (CLICK ANY PART -> FULL-SCREEN FOCUS CINEMA)
   // --------------------------------------------------------------------------
   films: [
     {
@@ -898,11 +897,11 @@ window.PORTFOLIO_DATA = {
   ],
 
   // --------------------------------------------------------------------------
-  // 6. FOTO PRIBADI (BUKAN KATEGORI FOTOGRAFI PORTOFOLIO)
+  // 6. FOTO PRIBADI (assets/img/personal/ — BUKAN KATEGORI FOTOGRAFI PORTOFOLIO)
   // --------------------------------------------------------------------------
   personalPhotos: [
     {
-      src: "assets/img/photos/ichirorenji-stage.webp",
+      src: "assets/img/personal/ichirorenji-stage.webp",
       year: "2026",
       caption: {
         id: "Panggung First Meeting — Ketua Umum ICHIRORENJI UNS",
@@ -910,7 +909,7 @@ window.PORTFOLIO_DATA = {
       },
     },
     {
-      src: "assets/img/photos/uns-campus.webp",
+      src: "assets/img/personal/uns-campus.webp",
       year: "2025",
       caption: {
         id: "Universitas Sebelas Maret (UNS), Surakarta",
@@ -918,7 +917,7 @@ window.PORTFOLIO_DATA = {
       },
     },
     {
-      src: "assets/img/photos/brutalist-02.webp",
+      src: "assets/img/personal/brutalist-02.webp",
       year: "2025",
       caption: {
         id: "Foto Pribadi — “Tetaplah bernapas”",
@@ -926,7 +925,7 @@ window.PORTFOLIO_DATA = {
       },
     },
     {
-      src: "assets/img/photos/brutalist-01.webp",
+      src: "assets/img/personal/brutalist-01.webp",
       year: "2026",
       caption: {
         id: "Foto Pribadi — Siluet di Gedung Beton",
@@ -934,7 +933,7 @@ window.PORTFOLIO_DATA = {
       },
     },
     {
-      src: "assets/img/photos/bromo.webp",
+      src: "assets/img/personal/bromo.webp",
       year: "2024",
       caption: {
         id: "Dokumentasi Perjalanan — Gunung Bromo",
@@ -944,7 +943,7 @@ window.PORTFOLIO_DATA = {
   ],
 
   // --------------------------------------------------------------------------
-  // 7. SOCIAL CHANNELS (SEMUA SOSMED & KANAL PUBLIK SFW)
+  // 7. SOCIAL CHANNELS
   // --------------------------------------------------------------------------
   socials: [
     {
