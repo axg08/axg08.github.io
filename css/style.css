@@ -1010,21 +1010,21 @@ button {
 .group-card-btn {
   grid-row: 1;
   position: relative;
-  padding: 24px 22px 22px;
-  border-radius: var(--radius-md);
-  border: 1px solid var(--border);
+  padding: 12px;
+  border-radius: var(--radius-lg);
+  border: 1.5px solid var(--border);
   background: var(--bg-card);
   box-shadow: var(--shadow-soft);
   text-align: left;
   display: flex;
   flex-direction: column;
-  gap: 12px;
+  gap: 14px;
   transition: transform 0.28s var(--ease-out), box-shadow 0.28s ease, border-color 0.24s ease, background 0.28s ease, color 0.24s ease;
 }
 .group-card-btn:hover {
-  transform: translateY(-5px);
+  transform: translateY(-6px);
   box-shadow: var(--shadow-hover);
-  border-color: var(--border-strong);
+  border-color: var(--primary);
 }
 
 /* Active Category Card matches the Indigo-Violet card in reference! */
@@ -1032,7 +1032,7 @@ button {
   background: var(--grad-card-active);
   color: #ffffff;
   border-color: transparent;
-  box-shadow: 0 20px 44px rgba(84, 76, 240, 0.34);
+  box-shadow: 0 22px 48px rgba(84, 76, 240, 0.36);
 }
 .group-card-btn.is-open::after {
   content: "";
@@ -1046,47 +1046,85 @@ button {
   z-index: -1;
 }
 
-.group-card-top {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  gap: 10px;
+/* Large 3-Image Bento Thumbnail Showcase */
+.group-preview-bento {
+  position: relative;
+  width: 100%;
+  height: 184px;
+  border-radius: 16px;
+  overflow: hidden;
+  display: grid;
+  grid-template-columns: 1.35fr 0.95fr;
+  gap: 5px;
+  background: var(--bg-card-alt);
+  padding: 5px;
+}
+.group-card-btn.is-open .group-preview-bento {
+  background: rgba(255, 255, 255, 0.16);
 }
 
-.group-mini-thumbs {
-  display: flex;
-  align-items: center;
+.bento-main {
+  height: 100%;
+  overflow: hidden;
+  border-radius: 12px;
 }
-.group-mini-thumbs img {
-  width: 38px;
-  height: 38px;
-  border-radius: 10px;
+.bento-main img {
+  width: 100%;
+  height: 100%;
   object-fit: cover;
-  border: 2px solid var(--bg-card);
-  box-shadow: 0 4px 10px rgba(0, 0, 0, 0.12);
+  object-position: center top;
+  transition: transform 0.5s var(--ease-out);
 }
-.group-mini-thumbs img + img {
-  margin-left: -10px;
+
+.bento-side {
+  height: 100%;
+  display: grid;
+  grid-template-rows: 1fr 1fr;
+  gap: 5px;
+  min-height: 0;
+}
+.bento-side img {
+  width: 100%;
+  height: 100%;
+  min-height: 0;
+  object-fit: cover;
+  object-position: center top;
+  border-radius: 10px;
+  transition: transform 0.5s var(--ease-out);
+}
+
+.group-card-btn:hover .bento-main img,
+.group-card-btn:hover .bento-side img {
+  transform: scale(1.06);
 }
 
 .group-count-pill {
-  padding: 4px 10px;
+  position: absolute;
+  top: 12px;
+  right: 12px;
+  padding: 5px 12px;
   border-radius: var(--radius-pill);
   font-family: var(--font-mono);
-  font-size: 0.7rem;
-  font-weight: 600;
-  background: var(--primary-soft);
-  color: var(--primary);
-}
-.group-card-btn.is-open .group-count-pill {
-  background: rgba(255, 255, 255, 0.22);
+  font-size: 0.72rem;
+  font-weight: 700;
+  background: rgba(22, 25, 48, 0.84);
   color: #ffffff;
+  backdrop-filter: blur(8px);
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.2);
+}
+
+.group-card-content {
+  padding: 2px 8px 8px;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  flex: 1;
 }
 
 .group-card-title {
-  margin: 4px 0 0;
+  margin: 0;
   font-family: var(--font-display);
-  font-size: 1.18rem;
+  font-size: 1.2rem;
   font-weight: 700;
   line-height: 1.25;
   color: var(--ink-strong);
@@ -1096,37 +1134,48 @@ button {
 }
 
 .group-card-desc {
-  margin: 0;
+  margin: 0 0 6px;
   font-size: 0.84rem;
   color: var(--ink-secondary);
-  line-height: 1.55;
+  line-height: 1.52;
 }
 .group-card-btn.is-open .group-card-desc {
-  color: rgba(255, 255, 255, 0.88);
+  color: rgba(255, 255, 255, 0.9);
 }
 
-.group-card-link {
+/* Prominent Full-Width "Lihat Karya" Pill Button */
+.group-cta-btn {
   margin-top: auto;
-  padding-top: 8px;
+  width: 100%;
+  padding: 11px 16px;
+  border-radius: var(--radius-pill);
+  background: var(--grad-pill);
+  color: #ffffff;
+  box-shadow: 0 8px 20px rgba(88, 76, 242, 0.28);
   display: inline-flex;
   align-items: center;
-  gap: 6px;
+  justify-content: center;
+  gap: 8px;
   font-family: var(--font-display);
-  font-size: 0.82rem;
-  font-weight: 600;
-  color: var(--primary);
-  text-decoration: underline;
-  text-underline-offset: 4px;
+  font-size: 0.88rem;
+  font-weight: 700;
+  letter-spacing: 0.01em;
+  transition: transform 0.22s var(--ease-out), box-shadow 0.22s ease, background 0.22s ease, color 0.22s ease;
 }
-.group-card-btn.is-open .group-card-link {
-  color: #ffffff;
+.group-card-btn:hover .group-cta-btn {
+  box-shadow: 0 12px 26px rgba(88, 76, 242, 0.42);
 }
-.group-card-link svg {
-  width: 15px;
-  height: 15px;
+.group-card-btn.is-open .group-cta-btn {
+  background: #ffffff;
+  color: #4f46e5;
+  box-shadow: 0 10px 24px rgba(15, 18, 52, 0.2);
+}
+.group-cta-btn svg {
+  width: 17px;
+  height: 17px;
   transition: transform 0.24s var(--ease-out);
 }
-.group-card-btn.is-open .group-card-link svg {
+.group-card-btn.is-open .group-cta-btn svg {
   transform: rotate(180deg);
 }
 
@@ -1294,15 +1343,21 @@ button {
 }
 .work-cta-row {
   margin-top: auto;
-  padding-top: 12px;
+  padding: 9px 15px;
+  border-radius: var(--radius-pill);
+  background: var(--primary-soft);
   display: flex;
   align-items: center;
   justify-content: space-between;
   font-family: var(--font-display);
-  font-size: 0.8rem;
-  font-weight: 600;
+  font-size: 0.82rem;
+  font-weight: 700;
   color: var(--primary);
-  border-top: 1px solid var(--border);
+  transition: background 0.22s ease, color 0.22s ease;
+}
+.work-card:hover .work-cta-row {
+  background: var(--grad-pill);
+  color: #ffffff;
 }
 .work-cta-row svg {
   width: 15px;
@@ -2172,12 +2227,15 @@ button {
   .groups-showcase {
     display: flex;
     flex-direction: column;
-    gap: 16px;
+    gap: 18px;
   }
   .group-item {
     display: flex;
     flex-direction: column;
     gap: 14px;
+  }
+  .group-preview-bento {
+    height: 215px;
   }
 
   .works-grid,

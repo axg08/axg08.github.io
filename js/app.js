@@ -336,20 +336,24 @@
               aria-expanded="${isOpen}"
               aria-controls="panel-${grp.id}"
             >
-              <div class="group-card-top">
-                <span class="group-mini-thumbs">
-                  ${grp.previews
-                    .map((src) => `<img src="${src}" alt="" loading="lazy" />`)
-                    .join("")}
-                </span>
+              <div class="group-preview-bento">
+                <div class="bento-main">
+                  <img src="${grp.previews[0]}" alt="${escapeHtml(t(grp.title))}" loading="lazy" />
+                </div>
+                <div class="bento-side">
+                  <img src="${grp.previews[1]}" alt="" loading="lazy" />
+                  <img src="${grp.previews[2]}" alt="" loading="lazy" />
+                </div>
                 <span class="group-count-pill">${count} ${escapeHtml(countLabel)}</span>
               </div>
-              <h3 class="group-card-title">${escapeHtml(t(grp.title))}</h3>
-              <p class="group-card-desc">${escapeHtml(t(grp.desc))}</p>
-              <span class="group-card-link">
-                <span>${escapeHtml(linkText)}</span>
-                ${ICONS.chevronDown}
-              </span>
+              <div class="group-card-content">
+                <h3 class="group-card-title">${escapeHtml(t(grp.title))}</h3>
+                <p class="group-card-desc">${escapeHtml(t(grp.desc))}</p>
+                <span class="group-cta-btn">
+                  <span>${escapeHtml(linkText)}</span>
+                  ${ICONS.chevronDown}
+                </span>
+              </div>
             </button>
 
             <div class="group-inline-panel" id="panel-${grp.id}" ${isOpen ? "" : "hidden"}>

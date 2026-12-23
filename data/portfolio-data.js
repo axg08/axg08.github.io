@@ -152,7 +152,7 @@ window.PORTFOLIO_DATA = {
         heading: "Portfolio",
         subheading:
           "Click any specialization card below to expand its works right in place—including full PDF publications, posters, 2D illustrations, pixel art, and original comics.",
-        openGroupBtn: "More Details",
+        openGroupBtn: "View Works",
         closeGroupBtn: "Close Category",
         itemsCountLabel: "works",
         viewWork: "Inspect Work",
