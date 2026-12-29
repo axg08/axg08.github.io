@@ -971,27 +971,6 @@ button {
   max-width: 720px;
   margin-bottom: 44px;
 }
-.section-kicker-pill {
-  display: inline-flex;
-  align-items: center;
-  gap: 7px;
-  padding: 6px 16px;
-  margin-bottom: 14px;
-  border-radius: var(--radius-pill);
-  background: var(--bg-card);
-  border: 1.5px solid var(--border-strong);
-  box-shadow: 0 6px 18px rgba(88, 76, 242, 0.12);
-  font-family: var(--font-mono);
-  font-size: 0.73rem;
-  font-weight: 700;
-  text-transform: uppercase;
-  letter-spacing: 0.09em;
-  color: var(--primary);
-}
-.kicker-sparkle {
-  color: var(--accent-teal);
-  font-size: 0.85rem;
-}
 .works-title-highlight {
   font-size: clamp(2.1rem, 3.4vw, 2.85rem);
   background: var(--grad-pill);
@@ -1018,43 +997,32 @@ button {
 .medium-tag {
   display: inline-flex;
   align-items: center;
-  gap: 6px;
-  padding: 6px 14px;
+  justify-content: center;
+  padding: 6px 15px;
   border-radius: var(--radius-pill);
   font-family: var(--font-display);
-  font-size: 0.79rem;
+  font-size: 0.8rem;
   font-weight: 600;
   background: var(--bg-card);
   border: 1.5px solid var(--border);
   box-shadow: 0 4px 12px rgba(20, 24, 60, 0.05);
 }
-.medium-tag::before {
-  content: "";
-  width: 7px;
-  height: 7px;
-  border-radius: 50%;
-  flex-shrink: 0;
-}
 .medium-tag.tag-editorial {
   border-color: rgba(79, 70, 229, 0.38);
   color: #4f46e5;
 }
-.medium-tag.tag-editorial::before { background: #4f46e5; }
 .medium-tag.tag-poster {
   border-color: rgba(147, 51, 234, 0.38);
   color: #9333ea;
 }
-.medium-tag.tag-poster::before { background: #9333ea; }
 .medium-tag.tag-illus {
   border-color: rgba(13, 148, 136, 0.42);
   color: #0d9488;
 }
-.medium-tag.tag-illus::before { background: #0d9488; }
 .medium-tag.tag-comic {
   border-color: rgba(225, 48, 108, 0.38);
   color: #e1306c;
 }
-.medium-tag.tag-comic::before { background: #e1306c; }
 [data-theme="dark"] .medium-tag.tag-editorial { color: #a5b4fc; border-color: rgba(165, 180, 252, 0.35); }
 [data-theme="dark"] .medium-tag.tag-poster { color: #d8b4fe; border-color: rgba(216, 180, 254, 0.35); }
 [data-theme="dark"] .medium-tag.tag-illus { color: #5eead4; border-color: rgba(94, 234, 212, 0.35); }
