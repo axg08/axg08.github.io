@@ -577,36 +577,6 @@ button {
   padding-left: 22px;
 }
 
-.hero-badges {
-  display: flex;
-  flex-wrap: wrap;
-  align-items: center;
-  gap: 10px;
-  margin-bottom: 18px;
-}
-
-.status-pill,
-.eyebrow-pill {
-  display: inline-flex;
-  align-items: center;
-  gap: 8px;
-  padding: 6px 14px;
-  border-radius: var(--radius-pill);
-  font-family: var(--font-mono);
-  font-size: 0.73rem;
-  background: var(--bg-soft);
-  border: 1px solid var(--border);
-  color: var(--ink-secondary);
-}
-
-.status-dot {
-  width: 8px;
-  height: 8px;
-  border-radius: 50%;
-  background: var(--accent-teal);
-  box-shadow: 0 0 0 4px rgba(28, 168, 170, 0.18);
-}
-
 .hero-greeting {
   display: inline-block;
   margin: 0 0 8px;

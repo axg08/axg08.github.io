@@ -168,7 +168,6 @@
       const el = document.getElementById(id);
       if (el) el.textContent = val;
     };
-    setEl("hero-location-text", locStr);
     setEl("contact-current-loc", locStr);
     setEl("contact-origin-loc", origStr);
     setEl("hero-role-badge", t(cfg.currentRoleBadge));

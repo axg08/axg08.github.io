@@ -48,7 +48,6 @@ window.PORTFOLIO_DATA = {
       },
       hero: {
         greeting: "Halo, Saya",
-        eyebrow: "DKV FSRD UNS '25",
         roleLine: "Ilustrator, Desainer Grafis, Penulis & Video Editor",
         roleWhisper: "(penulis?)",
         summary:
@@ -106,6 +105,8 @@ window.PORTFOLIO_DATA = {
         subheading:
           "Terhubung langsung lewat email atau kanal sosial media publik di bawah ini.",
         primaryEmailLabel: "Email Utama",
+        studyLabel: "Studi",
+        studyValue: "DKV FSRD UNS '25",
         academicEmailLabel: "Email Akademik UNS",
         academicMeta: "S1 Desain Komunikasi Visual · FSRD UNS",
         locationLabel: "Lokasi Saat Ini",
@@ -143,7 +144,6 @@ window.PORTFOLIO_DATA = {
       },
       hero: {
         greeting: "Hello, I Am",
-        eyebrow: "VCD FSRD UNS '25",
         roleLine: "Illustrator, Graphic Designer, Writer & Video Editor",
         roleWhisper: "(writer?)",
         summary:
@@ -201,6 +201,8 @@ window.PORTFOLIO_DATA = {
         subheading:
           "Reach out directly via email or connect across my public channels below.",
         primaryEmailLabel: "Primary Email",
+        studyLabel: "Study",
+        studyValue: "VCD FSRD UNS '25",
         academicEmailLabel: "University Email",
         academicMeta: "B.Des. Visual Communication Design · FSRD UNS",
         locationLabel: "Current Location",
