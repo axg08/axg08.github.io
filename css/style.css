@@ -2210,6 +2210,48 @@ button {
 /* --------------------------------------------------------------------------
    RESPONSIVE BREAKPOINTS (MOBILE HERO: NAME FIRST -> PHOTO BELOW!)
    -------------------------------------------------------------------------- */
+/* Hybrid Nav: Keep transparent white links on wide desktop (>1260px),
+   and switch smoothly to a frosted glass pill on split-screen widths (981px-1260px)
+   so links stay high-contrast even across the white/wave boundary. */
+@media (max-width: 1260px) and (min-width: 981px) {
+  .hero-wave-wrap {
+    width: 54%;
+  }
+  .hero-summary {
+    max-width: 45ch;
+  }
+  .site-header:not(.is-scrolled) .main-nav {
+    padding: 4px 5px;
+    gap: 2px;
+    border-radius: var(--radius-pill);
+    background: rgba(255, 255, 255, 0.9);
+    backdrop-filter: blur(14px);
+    -webkit-backdrop-filter: blur(14px);
+    border: 1px solid rgba(255, 255, 255, 0.72);
+    box-shadow: 0 6px 20px rgba(20, 24, 60, 0.1);
+  }
+  [data-theme="dark"] .site-header:not(.is-scrolled) .main-nav {
+    background: rgba(23, 27, 48, 0.88);
+    border-color: rgba(255, 255, 255, 0.16);
+    box-shadow: 0 8px 22px rgba(0, 0, 0, 0.32);
+  }
+  .site-header:not(.is-scrolled) .nav-link {
+    padding: 7px 12px;
+    font-size: 0.86rem;
+    color: var(--ink-secondary);
+    opacity: 1;
+  }
+  .site-header:not(.is-scrolled) .nav-link:hover {
+    color: var(--primary);
+    background: var(--primary-soft);
+  }
+  .site-header:not(.is-scrolled) .nav-link.active {
+    background: var(--grad-pill);
+    color: #ffffff;
+    box-shadow: 0 4px 12px rgba(88, 76, 242, 0.28);
+  }
+}
+
 @media (max-width: 1120px) {
   .hero-social-rail {
     display: none;
