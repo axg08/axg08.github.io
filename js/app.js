@@ -485,6 +485,95 @@
     });
   }
 
+  // --- COMPACT EDITORIAL CV / RESUME SECTION ---
+  function renderCvSection() {
+    const sheet = document.getElementById("cv-sheet");
+    if (!sheet || !DATA.cv) return;
+    const uiCv = DATA.ui[state.lang].cv;
+    const locStr = t(DATA.config.currentLocation);
+
+    const eduHtml = DATA.cv.education
+      .map(
+        (ed) => `
+        <li class="cv-edu-item ${ed.current ? "is-current" : ""}">
+          <div class="cv-edu-top">
+            <span class="cv-period">${escapeHtml(t(ed.period))}</span>
+            <span class="cv-loc">${escapeHtml(ed.location)}</span>
+          </div>
+          <h4 class="cv-edu-inst">${escapeHtml(ed.institution)}</h4>
+          <p class="cv-edu-detail">${escapeHtml(t(ed.detail))}</p>
+        </li>`
+      )
+      .join("");
+
+    const skillsHtml = DATA.cv.skills
+      .map((sk) => {
+        const list = (sk.items && sk.items[state.lang]) || [];
+        return `
+          <div class="cv-skill-item">
+            <div class="cv-skill-head">
+              <h4 class="cv-skill-name">${escapeHtml(t(sk.title))}</h4>
+              <span class="cv-skill-sub">${escapeHtml(t(sk.sub))}</span>
+            </div>
+            <p class="cv-skill-list">${list.map((x) => escapeHtml(x)).join(" · ")}</p>
+          </div>`;
+      })
+      .join("");
+
+    const expHtml = DATA.cv.experience
+      .map(
+        (ex) => `
+        <li class="cv-exp-item ${ex.current ? "is-current" : ""}">
+          <div class="cv-exp-year">${escapeHtml(ex.period)}</div>
+          <div class="cv-exp-body">
+            <div class="cv-exp-head">
+              <h4 class="cv-exp-role">${escapeHtml(t(ex.role))}</h4>
+              <span class="cv-exp-org">${escapeHtml(t(ex.org))}</span>
+            </div>
+            <p class="cv-exp-desc">${escapeHtml(t(ex.desc))}</p>
+          </div>
+        </li>`
+      )
+      .join("");
+
+    sheet.innerHTML = `
+      <div class="cv-meta-bar">
+        <span><strong>${escapeHtml(uiCv.birthLabel)}:</strong> ${escapeHtml(uiCv.birthValue)}</span>
+        <span class="cv-meta-dot" aria-hidden="true">·</span>
+        <span><strong>${escapeHtml(uiCv.locLabel)}:</strong> ${escapeHtml(locStr)}</span>
+        <span class="cv-meta-dot" aria-hidden="true">·</span>
+        <span><strong>${escapeHtml(uiCv.focusLabel)}:</strong> ${escapeHtml(uiCv.focusValue)}</span>
+      </div>
+
+      <div class="cv-grid">
+        <div class="cv-col-left">
+          <div class="cv-block">
+            <div class="cv-block-head">
+              <h3>${escapeHtml(uiCv.eduTitle)}</h3>
+              <span class="cv-block-meta">${escapeHtml(uiCv.eduRange)}</span>
+            </div>
+            <ol class="cv-edu-list">${eduHtml}</ol>
+          </div>
+
+          <div class="cv-block cv-block-skills">
+            <div class="cv-block-head">
+              <h3>${escapeHtml(uiCv.skillsTitle)}</h3>
+            </div>
+            <div class="cv-skills-grid">${skillsHtml}</div>
+          </div>
+        </div>
+
+        <div class="cv-col-right">
+          <div class="cv-block">
+            <div class="cv-block-head">
+              <h3>${escapeHtml(uiCv.expTitle)}</h3>
+            </div>
+            <ol class="cv-exp-list">${expHtml}</ol>
+          </div>
+        </div>
+      </div>`;
+  }
+
   // --- SOCIALS SECTION ---
   function renderSocials() {
     const grid = document.getElementById("socials-grid");
@@ -510,6 +599,7 @@
     renderQuickConnectBar();
     renderWorksSection();
     renderFilms();
+    renderCvSection();
     renderPersonalPhotos();
     renderSocials();
   }

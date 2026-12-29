@@ -44,6 +44,7 @@ window.PORTFOLIO_DATA = {
         about: "Tentang",
         works: "Portofolio",
         films: "Film",
+        cv: "CV",
         contact: "Kontak",
       },
       hero: {
@@ -85,6 +86,20 @@ window.PORTFOLIO_DATA = {
         focusHint: "Layar Fokus",
         prevFilm: "Film Sebelumnya",
         nextFilm: "Film Berikutnya",
+      },
+      cv: {
+        heading: "Riwayat & CV",
+        subheading:
+          "Ringkasan latar pendidikan, pengalaman organisasi, dan bidang keahlian kreatif.",
+        eduTitle: "Pendidikan",
+        eduRange: "2013 – Kini",
+        skillsTitle: "Keahlian Utama",
+        expTitle: "Organisasi & Kepemimpinan",
+        birthLabel: "Lahir",
+        birthValue: "Bogor, 6 Juli 2007",
+        locLabel: "Domisili",
+        focusLabel: "Minat",
+        focusValue: "Menggambar · Menulis · Mendesain",
       },
       about: {
         heading: "Tentang Saya",
@@ -140,6 +155,7 @@ window.PORTFOLIO_DATA = {
         about: "About",
         works: "Portfolio",
         films: "Films",
+        cv: "CV",
         contact: "Contact",
       },
       hero: {
@@ -181,6 +197,20 @@ window.PORTFOLIO_DATA = {
         focusHint: "Focus View",
         prevFilm: "Previous Film",
         nextFilm: "Next Film",
+      },
+      cv: {
+        heading: "Resume & CV",
+        subheading:
+          "A concise overview of my education, leadership track record, and core creative skills.",
+        eduTitle: "Education",
+        eduRange: "2013 – Present",
+        skillsTitle: "Core Skills",
+        expTitle: "Leadership & Experience",
+        birthLabel: "Born",
+        birthValue: "Bogor, July 6, 2007",
+        locLabel: "Based in",
+        focusLabel: "Focus",
+        focusValue: "Drawing · Writing · Designing",
       },
       about: {
         heading: "About me",
@@ -935,6 +965,159 @@ window.PORTFOLIO_DATA = {
       },
     },
   ],
+
+  // --------------------------------------------------------------------------
+  // 5B. COMPACT RESUME / CV (EDUCATION, CORE SKILLS & ORGANIZATIONAL TRACK RECORD)
+  // --------------------------------------------------------------------------
+  cv: {
+    education: [
+      {
+        period: { id: "2025 – Sekarang", en: "2025 – Present" },
+        institution: "Universitas Sebelas Maret (UNS)",
+        detail: {
+          id: "S1 Desain Komunikasi Visual — Fakultas Seni Rupa dan Desain (FSRD)",
+          en: "B.Des. Visual Communication Design — Faculty of Art and Design (FSRD)",
+        },
+        location: "Surakarta",
+        current: true,
+      },
+      {
+        period: { id: "2022 – 2025", en: "2022 – 2025" },
+        institution: "SMA Indocement",
+        detail: {
+          id: "OSIS (2 Periode), Kepala Editor Majalah Vox Veritas, & Forum OSIS Jawa Barat",
+          en: "Student Council (2 Terms), Head Editor of Vox Veritas Magazine, & West Java OSIS Forum",
+        },
+        location: "Citeureup, Bogor",
+        current: false,
+      },
+      {
+        period: { id: "2019 – 2022", en: "2019 – 2022" },
+        institution: "SMP Plus Mabdaul Huda",
+        detail: {
+          id: "Sekretaris organisasi pelajar Rijalul-Ghad Ummahatul-Ghad",
+          en: "Secretary of student organization Rijalul-Ghad Ummahatul-Ghad",
+        },
+        location: "Bogor",
+        current: false,
+      },
+      {
+        period: { id: "2013 – 2019", en: "2013 – 2019" },
+        institution: "MI Miftahusshibyan",
+        detail: {
+          id: "Pendidikan Dasar",
+          en: "Elementary Education",
+        },
+        location: "Bogor",
+        current: false,
+      },
+    ],
+
+    skills: [
+      {
+        title: { id: "Gambar", en: "Illustration" },
+        sub: { id: "Visual Art & Character", en: "Visual Art & Character" },
+        items: {
+          id: ["Ilustrasi", "Kartun", "Pixel Art"],
+          en: ["2D Illustration", "Cartoon", "Pixel Art"],
+        },
+      },
+      {
+        title: { id: "Desain", en: "Design" },
+        sub: { id: "Visual Communication", en: "Visual Communication" },
+        items: {
+          id: ["Desain Grafis", "Poster", "Video Thumbnail", "Tata Letak Editorial"],
+          en: ["Graphic Design", "Posters", "Video Thumbnails", "Editorial Layout"],
+        },
+      },
+      {
+        title: { id: "Menulis", en: "Writing" },
+        sub: { id: "Editorial & Narrative", en: "Editorial & Narrative" },
+        items: {
+          id: ["Copywriting", "Storytelling", "Naskah & Editorial"],
+          en: ["Copywriting", "Storytelling", "Scripts & Editorial"],
+        },
+      },
+      {
+        title: { id: "Video Editor", en: "Video Editing" },
+        sub: { id: "Audio-Visual Production", en: "Audio-Visual Production" },
+        items: {
+          id: ["Clip", "Short Film", "Dokumenter", "Content Creation"],
+          en: ["Clips", "Short Films", "Documentary", "Content Creation"],
+        },
+      },
+    ],
+
+    experience: [
+      {
+        period: "2026",
+        current: true,
+        role: { id: "Ketua Umum ICHIRORENJI", en: "Chairperson — ICHIRORENJI" },
+        org: {
+          id: "ICHIRORENJI UNS (@ichirorenji.uns)",
+          en: "Japanese Study Club, UNS (@ichirorenji.uns)",
+        },
+        desc: {
+          id: "Memimpin arah visi organisasi, koordinasi seluruh divisi, serta menggerakkan program kreatif dan kolaborasi anggota periode 2026.",
+          en: "Leading organizational vision, coordinating divisions, and driving creative programs and member collaborations for the 2026 term.",
+        },
+      },
+      {
+        period: "2023–2024",
+        role: { id: "Seksi Bidang 5 (Sekbid 5) OSIS", en: "Division 5 Officer (Sekbid 5) — OSIS" },
+        org: { id: "SMA Indocement", en: "SMA Indocement" },
+        desc: {
+          id: "Berperan aktif dalam perencanaan dan pelaksanaan program kerja kesiswaan serta pembinaan karakter dan demokrasi pelajar.",
+          en: "Planned and executed student council initiatives focused on character building and student democracy.",
+        },
+      },
+      {
+        period: "2022–2024",
+        role: { id: "Seksi Bidang 2 (Sekbid 2) OSIS", en: "Division 2 Officer (Sekbid 2) — OSIS" },
+        org: { id: "SMA Indocement · 2 Periode", en: "SMA Indocement · 2 Terms" },
+        desc: {
+          id: "Menjalankan tugas kepengurusan lintas dua periode dalam pengorganisasian kegiatan sekolah, pembinaan budi pekerti, dan kerja tim.",
+          en: "Served across two terms organizing school-wide activities, student ethics programs, and team operations.",
+        },
+      },
+      {
+        period: "2023",
+        role: {
+          id: "Kepala Editor Tim Redaksi Majalah (Vox Veritas)",
+          en: "Head Editor — Vox Veritas School Magazine",
+        },
+        org: { id: "SMA Indocement", en: "SMA Indocement" },
+        desc: {
+          id: "Memimpin kurasi naskah, penyuntingan editorial, sekaligus merancang arah tata letak publikasi majalah sekolah Vox Veritas.",
+          en: "Led manuscript curation, editorial direction, and layout design for the Vox Veritas school magazine.",
+        },
+      },
+      {
+        period: "2023",
+        role: { id: "Staff Learning Center", en: "Learning Center Staff" },
+        org: {
+          id: "Forum OSIS Jawa Barat (FOJB)",
+          en: "West Java Student Council Forum (FOJB)",
+        },
+        desc: {
+          id: "Berkontribusi dalam pengembangan materi pembelajaran, kolaborasi antar-pelajar tingkat Jawa Barat, dan peningkatan kapasitas pengurus OSIS.",
+          en: "Contributed to learning materials, inter-school collaboration across West Java, and OSIS leadership capacity building.",
+        },
+      },
+      {
+        period: "2020",
+        role: {
+          id: "Sekretaris Rijalul-Ghad Ummahatul-Ghad",
+          en: "Secretary — Rijalul-Ghad Ummahatul-Ghad",
+        },
+        org: { id: "SMP Plus Mabdaul Huda", en: "SMP Plus Mabdaul Huda" },
+        desc: {
+          id: "Mengelola administrasi, dokumentasi agenda kegiatan, serta persuratan organisasi pelajar sejak jenjang SMP.",
+          en: "Managed student organization administration, event documentation, and official correspondence.",
+        },
+      },
+    ],
+  },
 
   // --------------------------------------------------------------------------
   // 6. FOTO PRIBADI (assets/img/personal/ — BUKAN KATEGORI FOTOGRAFI PORTOFOLIO)
