@@ -1033,9 +1033,9 @@ window.PORTFOLIO_DATA = {
     {
       name: "Commis.id",
       brand: "commis",
-      handle: "Eman Presiden Wibu",
+      handle: "@08axg08",
       tag: { id: "Ilustrasi & Animasi 2D", en: "2D Illustration & Animation" },
-      url: "https://www.commis.id/listings/urgent-padoru-animation-dcfa1f",
+      url: "https://www.commis.id/08axg08",
       icon: "sparkles",
     },
   ],
