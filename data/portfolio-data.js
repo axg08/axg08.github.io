@@ -240,13 +240,14 @@ window.PORTFOLIO_DATA = {
       icon: "layout",
       previews: [
         "assets/img/portfolio/editorial/majalah/p01.webp",
-        "assets/img/portfolio/editorial/katalog/p01.webp",
+        "assets/img/portfolio/editorial/majalah/p52.webp", // Sementara pengganti katalog/p01.webp saat katalog-kostum di-hide
         "assets/img/portfolio/editorial/flyer-eren.webp",
       ],
       title: { id: "Editorial & Desain", en: "Editorial & Design" },
       desc: {
-        id: "Majalah Vox Veritas 54 hal. (PDF), Katalog Kostum 16 hal. (PDF), & Flyer DKV.",
-        en: "54-page Vox Veritas Magazine (PDF), 16-page Costume Catalog (PDF), & DKV flyer.",
+        // Saat katalog-kostum dimunculkan lagi: "Majalah Vox Veritas 54 hal. (PDF), Katalog Kostum 16 hal. (PDF), & Flyer DKV."
+        id: "Majalah Vox Veritas 54 hal. (PDF) & perancangan Flyer DKV.",
+        en: "54-page Vox Veritas Magazine (PDF) & DKV promotional flyer.",
       },
     },
     {
@@ -335,6 +336,7 @@ window.PORTFOLIO_DATA = {
     },
     {
       id: "katalog-kostum",
+      hidden: true, // Di-hide sementara — ubah ke false saat ingin dimunculkan kembali
       group: "editorial",
       year: "2026",
       cover: "assets/img/portfolio/editorial/katalog/p01.webp",

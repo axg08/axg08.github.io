@@ -221,15 +221,19 @@
   }
 
   // --- INLINE EXPANDABLE SPECIALIZATION CARDS & PORTFOLIO GRID ---
+  function getGroupWorks(groupId) {
+    return DATA.works.filter((w) => !w.hidden && w.group === groupId);
+  }
+
   function getFilteredGroupWorks(groupId) {
-    const allInGroup = DATA.works.filter((w) => w.group === groupId);
+    const allInGroup = getGroupWorks(groupId);
     const activeSf = state.groupSubfilters[groupId] || "all";
     return activeSf === "all" ? allInGroup : allInGroup.filter((w) => w.subcat === activeSf);
   }
 
   function renderGroupPanelHtml(grp) {
     const uiWorks = DATA.ui[state.lang].works;
-    const allInGroup = DATA.works.filter((w) => w.group === grp.id);
+    const allInGroup = getGroupWorks(grp.id);
     const activeSf = state.groupSubfilters[grp.id] || "all";
     const visible = getFilteredGroupWorks(grp.id);
 
@@ -321,7 +325,7 @@
     showcase.innerHTML = DATA.groups
       .map((grp) => {
         const isOpen = state.activeGroupId === grp.id;
-        const count = DATA.works.filter((w) => w.group === grp.id).length;
+        const count = getGroupWorks(grp.id).length;
         const countLabel =
           state.lang === "en" && count === 1 ? "work" : uiWorks.itemsCountLabel;
         const linkText = isOpen ? uiWorks.closeGroupBtn : uiWorks.openGroupBtn;
