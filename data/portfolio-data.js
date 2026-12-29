@@ -22,8 +22,8 @@ window.PORTFOLIO_DATA = {
       en: "Bogor, West Java, Indonesia",
     },
     availabilityStatus: {
-      id: "Terbuka untuk Kolaborasi & Proyek Kreatif",
-      en: "Open for Creative Projects & Collaborations",
+      id: "Terbuka untuk Kolaborasi",
+      en: "Open for Collaboration",
     },
     currentRoleBadge: {
       id: "Ketua Umum ICHIRORENJI UNS 2026",
@@ -47,21 +47,26 @@ window.PORTFOLIO_DATA = {
         contact: "Kontak",
       },
       hero: {
-        greeting: "Halo,",
-        namePrefix: "Saya",
+        greeting: "Halo, Saya",
         eyebrow: "DKV FSRD UNS '25",
         roleLine: "Ilustrator, Desainer Grafis, Penulis & Video Editor",
+        roleWhisper: "(penulis?)",
         summary:
-          "Aku mahasiswa DKV UNS yang suka banget ngolah cerita jadi visual yang ekspresif. Mulai dari tata letak editorial, poster, ilustrasi 2D, pixel art, komik, sampai film pendek, semuanya jadi mediumku buat bikin ide terasa hidup.",
+          "Aku seorang mahasiswa DKV UNS yang suka banget ngolah visual secara imajinatif. Mulai dari editorial, desain poster, ilustrasi 2D, komik, sampai film pendek. Apapun akan kujadikan wadah untuk menumpahkan seluruh imajinasiku.",
         ctaTalk: "Mari Ngobrol",
         ctaWorks: "Lihat Portofolio",
         followMe: "ikuti saya",
         quickConnectLabel: "Kontak & Kanal Utama",
       },
       works: {
+        kicker: "Eksplorasi Karya Pilihan",
         heading: "Portofolio",
         subheading:
-          "Pilih salah satu kategori karya di bawah ini untuk langsung membuka seluruh isi koleksinya—mulai dari publikasi PDF utuh, poster, ilustrasi 2D, pixel art, hingga komik.",
+          "Setiap karya punya ceritanya sendiri — ketuk salah satu kartu kategori di bawah ini untuk langsung menggelar koleksi lengkapnya di tempat!",
+        pillEditorial: "Publikasi PDF Utuh",
+        pillPoster: "Poster Sinematik",
+        pillIllustration: "Ilustrasi 2D & Pixel Art",
+        pillComic: "Komik 20 Halaman",
         openGroupBtn: "Lihat Karya",
         closeGroupBtn: "Tutup Kategori",
         itemsCountLabel: "karya",
@@ -88,7 +93,7 @@ window.PORTFOLIO_DATA = {
         bioParagraph1:
           "Lahir di Bogor pada 6 Juli 2007 dan saat ini menempuh studi S1 Desain Komunikasi Visual di Fakultas Seni Rupa dan Desain (FSRD) Universitas Sebelas Maret, Surakarta.",
         bioParagraph2:
-          "Selain aktif menggarap desain editorial, poster, ilustrasi 2D, pixel art, komik, dan film pendek, saya pernah memimpin redaksi majalah sekolah Vox Veritas di SMA Indocement dan kini mengemban amanah sebagai Ketua Umum ICHIRORENJI UNS 2026.",
+          "Selain aktif menggarap desain editorial, poster, ilustrasi 2D, pixel art, komik, dan film pendek, saya pernah memimpin sebuah tim redaksi majalah sekolah Vox Veritas di SMA Indocement dan kini memegang tanggungjawab sebagai Ketua Umum ICHIRORENJI UNS 2026.",
         quote: "“Orang random yang numpang lewat.”",
         ctaHire: "Hubungi Saya",
         ctaPortfolio: "Lihat Portofolio",
@@ -97,7 +102,7 @@ window.PORTFOLIO_DATA = {
           "Dokumentasi dan momen pribadi (bukan kategori fotografi portofolio).",
       },
       contact: {
-        bannerPrompt: "Punya ide proyek, komisi SFW, atau kolaborasi kreatif? Hubungi saya di sini...",
+        bannerPrompt: "Punya ide proyek, ilustrasi, atau kolaborasi kreatif? Hubungi saya di sini...",
         heading: "Kontak & Sosial Media",
         subheading:
           "Terhubung langsung lewat email atau kanal sosial media publik di bawah ini.",
@@ -111,7 +116,7 @@ window.PORTFOLIO_DATA = {
         sendEmailBtn: "Kirim Pesan",
         socialsTitle: "Semua Kanal Publik",
         footerNote:
-          "Portofolio formal-kreatif (SFW) · Muhamad Alfaannurrofiq Rahmawan.",
+          "Portofolio Desain & Ilustrasi · DKV FSRD UNS.",
       },
       modal: {
         role: "Peran",
@@ -138,21 +143,26 @@ window.PORTFOLIO_DATA = {
         contact: "Contact",
       },
       hero: {
-        greeting: "Hello,",
-        namePrefix: "I Am",
+        greeting: "Hello, I Am",
         eyebrow: "VCD FSRD UNS '25",
         roleLine: "Illustrator, Graphic Designer, Writer & Video Editor",
+        roleWhisper: "(writer?)",
         summary:
-          "I'm a Visual Communication Design student at UNS who loves turning stories into expressive visuals. From editorial layouts, posters, 2D illustration, pixel art, and comics to short films—every medium is my playground to bring ideas to life.",
+          "I'm a Visual Communication Design student at UNS who loves crafting visuals imaginatively. From editorial layouts, poster design, 2D illustration, and comics to short films—anything can become a vessel to pour out all my imagination.",
         ctaTalk: "Let's talk",
         ctaWorks: "View Portfolio",
         followMe: "follow me",
         quickConnectLabel: "Direct Contact & Channels",
       },
       works: {
+        kicker: "Selected Creative Showcase",
         heading: "Portfolio",
         subheading:
-          "Click any specialization card below to expand its works right in place—including full PDF publications, posters, 2D illustrations, pixel art, and original comics.",
+          "Every piece carries its own story — tap any category card below to instantly unfold the full collection right in place!",
+        pillEditorial: "Full PDF Publications",
+        pillPoster: "Cinematic Posters",
+        pillIllustration: "2D & Pixel Art",
+        pillComic: "20-Page Comic",
         openGroupBtn: "View Works",
         closeGroupBtn: "Close Category",
         itemsCountLabel: "works",
@@ -179,7 +189,7 @@ window.PORTFOLIO_DATA = {
         bioParagraph1:
           "Born in Bogor on July 6, 2007, and currently pursuing a Visual Communication Design degree at the Faculty of Art and Design (FSRD), Universitas Sebelas Maret in Surakarta.",
         bioParagraph2:
-          "Beyond crafting editorial layouts, posters, 2D illustrations, pixel art, comics, and short films, I previously served as Head Editor of Vox Veritas school magazine at SMA Indocement and currently serve as Chairperson of ICHIRORENJI UNS 2026.",
+          "Beyond crafting editorial layouts, posters, 2D illustrations, pixel art, comics, and short films, I previously led an editorial team for Vox Veritas school magazine at SMA Indocement and currently hold the responsibility of Chairperson of ICHIRORENJI UNS 2026.",
         quote: "“Just a random passerby leaving a mark.”",
         ctaHire: "Hire Me",
         ctaPortfolio: "View Portfolio",
@@ -202,7 +212,7 @@ window.PORTFOLIO_DATA = {
         sendEmailBtn: "Say Hello",
         socialsTitle: "All Public Channels",
         footerNote:
-          "Formal-yet-creative SFW portfolio · Muhamad Alfaannurrofiq Rahmawan.",
+          "Design & Illustration Portfolio · VCD FSRD UNS.",
       },
       modal: {
         role: "Role",
@@ -293,7 +303,7 @@ window.PORTFOLIO_DATA = {
   ],
 
   // --------------------------------------------------------------------------
-  // 4. ALL PORTFOLIO WORKS (36 SFW ITEMS — CATEGORIZED FOLDER PATHS)
+  // 4. ALL PORTFOLIO WORKS (36 ITEMS — CATEGORIZED FOLDER PATHS)
   // --------------------------------------------------------------------------
   works: [
     // --- EDITORIAL & DESAIN (assets/img/portfolio/editorial/ & assets/pdf/editorial/) ---
@@ -976,6 +986,7 @@ window.PORTFOLIO_DATA = {
   socials: [
     {
       name: "LinkedIn",
+      brand: "linkedin",
       handle: "Muhamad Alfaannurrofiq Rahmawan",
       tag: { id: "Profesional & Karier", en: "Career & Academic" },
       url: "https://id.linkedin.com/in/muhamad-alfaannurrofiq-rahmawan-96172a3b4",
@@ -983,6 +994,7 @@ window.PORTFOLIO_DATA = {
     },
     {
       name: "Instagram",
+      brand: "instagram",
       handle: "@alpaaw_08",
       tag: { id: "Utama & Portofolio", en: "Main & Portfolio" },
       url: "https://www.instagram.com/alpaaw_08/",
@@ -990,6 +1002,7 @@ window.PORTFOLIO_DATA = {
     },
     {
       name: "Instagram (Art)",
+      brand: "instagram-art",
       handle: "@presiden.wibu_",
       tag: { id: "Ilustrasi 2D & Kreatif", en: "2D Art & Creative" },
       url: "https://www.instagram.com/presiden.wibu_/",
@@ -997,6 +1010,7 @@ window.PORTFOLIO_DATA = {
     },
     {
       name: "GitHub",
+      brand: "github",
       handle: "@axg08",
       tag: { id: "Web & Repositori", en: "Web & Repositories" },
       url: "https://github.com/axg08",
@@ -1004,6 +1018,7 @@ window.PORTFOLIO_DATA = {
     },
     {
       name: "YouTube",
+      brand: "youtube",
       handle: "Alfa X Genmask",
       tag: { id: "Film, Video & Arsip Sprite", en: "Films, Video & Archive" },
       url: "https://www.youtube.com/@alfaxgenmask5981",
@@ -1011,6 +1026,7 @@ window.PORTFOLIO_DATA = {
     },
     {
       name: "Facebook",
+      brand: "facebook",
       handle: "Alpaaw Ragi Instan",
       tag: { id: "Halaman Seni & Komunitas", en: "Art & Community Page" },
       url: "https://www.facebook.com/axg.080808",
@@ -1018,6 +1034,7 @@ window.PORTFOLIO_DATA = {
     },
     {
       name: "Commis.id",
+      brand: "commis",
       handle: "Eman Presiden Wibu",
       tag: { id: "Ilustrasi & Animasi 2D", en: "2D Illustration & Animation" },
       url: "https://www.commis.id/listings/urgent-padoru-animation-dcfa1f",

@@ -206,7 +206,7 @@
         ${DATA.socials
           .map(
             (soc) => `
-            <a href="${soc.url}" target="_blank" rel="noopener noreferrer" class="qc-pill" title="${escapeHtml(soc.name)} — ${escapeHtml(soc.handle)}">
+            <a href="${soc.url}" target="_blank" rel="noopener noreferrer" class="qc-pill" data-brand="${escapeHtml(soc.brand || "")}" title="${escapeHtml(soc.name)} — ${escapeHtml(soc.handle)}">
               ${ICONS[soc.icon] || ICONS.arrowUpRight}
               <span>${escapeHtml(soc.name === "Instagram (Art)" ? "@presiden.wibu_" : soc.name === "Instagram" ? "@alpaaw_08" : soc.name)}</span>
             </a>`
@@ -490,7 +490,7 @@
     grid.innerHTML = DATA.socials
       .map(
         (soc) => `
-        <a href="${soc.url}" target="_blank" rel="noopener noreferrer" class="social-card">
+        <a href="${soc.url}" target="_blank" rel="noopener noreferrer" class="social-card" data-brand="${escapeHtml(soc.brand || "")}">
           <span class="social-icon" aria-hidden="true">${ICONS[soc.icon] || ICONS.arrowUpRight}</span>
           <span class="social-text">
             <span class="social-name">${escapeHtml(soc.name)}</span>

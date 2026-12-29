@@ -1,6 +1,6 @@
 # Portfolio — Muhamad Alfaannurrofiq Rahmawan (`axg08.github.io`)
 
-Official formal-yet-creative (SFW) portfolio website of **Muhamad Alfaannurrofiq Rahmawan** — Visual Communication Design (DKV) Student at FSRD Universitas Sebelas Maret (UNS), Illustrator, Graphic Designer, Writer & Video Editor.
+Official creative portfolio website of **Muhamad Alfaannurrofiq Rahmawan** — Visual Communication Design (DKV) Student at FSRD Universitas Sebelas Maret (UNS), Illustrator, Graphic Designer, Writer & Video Editor.
 
 - **Live URL:** `https://axg08.github.io`
 - **Features:** Modern organic-wave UI (`Light` default + `Dark` mode toggle), Bilingual (`ID / EN`), inline expandable portfolio collections, native full-PDF viewer + interactive page-flip reader, full-screen cinema focus film player, SEO JSON-LD structured data.
