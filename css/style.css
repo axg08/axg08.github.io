@@ -274,15 +274,15 @@ button {
 .main-nav {
   display: flex;
   align-items: center;
-  gap: 4px;
+  gap: 2px;
   margin-left: auto;
   margin-right: 10px;
 }
 
 .nav-link {
-  padding: 8px 15px;
+  padding: 8px 11px;
   border-radius: var(--radius-pill);
-  font-size: 0.9rem;
+  font-size: 0.89rem;
   font-weight: 500;
   color: #ffffff;
   opacity: 0.9;
@@ -1006,7 +1006,7 @@ button {
   grid-template-columns: minmax(0, 0.92fr) minmax(0, 1.08fr);
   gap: 56px;
   align-items: center;
-  margin-bottom: 58px;
+  margin-bottom: 0;
 }
 
 .about-blob-wrapper {
@@ -1706,6 +1706,12 @@ button {
    -------------------------------------------------------------------------- */
 .cv-section {
   padding-top: 24px;
+  padding-bottom: 54px;
+}
+
+.personal-section {
+  padding-top: 20px;
+  padding-bottom: 80px;
 }
 
 .cv-sheet {
@@ -2615,10 +2621,10 @@ button {
 /* --------------------------------------------------------------------------
    RESPONSIVE BREAKPOINTS (MOBILE HERO: NAME FIRST -> PHOTO BELOW!)
    -------------------------------------------------------------------------- */
-/* Hybrid Nav: Keep transparent white links on wide desktop (>1320px),
-   and switch smoothly to a frosted glass pill on medium/split-screen widths (981px-1320px)
+/* Hybrid Nav: Keep transparent white links on wide desktop (>1380px),
+   and switch smoothly to a frosted glass pill on medium/split-screen widths (981px-1380px)
    so links stay high-contrast even across the white/wave boundary. */
-@media (max-width: 1320px) and (min-width: 981px) {
+@media (max-width: 1380px) and (min-width: 981px) {
   .hero-wave-wrap {
     width: 54%;
   }

@@ -44,7 +44,7 @@ window.PORTFOLIO_DATA = {
         about: "Tentang",
         works: "Portofolio",
         films: "Film",
-        cv: "CV",
+        cv: "Riwayat",
         contact: "Kontak",
       },
       hero: {
@@ -88,7 +88,7 @@ window.PORTFOLIO_DATA = {
         nextFilm: "Film Berikutnya",
       },
       cv: {
-        heading: "Riwayat & CV",
+        heading: "Riwayat",
         subheading:
           "Ringkasan latar pendidikan, pengalaman organisasi, dan bidang keahlian kreatif.",
         eduTitle: "Pendidikan",
@@ -155,7 +155,7 @@ window.PORTFOLIO_DATA = {
         about: "About",
         works: "Portfolio",
         films: "Films",
-        cv: "CV",
+        cv: "Background",
         contact: "Contact",
       },
       hero: {
@@ -199,7 +199,7 @@ window.PORTFOLIO_DATA = {
         nextFilm: "Next Film",
       },
       cv: {
-        heading: "Resume & CV",
+        heading: "Background",
         subheading:
           "A concise overview of my education, leadership track record, and core creative skills.",
         eduTitle: "Education",
@@ -1072,15 +1072,6 @@ window.PORTFOLIO_DATA = {
         },
       },
       {
-        period: "2022–2024",
-        role: { id: "Seksi Bidang 2 (Sekbid 2) OSIS", en: "Division 2 Officer (Sekbid 2) — OSIS" },
-        org: { id: "SMA Indocement · 2 Periode", en: "SMA Indocement · 2 Terms" },
-        desc: {
-          id: "Menjalankan tugas kepengurusan lintas dua periode dalam pengorganisasian kegiatan sekolah, pembinaan budi pekerti, dan kerja tim.",
-          en: "Served across two terms organizing school-wide activities, student ethics programs, and team operations.",
-        },
-      },
-      {
         period: "2023",
         role: {
           id: "Kepala Editor Tim Redaksi Majalah (Vox Veritas)",
@@ -1102,6 +1093,15 @@ window.PORTFOLIO_DATA = {
         desc: {
           id: "Berkontribusi dalam pengembangan materi pembelajaran, kolaborasi antar-pelajar tingkat Jawa Barat, dan peningkatan kapasitas pengurus OSIS.",
           en: "Contributed to learning materials, inter-school collaboration across West Java, and OSIS leadership capacity building.",
+        },
+      },
+      {
+        period: "2022–2023",
+        role: { id: "Seksi Bidang 2 (Sekbid 2) OSIS", en: "Division 2 Officer (Sekbid 2) — OSIS" },
+        org: { id: "SMA Indocement", en: "SMA Indocement" },
+        desc: {
+          id: "Menjalankan tugas kepengurusan dalam pengorganisasian kegiatan sekolah, pembinaan budi pekerti, dan kerja tim.",
+          en: "Managed school-wide student activities, character & ethics programs, and team operations.",
         },
       },
       {
