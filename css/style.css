@@ -1492,6 +1492,36 @@ button {
   font-weight: 600;
   color: var(--ink-secondary);
 }
+.film-role {
+  margin: 2px 0 4px;
+  padding: 8px 11px;
+  border-radius: 12px;
+  background: var(--primary-soft);
+  border: 1px solid var(--border);
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 7px;
+  font-size: 0.82rem;
+  line-height: 1.45;
+}
+.film-role-label {
+  font-family: var(--font-mono);
+  font-size: 0.67rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  color: var(--primary);
+  padding: 2px 8px;
+  border-radius: var(--radius-pill);
+  background: var(--bg-card);
+  border: 1px solid var(--border);
+  flex-shrink: 0;
+}
+.film-role-value {
+  font-weight: 600;
+  color: var(--ink-strong);
+}
 .film-desc {
   margin: 2px 0 10px;
   font-size: 0.88rem;
@@ -2103,6 +2133,31 @@ button {
   font-size: 0.9rem;
   font-weight: 600;
   color: #9e8fff;
+}
+.cinema-role {
+  margin: 0 0 10px;
+  display: inline-flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px;
+  padding: 6px 12px;
+  border-radius: 12px;
+  background: rgba(124, 103, 255, 0.14);
+  border: 1px solid rgba(124, 103, 255, 0.34);
+  font-size: 0.85rem;
+  line-height: 1.45;
+}
+.cinema-role-label {
+  font-family: var(--font-mono);
+  font-size: 0.68rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  color: #46e0d8;
+}
+.cinema-role-value {
+  font-weight: 600;
+  color: #f1f3fc;
 }
 .cinema-desc {
   margin: 0;

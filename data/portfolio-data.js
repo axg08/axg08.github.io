@@ -76,6 +76,7 @@ window.PORTFOLIO_DATA = {
         heading: "Film Pendek",
         subheading:
           "Klik salah satu film untuk membuka pemutar layar bioskop yang fokus penuh pada satu karya video.",
+        roleLabel: "Peran",
         playBtn: "Tonton Fokus",
         watchYoutube: "Buka di YouTube",
         focusHint: "Layar Fokus",
@@ -166,6 +167,7 @@ window.PORTFOLIO_DATA = {
         heading: "Short Films",
         subheading:
           "Click any film card to launch a dedicated widescreen cinema player focused entirely on that film.",
+        roleLabel: "Role",
         playBtn: "Watch in Focus",
         watchYoutube: "Watch on YouTube",
         focusHint: "Focus View",
@@ -855,6 +857,10 @@ window.PORTFOLIO_DATA = {
         id: "Film Pendek PKN — Kelas C DKV FSRD UNS",
         en: "Civic Studies Short Film — Class C DKV FSRD UNS",
       },
+      role: {
+        id: "Editor",
+        en: "Editor",
+      },
       description: {
         id: "Produksi film pendek kolaboratif mahasiswa DKV FSRD UNS angkatan 2025 berdurasi 31 menit yang mengangkat isu sosial dan keberanian bersuara.",
         en: "A 31-minute collaborative narrative short film by DKV FSRD UNS 2025 students exploring civic awareness and the courage to speak up.",
@@ -872,6 +878,10 @@ window.PORTFOLIO_DATA = {
         id: "Kisah Pendiri Tokopedia — Produksi SMA",
         en: "The Story of Tokopedia's Founder — School Production",
       },
+      role: {
+        id: "Sutradara, Penulis Cerita/Naskah & Editor",
+        en: "Director, Story/Scriptwriter & Editor",
+      },
       description: {
         id: "Film pendek biografis tentang perjalanan kewirausahaan William Tanuwijaya dalam membangun Tokopedia dari nol melalui ketekunan dan visi digital.",
         en: "A short biographical drama retelling William Tanuwijaya's entrepreneurial journey building Tokopedia from humble beginnings through perseverance.",
@@ -888,6 +898,10 @@ window.PORTFOLIO_DATA = {
       subtitle: {
         id: "Film Pendek Kampanye Anti-Perundungan",
         en: "Anti-Bullying Awareness Short Film",
+      },
+      role: {
+        id: "Sutradara, Penulis Cerita/Naskah, Editor & Kamerawan",
+        en: "Director, Story/Scriptwriter, Editor & Cinematographer",
       },
       description: {
         id: "Film pendek naratif produksi kelompok sekolah yang menyampaikan pesan empati dan pencegahan perundungan di lingkungan pelajar.",

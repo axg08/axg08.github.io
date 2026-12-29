@@ -420,6 +420,11 @@
               </div>
               <h3 class="film-title">${escapeHtml(t(film.title))}</h3>
               <p class="film-subtitle">${escapeHtml(t(film.subtitle))}</p>
+              ${
+                film.role
+                  ? `<p class="film-role"><span class="film-role-label">${escapeHtml(uiFilms.roleLabel)}</span><span class="film-role-value">${escapeHtml(t(film.role))}</span></p>`
+                  : ""
+              }
               <p class="film-desc">${escapeHtml(t(film.description))}</p>
               <div class="film-actions">
                 <span class="btn btn-primary btn-sm">
@@ -752,6 +757,7 @@
   const cinemaMeta = document.getElementById("cinema-meta");
   const cinemaTitle = document.getElementById("cinema-title");
   const cinemaSubtitle = document.getElementById("cinema-subtitle");
+  const cinemaRole = document.getElementById("cinema-role");
   const cinemaDesc = document.getElementById("cinema-desc");
   const cinemaYtLink = document.getElementById("cinema-yt-link");
   const cinemaPrevBtn = document.getElementById("cinema-prev-btn");
@@ -786,6 +792,14 @@
     cinemaMeta.textContent = `${film.year} · ${film.duration}`;
     cinemaTitle.textContent = t(film.title);
     cinemaSubtitle.textContent = t(film.subtitle);
+    if (cinemaRole) {
+      if (film.role) {
+        cinemaRole.innerHTML = `<span class="cinema-role-label">${escapeHtml(uiFilms.roleLabel)}</span><span class="cinema-role-value">${escapeHtml(t(film.role))}</span>`;
+        cinemaRole.hidden = false;
+      } else {
+        cinemaRole.hidden = true;
+      }
+    }
     cinemaDesc.textContent = t(film.description);
     cinemaYtLink.href = film.url;
     cinemaPrevBtn.title = uiFilms.prevFilm;
