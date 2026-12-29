@@ -293,7 +293,7 @@ window.PORTFOLIO_DATA = {
   ],
 
   // --------------------------------------------------------------------------
-  // 4. ALL PORTFOLIO WORKS (35 SFW ITEMS — CATEGORIZED FOLDER PATHS)
+  // 4. ALL PORTFOLIO WORKS (36 SFW ITEMS — CATEGORIZED FOLDER PATHS)
   // --------------------------------------------------------------------------
   works: [
     // --- EDITORIAL & DESAIN (assets/img/portfolio/editorial/ & assets/pdf/editorial/) ---
@@ -436,6 +436,20 @@ window.PORTFOLIO_DATA = {
     },
 
     // --- ILUSTRASI: FULL ART & PIXEL (assets/img/portfolio/ilustrasi/full-art/) ---
+    {
+      id: "art-christmas-snow",
+      group: "illustration",
+      subcat: "full-art",
+      year: "2026",
+      cover: "assets/img/portfolio/ilustrasi/full-art/art-christmas-snow.webp",
+      title: { id: "Christmas Snowfall — Ilustrasi Emosional", en: "Christmas Snowfall — Emotional Illustration" },
+      role: { id: "Ilustrator 2D", en: "2D Illustrator" },
+      medium: { id: "Full Art · Atmosfer Musim Dingin & Tekstur Grain", en: "Full Art · Winter Atmosphere & Film Grain" },
+      description: {
+        id: "Ilustrasi karakter bernuansa Natal musim dingin dengan ekspresi emosional di tengah hujan salju, memadukan pencahayaan dingin biru-hijau, siluet hutan pinus, dan tekstur grain sinematik.",
+        en: "An evocative winter Christmas character illustration capturing emotional expression amid drifting snow, blending cool teal-blue lighting, pine forest silhouettes, and cinematic film grain.",
+      },
+    },
     {
       id: "art-migu-magic",
       group: "illustration",
