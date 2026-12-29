@@ -1048,9 +1048,65 @@
   }
 
   // --------------------------------------------------------------------------
+  // AUTO-REFRESH AFTER 5 MINUTES IDLE / AWAY (SAFE FOR ACTIVE CINEMA PLAYBACK)
+  // --------------------------------------------------------------------------
+  function setupIdleAutoRefresh() {
+    const IDLE_REFRESH_MS = 5 * 60 * 1000; // 5 menit
+    let idleTimer = null;
+    let hiddenSince = null;
+    let lastActivityAt = 0;
+
+    function triggerSafeRefresh() {
+      // Jangan memutus pengunjung yang sedang menonton film di layar bioskop
+      if (filmModal && !filmModal.hidden) {
+        scheduleRefresh();
+        return;
+      }
+      window.location.reload();
+    }
+
+    function scheduleRefresh() {
+      if (idleTimer) clearTimeout(idleTimer);
+      idleTimer = setTimeout(triggerSafeRefresh, IDLE_REFRESH_MS);
+    }
+
+    function onUserActivity() {
+      const now = Date.now();
+      if (now - lastActivityAt < 1000) return;
+      lastActivityAt = now;
+      scheduleRefresh();
+    }
+
+    ["pointerdown", "keydown", "wheel", "touchstart", "mousemove", "scroll"].forEach((evt) => {
+      window.addEventListener(evt, onUserActivity, { passive: true });
+    });
+
+    document.addEventListener("visibilitychange", () => {
+      if (document.hidden) {
+        hiddenSince = Date.now();
+        if (idleTimer) {
+          clearTimeout(idleTimer);
+          idleTimer = null;
+        }
+      } else {
+        const awayMs = hiddenSince ? Date.now() - hiddenSince : 0;
+        hiddenSince = null;
+        if (awayMs >= IDLE_REFRESH_MS) {
+          triggerSafeRefresh();
+        } else {
+          scheduleRefresh();
+        }
+      }
+    });
+
+    scheduleRefresh();
+  }
+
+  // --------------------------------------------------------------------------
   // INIT
   // --------------------------------------------------------------------------
   applyTheme(state.theme);
   applyLang(state.lang);
   setupObservers();
+  setupIdleAutoRefresh();
 })();
